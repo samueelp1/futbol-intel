@@ -20,20 +20,27 @@ export interface OaEvent {
 }
 
 const MARKETS = 'h2h,totals,spreads';
-/** Ligas secundarias: solo 1X2 (es lo único que publica Winamax y lo único que entra en las combinadas): 1 crédito por región. */
-const marketsFor = (comp: string) => (comp !== 'NBA' && isSecondary(comp as CompetitionId) ? 'h2h' : MARKETS);
+/**
+ * Fútbol: solo 1X2 (1 crédito por región). Winamax solo publica el 1X2, así que goles y hándicaps gastaban 2 de cada
+ * 3 créditos sin poder jugarse; esos mercados salen ahora gratis de bet365/bwin (football-data.co.uk y API-Football).
+ * NBA: 1X2, totales y hándicaps (se descarga como mucho una vez al día).
+ */
+const marketsFor = (comp: string) => (comp === 'NBA' ? MARKETS : 'h2h');
 /** Créditos que cuesta pedir las cuotas de una competición (nº mercados × nº regiones). */
-export const oddsCostPerComp = (regions: string, comp?: string) => (comp ? marketsFor(comp) : MARKETS).split(',').length * regions.split(',').length;
+export const oddsCostPerComp = (regions: string, comp?: string) => marketsFor(comp ?? 'PL').split(',').length * regions.split(',').length;
 
 /** Créditos restantes del mes (cabecera x-requests-remaining). Se guarda en disco para sobrevivir a reinicios. */
 export const oddsQuota: { remaining?: number; used?: number; at?: string } = readJsonFile('quota-odds.json', {});
 
-const urlFor = (comp: string, key: string, regions: string) =>
-  `${BASE}/sports/${ODDS_SPORTS[comp]}/odds?apiKey=${key}&regions=${regions}&markets=${marketsFor(comp)}&oddsFormat=decimal&dateFormat=iso`;
+const urlFor = (comp: string, key: string, regions: string, markets = marketsFor(comp)) =>
+  `${BASE}/sports/${ODDS_SPORTS[comp]}/odds?apiKey=${key}&regions=${regions}&markets=${markets}&oddsFormat=decimal&dateFormat=iso`;
+/** Descarga antigua (1X2 + goles + hándicaps) de las ligas de fútbol: se usa mientras no haya una nueva de solo 1X2. */
+const legacyUrl = (comp: string, key: string, regions: string) => (comp === 'NBA' || isSecondary(comp as CompetitionId) ? undefined : urlFor(comp, key, regions, MARKETS));
 
 /** Antigüedad (min) de las cuotas guardadas de una competición, o undefined si nunca se han pedido. */
 export function oddsCacheAgeMin(comp: string, key: string, regions: string): number | undefined {
-  const at = cacheFetchedAt(urlFor(comp, key, regions));
+  const legacy = legacyUrl(comp, key, regions);
+  const at = cacheFetchedAt(urlFor(comp, key, regions)) ?? (legacy ? cacheFetchedAt(legacy) : undefined);
   return at ? (Date.now() - new Date(at).getTime()) / 60e3 : undefined;
 }
 
@@ -45,7 +52,12 @@ export function oddsCacheAgeMin(comp: string, key: string, regions: string): num
 export async function oaOdds(comp: string, key: string, regions: string, mode: 'cache' | 'refresh') {
   const url = urlFor(comp, key, regions);
   const has = cacheFresh(url, 365 * 1440);
-  if (mode === 'cache' && !has) return null;
+  const legacy = legacyUrl(comp, key, regions);
+  if (mode === 'cache' && !has) {
+    // Sin descarga nueva: se reutiliza la antigua (si existe) sin gastar créditos
+    if (legacy && cacheFresh(legacy, 365 * 1440)) return cachedJson<OaEvent[]>('The Odds API', legacy, {}, 365 * 1440, false);
+    return null;
+  }
   const force = mode === 'refresh' && !cacheFresh(url, 15);
   return cachedJson<OaEvent[]>('The Odds API', url, {}, 365 * 1440, force, (h) => {
     const rem = h.get('x-requests-remaining');

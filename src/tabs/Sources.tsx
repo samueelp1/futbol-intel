@@ -11,6 +11,8 @@ const PRIORITY = [
   { n: 'premierleague.com', u: 'https://www.premierleague.com/stats', s: 'CONECTADO (gratis, sin clave; API de la propia web, no documentada): tiros (bloqueados incluidos), tiros a puerta y faltas de cada jugador de la Premier. Si falla, última copia guardada con aviso.' },
   { n: 'laliga.com', u: 'https://www.laliga.com/estadisticas-avanzadas', s: 'CONECTADO (gratis; API de la propia web con su clave pública, no documentada): datos Opta de cada jugador de LaLiga (minutos, titularidades, goles, asistencias, tiros con bloqueados, tiros a puerta, faltas, tarjetas). El registro partido a partido se construye comparando los totales tras cada jornada.' },
   { n: 'legaseriea.it', u: 'https://www.legaseriea.it/serie-a/statistiche/giocatori', s: 'CONECTADO (gratis, sin clave; API de la propia web, no documentada): datos Opta de cada jugador de la Serie A, con xG. Registro partido a partido por diferencias entre jornadas, como LaLiga.' },
+  { n: 'football-data.co.uk (cuotas bet365 y bwin)', u: 'https://www.football-data.co.uk/matches.php', s: 'CONECTADO (gratis): cuotas prepartido de bet365 y bwin (1X2), y de bet365 en más/menos 2,5 y hándicap asiático, de las 5 grandes ligas, Países Bajos, Portugal y Turquía. El archivo se publica ~2 veces por semana: comprueba la fecha antes de apostar.' },
+  { n: 'API-Football (cuotas bet365 y bwin del día)', u: 'https://www.api-football.com', s: 'CONECTADO (gratis): todos los mercados de bet365/bwin de los partidos de las próximas 12 h, solo si quedan ≥ 60 de las 100 peticiones diarias (las alineaciones y lesiones tienen prioridad).' },
   { n: 'football-data.co.uk (ligas secundarias)', u: 'https://www.football-data.co.uk', s: 'CONECTADO (gratis): resultados de Noruega, Portugal, Países Bajos y Turquía (con tiros, córneres, tarjetas y xG salvo Noruega). Solo para los partidos de unos pocos equipos que completan combinadas; calendario y 1X2 de The Odds API (1 crédito por liga).' },
   { n: 'bundesliga.com / ligue1.com / uefa.com', u: 'https://www.bundesliga.com', s: 'Revisadas: la Bundesliga solo da tiros totales (sin tiros a puerta, minutos ni titularidades); la Ligue 1 no da titularidades; la UEFA tiene muy pocos partidos por jugador. No conectadas.' },
   { n: 'FBref', u: 'https://fbref.com', s: 'Sin API oficial; sus términos limitan la extracción automatizada. No conectado: consulta manual.' },
@@ -76,7 +78,7 @@ export function Sources() {
               <ul className="clean">
                 <li><b>Alineaciones:</b> cada {sch.everyMin.lineups} min para partidos que empiezan en menos de {sch.everyMin.lineupWindow} min (cada 3 min en los últimos 45), hasta que se confirman los dos XI. API-Football suele publicarlos 20-40 min antes del inicio; si salen antes en la web del club, puedes pegarlos a mano en el partido. Entonces se recalcula todo y se registra la fase «alineaciones».</li>
                 <li><b>Partidos, resultados y lesiones:</b> cada {sch.everyMin.base} min (lesiones con caché de 3 h para no agotar las 100 peticiones diarias).</li>
-                <li><b>Cuotas:</b> solo competiciones con partidos en las próximas 36 h, como mucho cada 6 h (cada 2 h si un partido empieza en menos de 3 h) y solo si quedan créditos para el resto del mes.</li>
+                <li><b>Cuotas (The Odds API):</b> en fútbol solo el 1X2 de Winamax y otras casas (1 crédito por competición). Solo competiciones con partidos en las próximas 36 h, primero las que juegan antes, como mucho cada 6 h (cada 2 h si un partido empieza en menos de 3 h), nada de madrugada y solo si quedan créditos para el resto del mes. La NBA, como mucho una vez al día.</li>
                 <li><b>Histórico:</b> en cada actualización se registran las value bets nuevas y se liquidan solas las de goles/resultado al conocerse el marcador.</li>
               </ul>
               <div>Al pulsar <b>Actualizar</b> se fuerzan todas las fuentes, reutilizando lo muy reciente: cuotas &lt; 15 min, lesiones &lt; 30 min, partidos &lt; 5 min.</div>
@@ -93,7 +95,7 @@ export function Sources() {
           <div className="grid g4" style={{ marginBottom: 12 }}>
             <Kpi label="football-data.org" value={q.footballData.availableMinute ?? '—'} sub="peticiones libres este minuto (de 10)" />
             <Kpi label="API-Football (hoy)" value={q.apiFootball.remaining !== undefined ? `${q.apiFootball.remaining} / ${q.apiFootball.limit ?? 100}` : '—'} sub={`Con ≤ ${sch.apiFootball.reserve} solo se piden alineaciones`} />
-            <Kpi label="The Odds API (mes)" value={q.odds.remaining ?? '—'} sub={`créditos · reserva ${sch.oddsBudget.reserve} para ${sch.oddsBudget.daysLeft} días · ${sch.oddsBudget.costPerComp} por competición (1 en ligas secundarias)`} />
+            <Kpi label="The Odds API (mes)" value={q.odds.remaining ?? '—'} sub={`créditos · reserva ${sch.oddsBudget.reserve} para ${sch.oddsBudget.daysLeft} días · ${sch.oddsBudget.costPerComp} por competición de fútbol (NBA 3)`} />
             <Kpi label="Antigüedad de cuotas" value={<span style={{ fontSize: 13 }}>{COMPETITION_IDS.filter((c) => q.oddsAgesMin[c] !== undefined && q.oddsAgesMin[c] !== null).map((c) => `${COMPETITIONS[c].short} ${fmtMin(q.oddsAgesMin[c]!)}`).join(' · ') || 'sin descargar'}</span>} />
           </div>
           <h4 style={{ marginBottom: 6 }}>Últimas actualizaciones</h4>

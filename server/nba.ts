@@ -226,6 +226,7 @@ export async function nbaTick(keys: NbaKeys, reserve: number) {
   const soon = (latest?.games ?? []).some((g) => g.status === 'programado' && new Date(g.datetime).getTime() - Date.now() < 36 * 3600e3);
   const age = keys.odds ? oddsCacheAgeMin('NBA', keys.odds, keys.oddsRegions) : undefined;
   const budgetOk = oddsQuota.remaining === undefined || oddsQuota.remaining - oddsCostPerComp(keys.oddsRegions) >= reserve;
-  const oddsDue = !!keys.odds && soon && (age === undefined || age >= 360) && budgetOk;
+  // Cuotas NBA como mucho una vez al día (3 créditos): el presupuesto del mes es sobre todo para el fútbol
+  const oddsDue = !!keys.odds && soon && (age === undefined || age >= 1200) && budgetOk;
   if (stale || oddsDue) await refreshNba(keys, { force: false, odds: oddsDue ? 'refresh' : 'cache' });
 }

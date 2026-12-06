@@ -2,7 +2,7 @@
 // tiros, tiros a puerta, córneres, faltas, tarjetas y, en Inglaterra, el árbitro. Se actualizan 2 veces por semana.
 // Formato: https://www.football-data.co.uk/notes.txt
 import type { CompetitionId } from '../../src/types';
-import { cachedJson } from '../util';
+import { cachedJson, readJsonFile, writeJsonFile } from '../util';
 
 const BASE = 'https://www.football-data.co.uk';
 export const CO_UK_DIV: Partial<Record<CompetitionId, string>> = { PL: 'E0', PD: 'SP1', BL1: 'D1', SA: 'I1', FL1: 'F1' };
@@ -22,7 +22,12 @@ export interface CoUkRow {
   referee?: string;
   hs?: number; as?: number; hst?: number; ast?: number; hf?: number; af?: number;
   hc?: number; ac?: number; hy?: number; ay?: number; hr?: number; ar?: number;
+  /** Cuotas prepartido (solo en fixtures.csv y en partidos jugados): bet365 y bwin 1X2, bet365 más/menos 2,5 y hándicap asiático */
+  odds?: { b365?: [number, number, number]; bw?: [number, number, number]; b365o25?: number; b365u25?: number; ahLine?: number; b365ahH?: number; b365ahA?: number };
 }
+
+/** División de football-data.co.uk → competición (ligas con cuotas de bet365/bwin en fixtures.csv). */
+export const CO_UK_COMP: Record<string, CompetitionId> = { E0: 'PL', SP1: 'PD', D1: 'BL1', I1: 'SA', F1: 'FL1', N1: 'DED', P1: 'PPL', T1: 'TSL' };
 
 /** Código de temporada: 2026/27 → "2627" (la temporada empieza en julio). */
 export function seasonCode(d = new Date()) {
@@ -51,9 +56,18 @@ export function parseCsv(text: string): CoUkRow[] {
       time: get('Time') || undefined, season: get('Season') || undefined, hxg: num(get('HxG')), axg: num(get('AxG')),
       hs: num(get('HS')), as: num(get('AS')), hst: num(get('HST')), ast: num(get('AST')), hf: num(get('HF')), af: num(get('AF')),
       hc: num(get('HC')), ac: num(get('AC')), hy: num(get('HY')), ay: num(get('AY')), hr: num(get('HR')), ar: num(get('AR')),
+      odds: oddsOf(get),
     });
   }
   return out;
+}
+
+/** Cuotas de una fila: solo mercados completos y precios válidos (> 1). */
+function oddsOf(get: (k: string) => string | undefined): CoUkRow['odds'] {
+  const n = (k: string) => { const v = Number(get(k)); return v > 1 ? v : undefined; };
+  const trio = (p: string): [number, number, number] | undefined => { const h = n(`${p}H`), d = n(`${p}D`), a = n(`${p}A`); return h && d && a ? [h, d, a] : undefined; };
+  const o = { b365: trio('B365'), bw: trio('BW'), b365o25: n('B365>2.5'), b365u25: n('B365<2.5'), ahLine: get('AHh') !== undefined && get('AHh') !== '' && !isNaN(Number(get('AHh'))) ? Number(get('AHh')) : undefined, b365ahH: n('B365AHH'), b365ahA: n('B365AHA') };
+  return o.b365 || o.bw || o.b365o25 || o.b365ahH ? o : undefined;
 }
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (football-betting-intelligence; uso personal)' };
@@ -72,10 +86,17 @@ export async function coUkCsv(path: string, force: boolean) {
   return { rows: parseCsv(r.data), fetchedAt: r.fetchedAt };
 }
 
-/** Próximos partidos (incluye el árbitro designado en las ligas inglesas). Caché 6 h. */
+/**
+ * Próximos partidos con cuotas de bet365 y bwin (y el árbitro en las ligas inglesas). Caché 3 h. El archivo se
+ * actualiza ~2 veces por semana; `oddsAt` es la fecha de publicación (cabecera Last-Modified) si el servidor la da.
+ */
 export async function coUkFixtures(force: boolean) {
-  const r = await cachedJson<string>('football-data.co.uk', `${BASE}/fixtures.csv`, UA, 360, force, undefined, true);
-  return { rows: parseCsv(r.data), fetchedAt: r.fetchedAt };
+  const r = await cachedJson<string>('football-data.co.uk', `${BASE}/fixtures.csv`, UA, 180, force, (h) => {
+    const lm = h.get('last-modified');
+    writeJsonFile('coUkFixturesMeta.json', { lastModified: lm ? new Date(lm).toISOString() : undefined });
+  }, true);
+  const meta = readJsonFile<{ lastModified?: string }>('coUkFixturesMeta.json', {});
+  return { rows: parseCsv(r.data), fetchedAt: r.fetchedAt, oddsAt: meta.lastModified ?? r.fetchedAt };
 }
 
 /** "M Oliver" ↔ "Michael Oliver": mismo apellido y misma inicial del nombre. */

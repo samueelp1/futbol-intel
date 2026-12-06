@@ -33,7 +33,7 @@ Copia `.env.example` a `.env` y rellena lo que tengas. Reinicia `npm run dev`.
 | (sin clave) | [premierleague.com](https://www.premierleague.com/stats) | Tiros (bloqueados incluidos), tiros a puerta y faltas de cada jugador de la Premier en la temporada | API que usa la propia web (no documentada; si falla, última copia guardada) |
 | (clave pública de la web) | [laliga.com](https://www.laliga.com/estadisticas-avanzadas) | Jugadores de LaLiga: minutos, titularidades, goles, asistencias, tiros, tiros a puerta, faltas, tarjetas | API que usa la propia web (no documentada; si falla, última copia guardada) |
 | (sin clave) | [legaseriea.it](https://www.legaseriea.it/serie-a/statistiche/giocatori) | Jugadores de la Serie A: lo mismo que LaLiga + xG | API que usa la propia web (no documentada; si falla, última copia guardada) |
-| `ODDS_API_KEY` | [The Odds API](https://the-odds-api.com/) | Cuotas 1X2, totales y hándicaps | 500 créditos/mes (3 por competición y descarga) |
+| `ODDS_API_KEY` | [The Odds API](https://the-odds-api.com/) | Cuotas 1X2 de Winamax y otras casas (NBA: también totales y hándicaps) | 500 créditos/mes (fútbol 1 por competición y descarga; NBA 3, máx. 1 vez al día) |
 
 ## Actualización
 
@@ -42,7 +42,11 @@ El servidor guarda la última instantánea (`server/data/snapshot.json`) y la si
 - **Automática** (interruptor «Auto», activada por defecto). Funciona **mientras el servidor esté encendido**, aunque cierres la pestaña. Cada minuto decide qué hace falta:
   - **Alineaciones:** cada 5 min para partidos que empiezan en < 75 min, hasta tener los dos XI. Entonces recalcula y registra la fase «alineaciones».
   - **Partidos, resultados y lesiones:** cada 30 min (lesiones con caché de 3 h).
-  - **Cuotas:** solo competiciones con partidos en < 36 h, como mucho cada 6 h (cada 2 h si un partido empieza en < 3 h) y solo si quedan créditos para el resto del mes (reserva = 40 + 10 × días que faltan).
+  - **Cuotas:** solo competiciones con partidos en < 36 h, primero las que juegan antes, como mucho cada 6 h (cada 2 h si un partido empieza en < 3 h), nada de madrugada (salvo partido en < 3 h) y solo si quedan créditos para el resto del mes (reserva = 40 + 10 × días que faltan).
+  - **bet365 y bwin (gratis):**
+    - football-data.co.uk (`fixtures.csv`, se publica ~2 veces por semana): 1X2 de bet365 y bwin, y de bet365 más/menos 2,5 y hándicap asiático, en las 5 grandes ligas, Países Bajos, Portugal y Turquía.
+    - API-Football: todos los mercados de bet365/bwin de los partidos de las próximas 12 h, como mucho 6 partidos nuevos por actualización y solo si quedan ≥ 60 peticiones del día.
+    - Son cuotas de comparación: la probabilidad justa sale de la casa de referencia si la hay; si no, de la de menor margen entre bet365, bwin y Winamax.
 - **«Actualizar»**: fuerza todas las fuentes, reutilizando lo muy reciente (cuotas < 15 min, lesiones < 30 min, partidos < 5 min). Tarda unos segundos (hasta ~1 min si hay que pedir mucho a football-data, por su límite de 10/min).
 - **Por partido**: «Revisión previa» (lesiones, horario y cuotas de su competición) y «Revisar alineaciones» (desde 3 h antes del inicio).
 
@@ -85,7 +89,7 @@ La pestaña Seguimiento lleva una cartera con dinero ficticio. Cada día se elig
 
 - **Qué entra:** solo los partidos de unos pocos equipos: Noruega (Viking y Bodø/Glimt), Portugal (Benfica, Porto, Sporting CP, SC Braga), Países Bajos (Ajax, PSV, Feyenoord, AZ) y Turquía (Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor). La lista está en `src/types.ts` (`secondary.focus`, con el nombre del CSV).
 - **Datos (gratis, sin claves nuevas):** football-data.co.uk da los resultados de la temporada de toda la liga (los rivales también se valoran) y, salvo Noruega, tiros, córneres, tarjetas y **xG** por partido; con ellos se calculan la clasificación y la forma. El calendario sale de la lista de eventos de The Odds API (no gasta créditos) y el resultado final de API-Football o del CSV, para liquidar el histórico.
-- **Cuotas:** solo 1X2 (lo único que publica Winamax): **1 crédito por liga** y actualización (las ligas principales cuestan 3).
+- **Cuotas:** solo 1X2 (lo único que publica Winamax): **1 crédito por liga** y actualización, igual que las ligas principales.
 - **Uso:** nunca salen como value bet. En Combinadas solo completan la cuota: cada pata secundaria penaliza la combinada (×0,85 en la probabilidad), siempre hay al menos una pata de liga principal y se marcan como «relleno». Sin lesiones ni alineaciones de esos equipos (la combinada lo avisa).
 
 ### Mercados de jugador de fútbol (Premier League, LaLiga y Serie A)

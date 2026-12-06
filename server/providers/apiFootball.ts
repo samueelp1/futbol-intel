@@ -1,6 +1,6 @@
 // API-Football v3 (api-sports.io) — lesiones, alineaciones confirmadas y estadísticas de jugadores.
 // Plan gratuito: 100 peticiones/día. Comprueba en tu panel qué temporadas cubre tu plan.
-import { cacheFresh, cachedJson } from '../util';
+import { cacheFresh, cachedJson, readJsonFile, writeJsonFile } from '../util';
 
 const BASE = 'https://v3.football.api-sports.io';
 export const AF_LEAGUES: Record<string, number> = { PL: 39, PD: 140, BL1: 78, SA: 135, FL1: 61, CL: 2, EL: 3, CDR: 143, NOR: 103, PPL: 94, DED: 88, TSL: 203 };
@@ -47,13 +47,18 @@ function checkErrors<T>(r: { data: AfResp<T>; fetchedAt: string }) {
 }
 
 /** Cuota diaria según las cabeceras de la última respuesta (plan gratuito: 100/día). */
-export const afQuota: { remaining?: number; limit?: number; at?: string } = {};
+/** Peticiones restantes hoy (se guarda en disco: en GitHub cada ejecución empieza de cero). El cupo se renueva a las 00:00 UTC. */
+const savedAf = readJsonFile<{ remaining?: number; limit?: number; at?: string }>('quota-af.json', {});
+export const afQuota: { remaining?: number; limit?: number; at?: string } = savedAf.at?.slice(0, 10) === new Date().toISOString().slice(0, 10) ? savedAf : {};
 /** Por debajo de este número de peticiones restantes solo se piden alineaciones (lo más valioso). */
 export const AF_RESERVE = 8;
 
 function readQuota(h: Headers) {
   const rem = h.get('x-ratelimit-requests-remaining');
-  if (rem !== null) Object.assign(afQuota, { remaining: Number(rem), limit: Number(h.get('x-ratelimit-requests-limit') ?? 100), at: new Date().toISOString() });
+  if (rem !== null) {
+    Object.assign(afQuota, { remaining: Number(rem), limit: Number(h.get('x-ratelimit-requests-limit') ?? 100), at: new Date().toISOString() });
+    writeJsonFile('quota-af.json', afQuota);
+  }
 }
 
 /**
@@ -89,6 +94,8 @@ export const AF_BOOKS: Record<number, string> = { 8: 'Bet365', 6: 'Bwin' };
  * vuelve a pedir si tienen más de 60 min. No esenciales: con la cuota diaria baja se reutiliza la caché.
  */
 export const afOdds = (fixtureId: number, key: string, force: boolean) => get<AfOddsResp>(`/odds?fixture=${fixtureId}`, key, 360, force, 60);
+/** ¿Hay cuotas guardadas de este partido con menos de `min` minutos? (para no gastar peticiones) */
+export const afOddsFresh = (fixtureId: number, min: number) => cacheFresh(`${BASE}/odds?fixture=${fixtureId}`, min);
 
 /**
  * Traduce las apuestas de API-Football a nuestros identificadores de selección. `scorer` resuelve el nombre de un

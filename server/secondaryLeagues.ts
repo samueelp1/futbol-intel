@@ -40,7 +40,7 @@ const display = (n: string) => DISPLAY[n] ?? n;
 interface StoredFx { comp: CompetitionId; kickoff: string; home: string; away: string }
 type Store = Record<string, StoredFx>;
 
-const teamId = (comp: CompetitionId, name: string) => `X-${comp}-${normName(name).replace(/\s+/g, '-')}`;
+export const secondaryTeamId = (comp: CompetitionId, name: string) => `X-${comp}-${normName(name).replace(/\s+/g, '-')}`;
 const rowAt = (r: CoUkRow) => `${r.date}T${r.time && /^\d\d:\d\d$/.test(r.time) ? r.time : '15:00'}:00Z`;
 
 /** Equipo del CSV para un nombre de The Odds API (alias, después parecido de nombres sin ambigüedad). */
@@ -101,14 +101,14 @@ export async function addSecondaryLeagues(ctx: SecondaryCtx) {
       // Todos los equipos de la liga (los rivales también necesitan forma para el modelo)
       for (const name of csvTeams) {
         const st = tbl.get(name)!;
-        const id = teamId(comp, name);
+        const id = secondaryTeamId(comp, name);
         const recent: MatchRecord[] = played.filter((r) => r.home === name || r.away === name).slice(0, 10).map((r) => {
           const home = r.home === name;
           const opp = home ? r.away : r.home;
           const [m, o] = home ? ['h', 'a'] : ['a', 'h'];
           const g = (k: string) => (r as unknown as Record<string, number | undefined>)[k];
           return {
-            date: r.date, competition: comp, opponentId: teamId(comp, opp), opponentName: display(opp), opponentRank: tbl.get(opp)?.rank, home,
+            date: r.date, competition: comp, opponentId: secondaryTeamId(comp, opp), opponentName: display(opp), opponentRank: tbl.get(opp)?.rank, home,
             gf: (home ? r.fthg : r.ftag) as number, ga: (home ? r.ftag : r.fthg) as number,
             xg: g(`${m}xg`), xga: g(`${o}xg`), shots: g(`${m}s`), shotsAgainst: g(`${o}s`), sot: g(`${m}st`), sotAgainst: g(`${o}st`),
             corners: g(`${m}c`), cornersAgainst: g(`${o}c`), fouls: g(`${m}f`), yellow: g(`${m}y`), red: g(`${m}r`),
@@ -153,7 +153,7 @@ export async function addSecondaryLeagues(ctx: SecondaryCtx) {
         // Sin resultado todavía: «en juego» hasta 30 h después del inicio (API-Football puede darlo por terminado antes que el CSV)
         if (!res && now.getTime() - t > 30 * 3600e3) continue;
         const status: Fixture['status'] = res ? 'finalizado' : t > now.getTime() ? 'programado' : 'en_juego';
-        const homeId = teamId(comp, s.home), awayId = teamId(comp, s.away);
+        const homeId = secondaryTeamId(comp, s.home), awayId = secondaryTeamId(comp, s.away);
         const prev = (name: string) => played.find((r) => (r.home === name || r.away === name) && new Date(`${r.date}T12:00:00Z`).getTime() < t - 12 * 3600e3);
         const rest = (name: string) => { const p = prev(name); return p ? Math.floor((t - new Date(`${p.date}T12:00:00Z`).getTime()) / 86400e3) : undefined; };
         const last21 = (name: string) => played.filter((r) => (r.home === name || r.away === name) && t - new Date(`${r.date}T12:00:00Z`).getTime() < 21 * 86400e3 && new Date(`${r.date}T12:00:00Z`).getTime() < t - 12 * 3600e3).length;

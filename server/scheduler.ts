@@ -54,9 +54,14 @@ export function oddsDue(ds: Dataset | null, keys: Keys, now = Date.now()): Compe
   const soon = ds.fixtures.filter((f) => f.status === 'programado' && minsTo(f.kickoff, now) > 0 && minsTo(f.kickoff, now) < 36 * 60).sort((a, c) => a.kickoff.localeCompare(c.kickoff));
   const out: CompetitionId[] = [];
   let spent = 0;
-  for (const c of COMPETITION_IDS) {
-    const first = soon.find((f) => f.competition === c);
-    if (!first) continue;
+  // Primero las competiciones que juegan antes (la cartera del día se elige con sus cuotas). De madrugada no se
+  // gastan créditos salvo que un partido empiece en < 3 h.
+  const night = new Date(now).getHours() < 8;
+  const firstOf = (c: CompetitionId) => soon.find((f) => f.competition === c);
+  const order = COMPETITION_IDS.filter((c) => firstOf(c)).sort((a, c) => firstOf(a)!.kickoff.localeCompare(firstOf(c)!.kickoff));
+  for (const c of order) {
+    const first = firstOf(c)!;
+    if (night && minsTo(first.kickoff, now) > 180) continue;
     const age = oddsCacheAgeMin(c, keys.odds, keys.oddsRegions);
     const maxAge = minsTo(first.kickoff, now) < 180 ? 120 : 360;
     if (age !== undefined && age < maxAge) continue;

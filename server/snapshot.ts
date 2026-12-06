@@ -5,9 +5,9 @@ import {
   type OddsQuote, type Player, type Position, type RefreshSource, type SourceRef, type Team,
 } from '../src/types';
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
-import { AF_LEAGUES, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
+import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
 import { oaOdds, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
-import { CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
+import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
 import { plPlayerSeason, plSeason } from './providers/premierLeague';
 import { laligaSeason, serieASeason } from './providers/leagueStats';
@@ -15,7 +15,7 @@ import { leaguePlayers, updateLeagueLogs } from './leagueLogs';
 import { fixtureHasPlayers, footPropCost, footPropQuotes, readFootProps, writeFootProps } from './footProps';
 import { matchesPlayer } from '../src/lib/names';
 import { PLAY_BOOK } from '../src/lib/evaluate';
-import { addSecondaryLeagues } from './secondaryLeagues';
+import { addSecondaryLeagues, secondaryTeamId } from './secondaryLeagues';
 import { bestTeam, matchFixtures, normName, readJsonFile, teamSimilarity, writeJsonFile } from './util';
 
 export interface Keys {
@@ -54,6 +54,11 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   const players: Player[] = [];
   const availability: Availability[] = [];
   const odds: OddsQuote[] = [];
+  /** Cuotas de bet365/bwin (gratis): se añaden al final como comparación (no son la casa de referencia) */
+  const extra: OddsQuote[] = [];
+  const pushBook = (fx: Fixture, selectionId: string, price: number | undefined, bookmaker: string, fetchedAt: string) => {
+    if (price && price > 1 && fx.status === 'programado') extra.push({ fixtureId: fx.id, selectionId, price, bookmaker, fetchedAt, verification: 'verificado', reference: false });
+  };
   if (!keys.footballData) throw new Error('Falta FOOTBALL_DATA_KEY: es la fuente base del calendario y los resultados en modo en vivo.');
 
   // ---------- 1) football-data.org: temporada completa (resultados pasados + próximos N días) y clasificaciones ----------
@@ -388,6 +393,32 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         fx.score = { home: match.goals.home, away: match.goals.away };
       }
     }
+    // Cuotas de bet365/bwin de API-Football (todos sus mercados) para los partidos de las próximas 12 h. Cada partido
+    // gasta 1 de las 100 peticiones diarias: solo si quedan muchas (las alineaciones y lesiones tienen prioridad).
+    const AF_ODDS_MIN_LEFT = 60, AF_ODDS_PER_RUN = 6;
+    let afOddsReq = 0, afOddsFx = 0;
+    const soonFx = fixtures
+      .filter((f) => f.status === 'programado' && !isSecondary(f.competition) && afMap.has(f.id) && new Date(f.kickoff).getTime() > now.getTime() && new Date(f.kickoff).getTime() - now.getTime() < 12 * 3600e3)
+      .sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+    for (const fx of soonFx) {
+      const afId = afMap.get(fx.id)!.fixture.id;
+      if (!afOddsFresh(afId, 360)) {
+        if (afOddsReq >= AF_ODDS_PER_RUN || afQuota.remaining === undefined || afQuota.remaining < Math.max(AF_ODDS_MIN_LEFT, AF_RESERVE)) continue;
+        afOddsReq++;
+      }
+      try {
+        const r = await afOdds(afId, keys.apiFootball, false);
+        const resp = r.data.response[0];
+        if (!resp) continue;
+        for (const q of afOddsToSelections(resp, () => undefined)) pushBook(fx, q.selectionId, q.price, q.bookmaker, q.at || r.fetchedAt);
+        afOddsFx++;
+      } catch (e) {
+        warnings.push({ level: 'info', source: 'API-Football', message: `Cuotas bet365/bwin: ${(e as Error).message}` });
+        break;
+      }
+    }
+    if (afOddsFx) sources.push({ name: `API-Football — cuotas bet365/bwin de ${afOddsFx} partido(s) de las próximas 12 h`, url: 'https://www.api-football.com', fetchedAt: nowIso, verification: 'verificado' });
+
     // Estadísticas de jugadores (máximos goleadores por competición)
     for (const c of opts.competitions.filter((x) => !isSecondary(x) && AF_LEAGUES[x])) {
       try {
@@ -527,8 +558,10 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   let refereesOk = false;
   const refRows = Object.values(coUkRows).flat() as CoUkRow[];
   const refTable: RefereeStats[] = refereeTable(refRows);
+  let coUkUp: Awaited<ReturnType<typeof coUkFixtures>> | undefined;
   try {
     const up = await coUkFixtures(opts.force.has('partidos'));
+    coUkUp = up;
     const pend = fixtures.filter((f) => f.status === 'programado');
     const pairs = matchFixtures(up.rows.filter((r) => r.referee), pend, (row) => ({ home: row.home, away: row.away, at: `${row.date}T15:00:00Z` }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
     for (const [row, fx] of pairs) if (!fx.referee) fx.referee = { name: row.referee!, source: { name: 'football-data.co.uk — designaciones', fetchedAt: up.fetchedAt, verification: 'verificado' } };
@@ -599,6 +632,36 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   } else {
     warnings.push({ level: 'warn', source: 'The Odds API', message: 'Sin ODDS_API_KEY: no hay cuotas, por lo que no se calcula valor esperado.' });
   }
+  // ---------- 4c) bet365 y bwin de football-data.co.uk (gratis; el archivo se publica ~2 veces por semana) ----------
+  if (coUkUp) {
+    const pend = fixtures.filter((f) => f.status === 'programado');
+    let n = 0;
+    for (const [div, comp] of Object.entries(CO_UK_COMP)) {
+      const rows = coUkUp.rows.filter((r) => r.div === div && r.odds);
+      const cands = pend.filter((f) => f.competition === comp);
+      if (!rows.length || !cands.length) continue;
+      // Ligas secundarias: sus equipos se crearon con los nombres de este mismo CSV
+      const pairs = isSecondary(comp)
+        ? new Map(rows.flatMap((r) => { const f = cands.find((x) => x.homeId === secondaryTeamId(comp, r.home) && x.awayId === secondaryTeamId(comp, r.away)); return f ? [[r, f] as const] : []; }))
+        : matchFixtures(rows, cands, (row) => ({ home: row.home, away: row.away, at: `${row.date}T15:00:00Z` }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
+      for (const [row, fx] of pairs) {
+        const o = row.odds!, at = coUkUp.oddsAt;
+        (['H', 'D', 'A'] as const).forEach((k, i) => { pushBook(fx, `1X2:${k}`, o.b365?.[i], 'Bet365', at); pushBook(fx, `1X2:${k}`, o.bw?.[i], 'Bwin', at); });
+        if (o.b365o25 && o.b365u25) { pushBook(fx, 'OU:2.5:O', o.b365o25, 'Bet365', at); pushBook(fx, 'OU:2.5:U', o.b365u25, 'Bet365', at); }
+        if (o.ahLine !== undefined && [-1.5, -0.5, 0.5, 1.5].includes(o.ahLine) && o.b365ahH && o.b365ahA) { pushBook(fx, `AH:${o.ahLine}:H`, o.b365ahH, 'Bet365', at); pushBook(fx, `AH:${o.ahLine}:A`, o.b365ahA, 'Bet365', at); }
+        n++;
+      }
+    }
+    if (n) sources.push({ name: `football-data.co.uk — cuotas bet365/bwin de ${n} partidos (archivo publicado ~2 veces por semana)`, url: 'https://www.football-data.co.uk/matches.php', fetchedAt: coUkUp.oddsAt, verification: 'verificado' });
+  }
+  // Una cuota por casa y selección: la más reciente (API-Football suele ser más nueva que el CSV)
+  const bestExtra = new Map<string, OddsQuote>();
+  for (const q of extra) {
+    const k = `${q.fixtureId}|${q.selectionId}|${q.bookmaker}`;
+    if (!bestExtra.has(k) || bestExtra.get(k)!.fetchedAt < q.fetchedAt) bestExtra.set(k, q);
+  }
+  odds.push(...bestExtra.values());
+
   writeJsonFile('fixtureLog.json', fxLog);
 
   // ---------- 4b) Cuotas de jugadores cargadas bajo demanda (se limpian los partidos ya jugados) ----------
