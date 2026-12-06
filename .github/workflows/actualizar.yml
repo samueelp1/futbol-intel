@@ -1,0 +1,111 @@
+# Actualización automática en GitHub (con el ordenador apagado): cada 15 min hace lo mismo que el programador del
+# servidor (datos, cuotas con presupuesto de créditos, alineaciones, cartera diaria a partir de las 9:00, liquidación),
+# guarda los datos importantes en el repositorio y publica la página de solo lectura en GitHub Pages.
+# Las claves vienen de los secretos cifrados del repositorio: nunca se escriben en archivos ni en la página.
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Nunca dos ejecuciones a la vez (evita gastar cuota dos veces y choques al guardar)
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Madrid
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Caché de respuestas de las APIs y datos regenerables (instantánea, NBA, bitácoras) de la ejecución anterior
+      - name: Recuperar caché
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            server/.cache
+            server/data
+          key: estado-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: estado-
+
+      # Los datos que se guardan en el repositorio (histórico, cartera, créditos…) mandan sobre la caché
+      - name: Datos del repositorio
+        run: git checkout HEAD -- server/data
+
+      - name: Actualizar
+        id: run
+        run: npm run once
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
+          API_FOOTBALL_SEASON: '2026'
+          ODDS_API_REGIONS: eu
+
+      - name: Guardar caché
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            server/.cache
+            server/data
+          key: estado-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Guardar datos en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add server/data
+          if git diff --cached --quiet; then echo "Sin cambios en los datos"; exit 0; fi
+          git commit -q -m "Datos $(date '+%d/%m/%Y %H:%M')"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
+
+      # Página: solo si hay datos nuevos (o si se lanza a mano). El script aborta si encuentra alguna clave.
+      - name: Generar página
+        if: steps.run.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm run publish:static
+        env:
+          VITE_AUTO: '1'
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
+
+      - name: Subir página
+        if: steps.run.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish
+
+  publicar:
+    needs: actualizar
+    if: needs.actualizar.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

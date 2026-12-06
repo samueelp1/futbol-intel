@@ -1,0 +1,19 @@
+{
+ "2026-12-05": {
+  "lockedAt": "2026-12-05T15:06:31.206Z",
+  "picks": 4,
+  "missing": {
+   "arriesgada": "Solo 1 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 20 sin forzar selecciones.",
+   "muy_arriesgada": "Solo 1 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 40 sin forzar selecciones."
+  }
+ },
+ "2026-12-06": {
+  "lockedAt": "2026-12-06T15:10:41.724Z",
+  "picks": 3,
+  "missing": {
+   "intermedia": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 4 selecciones con sentido de este día no se alcanza una cuota cercana a 10 sin forzar selecciones.",
+   "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 20 sin forzar selecciones.",
+   "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 40 sin forzar selecciones."
+  }
+ }
+}

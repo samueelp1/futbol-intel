@@ -1,0 +1,57 @@
+// Una sola actualización, sin servidor: la usa GitHub Actions cada 15 min (y sirve en local: npm.cmd run once).
+// Hace lo mismo que una comprobación del programador (datos, cuotas con presupuesto, alineaciones, cartera diaria,
+// liquidación), actualiza la NBA si toca y guarda status.json para la página publicada. Después termina.
+import dotenv from 'dotenv';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+// En el ordenador, las claves vienen del .env; en GitHub, de los secretos cifrados (variables de entorno)
+const envFile = path.join(here, '..', '.env');
+if (fs.existsSync(envFile)) dotenv.config({ path: envFile });
+
+const { readKeys } = await import('./keys');
+const { getLatest, runRefresh } = await import('./state');
+const { oddsBudget, schedulerTick } = await import('./scheduler');
+const { getNba, nbaTick } = await import('./nba');
+const { buildStatus } = await import('./status');
+const { CACHE_DIR, DATA_DIR, writeJsonFile } = await import('./util');
+
+// La caché viaja entre ejecuciones de GitHub: se borran las respuestas de hace más de 14 días para que no crezca
+for (const f of fs.readdirSync(CACHE_DIR)) {
+  const p = path.join(CACHE_DIR, f);
+  try { if (Date.now() - fs.statSync(p).mtimeMs > 14 * 86400e3) fs.unlinkSync(p); } catch { /* ignorar */ }
+}
+
+const k = readKeys();
+if (!k.footballData) {
+  console.error('Falta FOOTBALL_DATA_KEY: añade los secretos del repositorio (ver README, «Página automática en GitHub»).');
+  process.exit(1);
+}
+
+const fileSig = (n: string) => { try { return fs.readFileSync(path.join(DATA_DIR, n), 'utf8').length + ':' + fs.statSync(path.join(DATA_DIR, n)).mtimeMs; } catch { return ''; } };
+const before = { v: getLatest()?.version, nba: getNba()?.generatedAt, h: fileSig('history.json') };
+const did: string[] = [];
+
+// Sin instantánea guardada (primera ejecución o caché perdida): una actualización base, sin gastar créditos de cuotas;
+// la comprobación siguiente ya decide qué cuotas tocan con el presupuesto del mes.
+if (!getLatest() || getLatest()!.mode !== 'live') {
+  await runRefresh(k, 'inicio', { force: [], oddsRefresh: [] });
+  did.push('instantánea inicial');
+}
+const tick = await schedulerTick(k);
+if (tick) did.push(tick);
+try {
+  await nbaTick({ bdl: process.env.BALLDONTLIE_KEY?.trim() || undefined, odds: k.odds, oddsRegions: k.oddsRegions }, oddsBudget(k).reserve);
+} catch (e) {
+  did.push(`NBA: error (${(e as Error).message})`);
+}
+
+// Estado para la página (sin el registro de URLs consultadas)
+writeJsonFile('status.json', { ...buildStatus(k), running: null, fetchLog: [] });
+
+const changed = before.v !== getLatest()?.version || before.nba !== getNba()?.generatedAt || before.h !== fileSig('history.json');
+console.log(`${new Date().toLocaleString('es-ES')} · ${did.length ? did.join(' · ') : 'nada que actualizar'} · ${changed ? 'hay cambios' : 'sin cambios'}`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
+process.exit(0);

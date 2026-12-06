@@ -1,0 +1,104 @@
+{
+ "OA-d3690d45037eb1c883632582907881c9": {
+  "comp": "NOR",
+  "kickoff": "2026-12-04T18:00:00Z",
+  "home": "Molde",
+  "away": "Viking"
+ },
+ "OA-55ac2d111ed89d84565fa7e08ba328df": {
+  "comp": "NOR",
+  "kickoff": "2026-12-05T15:00:00Z",
+  "home": "Aalesund",
+  "away": "Bodo/Glimt"
+ },
+ "OA-56a02a03982a905c03953d377b5c6fca": {
+  "comp": "PPL",
+  "kickoff": "2026-12-04T20:17:00Z",
+  "home": "Sp Lisbon",
+  "away": "Maritimo"
+ },
+ "OA-db356900ca7369849202796ddb2f4de3": {
+  "comp": "PPL",
+  "kickoff": "2026-12-05T15:30:00Z",
+  "home": "Nacional",
+  "away": "Benfica"
+ },
+ "OA-215201a5d9c8850949b82127fcb6f441": {
+  "comp": "PPL",
+  "kickoff": "2026-12-05T18:00:00Z",
+  "home": "Santa Clara",
+  "away": "Porto"
+ },
+ "OA-d643fda3f3e74054baee44caef13047b": {
+  "comp": "PPL",
+  "kickoff": "2026-12-05T20:30:00Z",
+  "home": "Sp Braga",
+  "away": "Arouca"
+ },
+ "OA-69aa141b233fae9be6e462098250a8ad": {
+  "comp": "DED",
+  "kickoff": "2026-12-05T15:30:00Z",
+  "home": "Willem II",
+  "away": "Feyenoord"
+ },
+ "OA-ecfbbd9537f81d25746539e719d015a0": {
+  "comp": "DED",
+  "kickoff": "2026-12-05T19:00:00Z",
+  "home": "AZ Alkmaar",
+  "away": "PSV Eindhoven"
+ },
+ "OA-ab69b4103cc49d598c7608d48c77ce26": {
+  "comp": "DED",
+  "kickoff": "2026-12-06T13:30:00Z",
+  "home": "Ajax",
+  "away": "Utrecht"
+ },
+ "OA-1a0b104e0d1de4302de2ed3be2e8f9af": {
+  "comp": "TSL",
+  "kickoff": "2026-12-04T17:00:00Z",
+  "home": "Galatasaray",
+  "away": "Rizespor"
+ },
+ "OA-4ba4e54c3b1b8f062b018f0269025dd7": {
+  "comp": "TSL",
+  "kickoff": "2026-12-05T16:00:00Z",
+  "home": "Buyuksehyr",
+  "away": "Fenerbahce"
+ },
+ "OA-7c0f33a075ab9653f2e16b8d5fb42c8a": {
+  "comp": "TSL",
+  "kickoff": "2026-12-06T13:00:00Z",
+  "home": "Besiktas",
+  "away": "Samsunspor"
+ },
+ "OA-0dc487aae976fbb79c150de91847dfad": {
+  "comp": "TSL",
+  "kickoff": "2026-12-06T16:00:00Z",
+  "home": "Trabzonspor",
+  "away": "Corum"
+ },
+ "OA-477b0a9ba4b6f391f91e097122a1a0bf": {
+  "comp": "PPL",
+  "kickoff": "2026-12-12T20:30:00Z",
+  "home": "Gil Vicente",
+  "away": "Sp Lisbon"
+ },
+ "OA-1f18c4cf2536a1408b75cb4b177fdd8b": {
+  "comp": "DED",
+  "kickoff": "2026-12-13T11:15:00Z",
+  "home": "PSV Eindhoven",
+  "away": "Telstar"
+ },
+ "OA-98c234aac7b1dda0450f78a892f1e986": {
+  "comp": "DED",
+  "kickoff": "2026-12-13T13:30:00Z",
+  "home": "Groningen",
+  "away": "Feyenoord"
+ },
+ "OA-022b0aa470032a22dd22a0c55d67e88a": {
+  "comp": "TSL",
+  "kickoff": "2026-12-12T16:00:00Z",
+  "home": "Eyupspor",
+  "away": "Galatasaray"
+ }
+}

@@ -1,0 +1,19 @@
+node_modules
+dist
+dist-static
+publish
+# Claves: NUNCA al repositorio (en GitHub van en los secretos cifrados)
+.env
+.claude
+# Caché de respuestas de las APIs: va en la caché de GitHub Actions, no en el repositorio
+server/.cache
+# Datos: solo se guardan en el repositorio los importantes y pequeños; el resto es regenerable
+server/data/*
+!server/data/history.json
+!server/data/dailyLog.json
+!server/data/quota-odds.json
+!server/data/oddsLog.json
+!server/data/secondaryFixtures.json
+!server/data/fixtureLog.json
+!server/data/settings.json
+*.tmp

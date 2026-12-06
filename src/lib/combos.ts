@@ -1,0 +1,226 @@
+// Constructor de combinadas: búsqueda exhaustiva acotada sobre selecciones que superan el control de calidad.
+import { COMPETITIONS } from '../types';
+import { CONF_ORDER, type Confidence, type EvaluatedSelection } from './evaluate';
+
+export interface ComboDef {
+  key: string;
+  label: string;
+  target: number;
+  minLegs: number;
+  maxLegs: number;
+}
+
+export const COMBO_DEFS: ComboDef[] = [
+  { key: 'conservadora', label: 'Conservadora', target: 2, minLegs: 2, maxLegs: 3 },
+  { key: 'equilibrada', label: 'Equilibrada', target: 5, minLegs: 2, maxLegs: 4 },
+  { key: 'intermedia', label: 'Intermedia', target: 10, minLegs: 2, maxLegs: 5 },
+  { key: 'arriesgada', label: 'Arriesgada', target: 20, minLegs: 3, maxLegs: 6 },
+  { key: 'muy_arriesgada', label: 'Muy arriesgada', target: 40, minLegs: 3, maxLegs: 7 },
+];
+
+export type ComboMode = 'probabilidad' | 'valor';
+/**
+ * estricta: todas las reglas de calidad y de valor esperado.
+ * sensata: respaldo para que haya combinada cada día: favoritos razonables en los que el modelo y el mercado
+ * coinciden (nada de «errores de cuota»), sin exigir valor esperado positivo.
+ */
+export type ComboTier = 'estricta' | 'sensata';
+
+export interface ComboResult {
+  def: ComboDef;
+  mode: ComboMode;
+  legs: EvaluatedSelection[];
+  totalOdds: number;
+  jointProb: number;
+  ev: number;
+  confidence: Confidence;
+  correlationNotes: string[];
+  alternatives: number;
+  variant: number;
+  /** Nivel de exigencia con el que se ha construido */
+  tier?: ComboTier;
+  noProposalReason?: string;
+}
+
+/** Margen alrededor de la cuota objetivo. */
+const TOL: Record<ComboTier, [number, number]> = { estricta: [0.8, 1.3], sensata: [0.8, 1.4] };
+
+const checkFails = (s: EvaluatedSelection, id: number) => s.checks.find((c) => c.id === id)?.pass === false;
+
+/**
+ * Selección «con sentido» para la combinada de respaldo. El ancla es el MERCADO, no el valor esperado:
+ *  - favorito según el mercado sin margen (≥ 45 %) y probable para la estimación final (≥ 45 %), cuota 1,10–3;
+ *  - el modelo no lo contradice: también le da al menos un 45 %;
+ *  - la cuota de Winamax no está descolgada (como mucho un 8 % por encima de la cuota justa): nada de «errores de cuota»;
+ *  - lesiones comprobadas y valor esperado no peor que −15 % por pata (el margen de Winamax en el 1X2 ronda el 7-10 %).
+ */
+export function sensibleForCombos(s: EvaluatedSelection): boolean {
+  if (!s.odds || s.odds < 1.1 || s.odds > 3) return false;
+  if (s.group === 'jugadores' || s.fair === undefined) return false;
+  if (s.fair < 0.45 || s.estimated < 0.45 || s.prob < 0.45) return false;
+  if (s.odds * s.fair > 1.08) return false;
+  if (checkFails(s, 3)) return false;
+  return (s.ev ?? -1) >= -0.15;
+}
+
+export function eligibleForCombos(s: EvaluatedSelection, mode: ComboMode, tier: ComboTier = 'estricta'): boolean {
+  if (tier === 'sensata') return sensibleForCombos(s);
+  if (!s.odds || s.odds < 1.12 || s.odds > 6) return false;
+  if (s.confidence !== 'Alta' && s.confidence !== 'Media') return false;
+  if (s.checks.some((c) => c.critical && c.pass === false)) return false;
+  if (s.dataGaps.length) return false;
+  if (mode === 'valor') return (s.ev ?? -1) > 0.02;
+  return (s.ev ?? -1) >= -0.03 && s.estimated >= 0.3;
+}
+
+const familyType = (s: EvaluatedSelection) => s.id.split(':')[0];
+/** Partido de una liga secundaria (Noruega, Portugal…): solo sirve para completar la cuota de una combinada. */
+export const isSecondaryLeg = (s: EvaluatedSelection) => !!COMPETITIONS[s.competition as keyof typeof COMPETITIONS]?.secondary;
+/** Penalización por pata de liga secundaria: solo entran si hacen falta para llegar a la cuota (o mejoran mucho la combinada). */
+const SECONDARY_PENALTY = 0.85;
+/** Límite de patas del mismo tipo de mercado. El 1X2 de partidos distintos no tiene esa concentración (y Winamax solo publica el 1X2). */
+const tooManyOfType = (legs: EvaluatedSelection[], s: EvaluatedSelection) => familyType(s) !== '1X2' && legs.filter((l) => familyType(l) === familyType(s)).length >= 3;
+
+/** Fecha local (aaaa-mm-dd) del inicio de un partido: las combinadas se construyen con partidos de un mismo día. */
+export const localDay = (iso: string) => new Date(iso).toLocaleDateString('sv-SE');
+
+/** Días con selecciones elegibles para combinadas, en orden. */
+export function comboDays(all: EvaluatedSelection[], now = Date.now()): string[] {
+  return [...new Set(all.filter((s) => s.odds && new Date(s.kickoff).getTime() > now - 2 * 3600e3).map((s) => localDay(s.kickoff)))].sort();
+}
+
+/**
+ * Combinada para una cuota objetivo. En el modo «probabilidad», si ninguna combinación supera todas las reglas, se
+ * construye la de respaldo «con sentido» (ver sensibleForCombos) para que haya propuesta cada día salvo que no haya
+ * nada razonable. El modo «valor» nunca relaja sus reglas.
+ */
+export function buildCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, variant = 0, now = Date.now(), day?: string): ComboResult {
+  const strict = searchCombo(all, def, mode, 'estricta', variant, now, day);
+  if (!strict.noProposalReason || mode === 'valor') return strict;
+  const sens = searchCombo(all, def, mode, 'sensata', variant, now, day);
+  if (!sens.noProposalReason) return sens;
+  return { ...strict, noProposalReason: `${strict.noProposalReason} Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): ${sens.noProposalReason}` };
+}
+
+function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, tier: ComboTier, variant: number, now: number, day?: string): ComboResult {
+  const base: ComboResult = { def, mode, tier, legs: [], totalOdds: 1, jointProb: 1, ev: 0, confidence: 'Sin recomendación', correlationNotes: [], alternatives: 0, variant };
+  const [TOL_LO, TOL_HI] = TOL[tier];
+  // Solo partidos que no han empezado (margen 2 h) y, si se indica, todos del mismo día
+  const upcoming = all.filter((s) => new Date(s.kickoff).getTime() > now - 2 * 3600e3 && (!day || localDay(s.kickoff) === day));
+  // Por partido, como máximo las 3 mejores selecciones candidatas
+  const byFx = new Map<string, EvaluatedSelection[]>();
+  // Rango de cuota por pata coherente con el objetivo (evita patas de 1.05 para llegar a 40)
+  const legLo = Math.max(1.1, Math.pow(def.target, 1 / def.maxLegs) * 0.85);
+  const legHi = Math.min(tier === 'sensata' ? 3 : 6, Math.pow(def.target, 1 / def.minLegs) * 1.3);
+  for (const s of upcoming.filter((x) => eligibleForCombos(x, mode, tier) && (x.odds as number) >= legLo && (x.odds as number) <= legHi)) byFx.set(s.fixtureId, [...(byFx.get(s.fixtureId) ?? []), s]);
+  const score = (s: EvaluatedSelection) => (mode === 'valor' ? (s.ev ?? 0) : s.estimated) + CONF_ORDER.indexOf(s.confidence) * 0.02;
+  let cands: EvaluatedSelection[] = [];
+  for (const list of byFx.values()) cands.push(...list.sort((a, b) => score(b) - score(a)).slice(0, 3));
+  cands = cands.sort((a, b) => score(b) - score(a)).slice(0, 24);
+  const what = tier === 'sensata' ? 'selección(es) con sentido' : `selección(es) superan el control de calidad para el modo «${mode}»`;
+  if (cands.length < def.minLegs) {
+    return { ...base, noProposalReason: `Solo ${cands.length} ${what}${day ? ' este día' : ''} en el rango de cuota de esta combinada.` };
+  }
+  const lo = def.target * TOL_LO;
+  const hi = def.target * TOL_HI;
+  const maxOdds = Math.max(...cands.map((c) => c.odds as number));
+  const sols: { legs: EvaluatedSelection[]; odds: number; p: number; obj: number }[] = [];
+  const legs: EvaluatedSelection[] = [];
+  const usedFx = new Set<string>();
+  let nodes = 0;
+  const dfs = (start: number, odds: number, p: number) => {
+    if (++nodes > 400000) return;
+    // Al menos una pata de una liga principal: las secundarias solo completan
+    if (legs.length >= def.minLegs && odds >= lo && odds <= hi && legs.some((l) => !isSecondaryLeg(l))) {
+      const ev = p * odds - 1;
+      const nSec = legs.filter(isSecondaryLeg).length;
+      const obj = mode === 'valor' ? ev - 0.03 * nSec : p * Math.pow(SECONDARY_PENALTY, nSec);
+      sols.push({ legs: [...legs], odds, p, obj });
+    }
+    if (legs.length >= def.maxLegs || odds > hi) return;
+    if (odds * Math.pow(maxOdds, def.maxLegs - legs.length) < lo) return;
+    for (let i = start; i < cands.length; i++) {
+      const c = cands[i];
+      if (usedFx.has(c.fixtureId)) continue; // nunca dos selecciones del mismo partido (correlación)
+      if (tooManyOfType(legs, c)) continue; // evita concentrar el mismo tipo de evento
+      if (c.group === 'jugadores' && legs.filter((l) => l.group === 'jugadores').length >= 2) continue;
+      legs.push(c);
+      usedFx.add(c.fixtureId);
+      dfs(i + 1, odds * (c.odds as number), p * c.estimated);
+      legs.pop();
+      usedFx.delete(c.fixtureId);
+    }
+  };
+  dfs(0, 1, 1);
+  if (!sols.length) {
+    return { ...base, noProposalReason: `Con las ${cands.length} ${tier === 'sensata' ? 'selecciones con sentido' : 'selecciones fundamentadas'} ${day ? 'de este día ' : ''}no se alcanza una cuota cercana a ${def.target} sin forzar selecciones.` };
+  }
+  sols.sort((a, b) => b.obj - a.obj);
+  // Variantes distintas: se descartan las que son subconjunto/superconjunto de una ya elegida
+  const distinct: typeof sols = [];
+  for (const s of sols) {
+    const ids = new Set(s.legs.map((l) => l.fixtureId + l.id));
+    if (distinct.every((d) => d.legs.filter((l) => ids.has(l.fixtureId + l.id)).length < Math.min(d.legs.length, s.legs.length)))
+      distinct.push(s);
+    if (distinct.length >= 10) break;
+  }
+  const pick = distinct[variant % distinct.length];
+  return { ...finalizeCombo(base, pick.legs), alternatives: distinct.length };
+}
+
+/** Cuota total, probabilidad conjunta, VE, confianza y notas de correlación de un conjunto de patas. */
+export function finalizeCombo(base: ComboResult, legs: EvaluatedSelection[]): ComboResult {
+  const odds = legs.reduce((a, l) => a * (l.odds as number), 1);
+  const p = legs.reduce((a, l) => a * l.estimated, 1);
+  const minConf = Math.min(...legs.map((l) => CONF_ORDER.indexOf(l.confidence)));
+  const conf = Math.max(1, minConf - (legs.length >= 5 ? 1 : 0) - (p < 0.05 ? 1 : 0));
+  const notes = [
+    'Una sola selección por partido: se evita la correlación intra-partido (p. ej. «gana X» + «over» del mismo encuentro).',
+    'La probabilidad conjunta asume independencia entre partidos distintos; es una aproximación razonable pero no exacta (p. ej. condiciones meteorológicas comunes o jornadas con rotaciones generalizadas).',
+  ];
+  const sameComp = new Map<string, number>();
+  for (const l of legs) sameComp.set(l.competition, (sameComp.get(l.competition) ?? 0) + 1);
+  if ([...sameComp.values()].some((v) => v >= 3)) notes.push('Tres o más patas de la misma competición y día: posible correlación débil por contexto común.');
+  if (base.tier === 'sensata') notes.unshift('Combinada «con sentido»: ninguna combinación supera hoy todos los filtros de valor, así que se han elegido favoritos razonables en los que el modelo y el mercado coinciden. No busca valor esperado positivo: el VE negativo refleja el margen de la casa en cada pata.');
+  const nSec = legs.filter(isSecondaryLeg).length;
+  if (nSec) notes.push(`${nSec} pata(s) de ligas secundarias (${[...new Set(legs.filter(isSecondaryLeg).map((l) => COMPETITIONS[l.competition as keyof typeof COMPETITIONS].short))].join(', ')}) para completar la cuota: sin lesiones ni alineaciones de esos equipos; modelo basado en resultados${legs.some((l) => l.competition === 'NOR' && isSecondaryLeg(l)) ? ' (en Noruega sin xG)' : ' y xG'} de football-data.co.uk.`);
+  if (legs.some((l) => checkFails(l, 1))) notes.push('Alguna cuota tiene varias horas: compruébala en Winamax antes de apostar.');
+  return { ...base, legs, totalOdds: odds, jointProb: p, ev: p * odds - 1, confidence: CONF_ORDER[conf], correlationNotes: notes, noProposalReason: undefined };
+}
+
+/**
+ * Alternativas para la pata i de una combinada: selecciones que cumplen las mismas reglas (mismo día, elegibles en
+ * el modo, sin repetir partido con las otras patas, límites por tipo de mercado y de jugador) y que mantienen la
+ * cuota total dentro del margen del objetivo. Ordenadas por lo que optimiza el modo.
+ */
+export function legAlternatives(c: ComboResult, i: number, all: EvaluatedSelection[], max = 2, now = Date.now()): EvaluatedSelection[] {
+  const cur = c.legs[i];
+  if (!cur) return [];
+  const others = c.legs.filter((_, j) => j !== i);
+  const day = localDay(cur.kickoff);
+  const tier = c.tier ?? 'estricta';
+  const lo = c.def.target * TOL[tier][0], hi = c.def.target * TOL[tier][1];
+  const restOdds = others.reduce((a, l) => a * (l.odds as number), 1);
+  const restP = others.reduce((a, l) => a * l.estimated, 1);
+  const usedFx = new Set(others.map((l) => l.fixtureId));
+  const opts = all.filter((s) => {
+    if (s.fixtureId === cur.fixtureId && s.id === cur.id) return false;
+    if (usedFx.has(s.fixtureId) || localDay(s.kickoff) !== day || new Date(s.kickoff).getTime() < now - 2 * 3600e3) return false;
+    if (!eligibleForCombos(s, c.mode, tier)) return false;
+    const total = restOdds * (s.odds as number);
+    if (total < lo || total > hi) return false;
+    if (tooManyOfType(others, s)) return false;
+    if (s.group === 'jugadores' && others.filter((l) => l.group === 'jugadores').length >= 2) return false;
+    if (isSecondaryLeg(s) && others.every(isSecondaryLeg)) return false; // siempre al menos una pata principal
+    return true;
+  });
+  const obj = (s: EvaluatedSelection) => (c.mode === 'valor' ? restP * s.estimated * restOdds * (s.odds as number) - 1 : restP * s.estimated);
+  // Variedad: como mucho una alternativa por partido
+  const out: EvaluatedSelection[] = [];
+  for (const s of opts.sort((a, b) => obj(b) - obj(a))) {
+    if (out.some((o) => o.fixtureId === s.fixtureId)) continue;
+    out.push(s);
+    if (out.length >= max) break;
+  }
+  return out;
+}

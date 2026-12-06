@@ -1,0 +1,163 @@
+# Football Betting Intelligence
+
+Plataforma de análisis futbolístico y detección de oportunidades estadísticas para Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Champions League y Europa League.
+
+React + TypeScript (Vite) en el frontend, Express en el backend. Las claves de API **solo** viven en el servidor (`.env`); el navegador nunca las ve.
+
+> ⚠️ Herramienta de análisis. Las probabilidades son estimaciones, no certezas. Juega con responsabilidad (+18) — [jugarbien.es](https://www.jugarbien.es).
+
+## Arranque
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+(En PowerShell usa `npm.cmd`: Windows bloquea por defecto el script `npm.ps1`.)
+
+- Frontend: http://localhost:5173 · API: http://localhost:8787 (Vite redirige `/api` al servidor).
+- Sin claves, la app arranca en **modo demo** con datos **ficticios** claramente marcados (equipos, jugadores, lesiones, árbitros y cuotas inventados).
+- Producción: `npm run build` y luego `npm start` (Express sirve `dist/`).
+- Pruebas: `npm.cmd test` (modelos, cruce de nombres entre proveedores y dos actualizaciones en vivo simuladas, sin llamadas reales).
+
+## Modo en vivo: APIs y claves
+
+Copia `.env.example` a `.env` y rellena lo que tengas. Reinicia `npm run dev`.
+
+| Variable | Proveedor | Para qué | Plan gratuito |
+|---|---|---|---|
+| `FOOTBALL_DATA_KEY` (**obligatoria**) | [football-data.org](https://www.football-data.org/client/register) | Calendario, resultados (forma), clasificaciones, árbitro | 10 req/min. PL, PD, BL1, SA, FL1, CL. **EL no incluida** |
+| `API_FOOTBALL_KEY` | [API-Football](https://dashboard.api-football.com/register) | Lesiones/sanciones, XI confirmados (~1 h antes), contraste de calendario | 100 req/día. **Gratis: solo ayer/hoy/mañana y sin estadísticas de la temporada actual** (jugadores pendientes) |
+| (sin clave) | [football-data.co.uk](https://www.football-data.co.uk) | Tiros, a puerta, córneres, faltas y tarjetas por partido (5 ligas); árbitros y designaciones (Inglaterra) | CSV gratuitos, ~2 actualizaciones/semana |
+| (sin clave) | [Fantasy Premier League](https://fantasy.premierleague.com) | Jugadores de la Premier con xG/xA, bajas oficiales y registro partido a partido (minutos, titularidad, goles, asistencias, amarillas) | API pública |
+| (sin clave) | [premierleague.com](https://www.premierleague.com/stats) | Tiros (bloqueados incluidos), tiros a puerta y faltas de cada jugador de la Premier en la temporada | API que usa la propia web (no documentada; si falla, última copia guardada) |
+| (clave pública de la web) | [laliga.com](https://www.laliga.com/estadisticas-avanzadas) | Jugadores de LaLiga: minutos, titularidades, goles, asistencias, tiros, tiros a puerta, faltas, tarjetas | API que usa la propia web (no documentada; si falla, última copia guardada) |
+| (sin clave) | [legaseriea.it](https://www.legaseriea.it/serie-a/statistiche/giocatori) | Jugadores de la Serie A: lo mismo que LaLiga + xG | API que usa la propia web (no documentada; si falla, última copia guardada) |
+| `ODDS_API_KEY` | [The Odds API](https://the-odds-api.com/) | Cuotas 1X2, totales y hándicaps | 500 créditos/mes (3 por competición y descarga) |
+
+## Actualización
+
+El servidor guarda la última instantánea (`server/data/snapshot.json`) y la sirve al abrir la app sin gastar peticiones. Hay tres formas de actualizar:
+
+- **Automática** (interruptor «Auto», activada por defecto). Funciona **mientras el servidor esté encendido**, aunque cierres la pestaña. Cada minuto decide qué hace falta:
+  - **Alineaciones:** cada 5 min para partidos que empiezan en < 75 min, hasta tener los dos XI. Entonces recalcula y registra la fase «alineaciones».
+  - **Partidos, resultados y lesiones:** cada 30 min (lesiones con caché de 3 h).
+  - **Cuotas:** solo competiciones con partidos en < 36 h, como mucho cada 6 h (cada 2 h si un partido empieza en < 3 h) y solo si quedan créditos para el resto del mes (reserva = 40 + 10 × días que faltan).
+- **«Actualizar»**: fuerza todas las fuentes, reutilizando lo muy reciente (cuotas < 15 min, lesiones < 30 min, partidos < 5 min). Tarda unos segundos (hasta ~1 min si hay que pedir mucho a football-data, por su límite de 10/min).
+- **Por partido**: «Revisión previa» (lesiones, horario y cuotas de su competición) y «Revisar alineaciones» (desde 3 h antes del inicio).
+
+Tras cada actualización se comparan los datos con los anteriores. Se detectan cuotas que se mueven ≥ 5 %, bajas nuevas o que cambian de estado, XI confirmados (con quién estaba en duda y juega o no), cambios de horario, resultados y value bets que aparecen o desaparecen. Todo eso sale en un aviso, en «Cambios recientes» del Dashboard y en cada partido. La pestaña «Fuentes y modelos» muestra las cuotas de uso que quedan, la antigüedad de las cuotas y una bitácora de cada actualización.
+
+Los nombres de equipos se cruzan entre proveedores exigiendo coincidencia de local, visitante y fecha, uno a uno (nunca «Real Sociedad» con «Real Madrid»). Lo que no se puede emparejar con seguridad no se usa y se avisa.
+
+### Qué NO está conectado (y se muestra como «pendiente de conexión»)
+
+- **xG/xGA fuera de la Premier y posesión**: el xG de la Premier sale del Fantasy Premier League (suma del xG de los jugadores en cada jornada; las jornadas dobles se omiten). El resto de ligas y la Champions usan goles reales y su confianza máxima es **media**.
+- **Cuotas de córneres y tarjetas**: la app calcula sus probabilidades, pero no su valor esperado. Tampoco las de **jugadores**: Winamax no las publica en The Odds API (ver abajo); puedes escribir tu cuota de Winamax en el detalle de cada selección.
+- **Jugadores de Bundesliga, Ligue 1 y competiciones europeas** y **árbitros fuera de Inglaterra**: sin fuente oficial completa (bundesliga.com no da tiros a puerta, minutos ni titularidades; ligue1.com no da titularidades; uefa.com tiene muy pocos partidos por jugador). Understat y similares se descartaron.
+
+### Página automática en GitHub (sin el ordenador encendido)
+
+GitHub Actions (`.github/workflows/actualizar.yml`) hace cada 15 minutos lo mismo que el programador del servidor, con `npm run once` (`server/runOnce.ts`): datos, cuotas con el presupuesto de créditos, alineaciones, cartera diaria a partir de las 9:00 (hora de Madrid) y liquidación. Después publica la página de solo lectura en GitHub Pages.
+
+- **Claves:** van en los secretos cifrados del repositorio (Settings → Secrets and variables → Actions): `FOOTBALL_DATA_KEY`, `API_FOOTBALL_KEY`, `ODDS_API_KEY` y `BALLDONTLIE_KEY`. Nunca se escriben en archivos ni en la página. El script de publicación aborta si encuentra alguna. Los nombres de la caché ya no llevan la clave dentro.
+- **Datos:**
+  - En el repositorio, con un commit cada vez que cambian: histórico, cartera diaria, créditos y cuotas de cierre (ver `.gitignore`).
+  - En la caché de GitHub Actions: la caché de respuestas de las APIs (`server/.cache`, se borra lo que tenga más de 14 días) y los datos regenerables (instantánea, NBA, bitácoras).
+- **Página:** se regenera solo cuando hay datos nuevos y carga siempre los archivos frescos.
+- **En el ordenador:** `Abrir Football Intel.bat` baja antes los datos de GitHub (los de la nube mandan) y arranca el servidor con `CARTERA_DIARIA=off`, para que la cartera la elija solo GitHub. Los cambios locales en `server/data` se descartan al arrancar.
+- **Si GitHub deja de ejecutarlo:** en repositorios públicos los flujos programados se desactivan tras 60 días sin actividad. Se reactiva en la pestaña Actions → «Actualizar y publicar» → Enable workflow.
+- **Puntualidad:** GitHub puede retrasar las ejecuciones programadas unos minutos.
+
+### Seguimiento: cartera diaria ficticia
+
+La pestaña Seguimiento lleva una cartera con dinero ficticio. Cada día se eligen **1 apuesta simple** y **1 combinada por cada cuota objetivo** (≈2, 5, 10, 20 y 40), con **10 €** en cada una.
+
+- **Cuándo se eligen:** en la primera actualización del servidor a partir de las 9:00, solo con partidos que aún no han empezado. Una vez elegidas no se cambian (registro en `server/data/dailyLog.json`). Si el servidor está apagado todo el día, ese día no hay cartera.
+- **La simple:** la value bet recomendada de una liga principal con más sentido: confianza Alta o Media, cuota 1,40–4, al menos un 40 % de probabilidad, ordenada por confianza y después por VE × probabilidad. Si no hay ninguna, el favorito «con sentido» que mejor paga para su probabilidad.
+- **Las combinadas:** las del modo «Mayor probabilidad» de la pestaña Combinadas, incluida la de respaldo «con sentido». Si no se puede formar una sin forzar, ese hueco queda vacío y se muestra el motivo.
+- **Mercados:** solo los que se liquidan solos con el marcador (sin mercados de jugador).
+- **Liquidación:** automática. Cada pata guarda su resultado y el marcador, también en combinadas ya perdidas, para ver qué falló. Una pata nula cuenta como cuota 1.
+- **La cuenta:** por día (apostado, beneficio y saldo acumulado), por tipo de apuesta y total. Las estadísticas de todas las value bets (calibración, CLV…) siguen debajo, en «Validación del modelo».
+- El 5/12/2026 se puso el seguimiento a cero; el histórico anterior está en `server/data/history-copia-2026-12-05.json`.
+
+### Ligas secundarias (solo para completar combinadas)
+
+- **Qué entra:** solo los partidos de unos pocos equipos: Noruega (Viking y Bodø/Glimt), Portugal (Benfica, Porto, Sporting CP, SC Braga), Países Bajos (Ajax, PSV, Feyenoord, AZ) y Turquía (Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor). La lista está en `src/types.ts` (`secondary.focus`, con el nombre del CSV).
+- **Datos (gratis, sin claves nuevas):** football-data.co.uk da los resultados de la temporada de toda la liga (los rivales también se valoran) y, salvo Noruega, tiros, córneres, tarjetas y **xG** por partido; con ellos se calculan la clasificación y la forma. El calendario sale de la lista de eventos de The Odds API (no gasta créditos) y el resultado final de API-Football o del CSV, para liquidar el histórico.
+- **Cuotas:** solo 1X2 (lo único que publica Winamax): **1 crédito por liga** y actualización (las ligas principales cuestan 3).
+- **Uso:** nunca salen como value bet. En Combinadas solo completan la cuota: cada pata secundaria penaliza la combinada (×0,85 en la probabilidad), siempre hay al menos una pata de liga principal y se marcan como «relleno». Sin lesiones ni alineaciones de esos equipos (la combinada lo avisa).
+
+### Mercados de jugador de fútbol (Premier League, LaLiga y Serie A)
+
+- **Datos Premier:** FPL partido a partido + premierleague.com (tiros y tiros a puerta de la temporada). Se actualizan con cada actualización; los partidos nuevos entran solos.
+- **Datos LaLiga y Serie A:** webs oficiales laliga.com y legaseriea.it (datos Opta: minutos, titularidades, goles, asistencias, tiros con bloqueados, tiros a puerta, faltas, tarjetas; xG solo en la Serie A). Son las API que usan esas webs (laliga.com con la clave pública de su propia web, sustituible con `LALIGA_WEB_KEY` en `.env`); si fallan, última copia guardada con aviso.
+- **Registro partido a partido (LaLiga y Serie A):** estas webs solo dan totales de temporada. En cada actualización se guardan los totales (`server/data/league_logs.json`); cuando la web suma un partido a un equipo, la diferencia son los datos de cada jugador en ese partido, **tiros incluidos**. Empieza a llenarse desde la puesta en marcha; si el servidor está apagado mientras un equipo juega dos partidos, esos dos no entran (se avisa).
+- **Titularidad:** últimos partidos del equipo con más peso a lo reciente (×0,65 por partido hacia atrás) × probabilidad oficial de jugar (solo Premier). Medido fuera de muestra en la Premier 2026-27: log-loss 0,539 frente a 0,591 con la proporción de toda la temporada. En LaLiga y Serie A, los partidos anteriores al registro cuentan con la proporción de titularidades de la temporada, así que al principio la estimación es la de toda la temporada (menos precisa) y mejora jornada a jornada; las bajas salen de API-Football (solo ayer/hoy/mañana).
+- **Probabilidades:** goleador, 1+/2+ tiros a puerta, 1+/2+/3+ tiros y asistencia (vista «Tiros y goles»); tarjeta del jugador y 1+/2+ faltas cometidas (vista «Tarjetas y faltas»). Tarjeta: amarillas/90 × factor del árbitro si hay historial; faltas: tasa propia del jugador, sin ajuste por rival. Tasa por 90' de la temporada contraída hacia la media de su posición × minutos esperados **si juega** (estas apuestas se suelen anular si no participa) × fuerza del partido. El modelo de goleador está bien calibrado fuera de muestra (8,8 % previsto frente a 8,5 % real en 2.596 actuaciones); los tiros no se pueden validar partido a partido porque la fuente solo da totales de temporada.
+- **Con el XI confirmado** (API-Football lo publica 20-40 min antes; la app lo consulta sola desde 75 min antes, o a mano): la tabla se queda solo con los titulares (titularidad 100 %), el selector marca esos partidos con «● XI» y aparecen los destacados (2 titulares más probables en 2+ tiros, 1+ a puerta, goleador, tarjeta y 2+ faltas). Bajo cada probabilidad va la **cuota mínima** de Winamax a partir de la cual tendría valor (1,03 ÷ probabilidad). El histórico liquida solo goleador, asistencia, tarjeta y tiros (las faltas no están en el registro por partido).
+- **Cuotas:** Winamax no publica cuotas de jugadores en The Odds API, así que la tabla muestra solo probabilidades (pulsa una celda y escribe la cuota de Winamax para ver su valor). La descarga bajo demanda de otras casas (1xBet, 3 créditos por partido) solo se ofrece si no hay cuotas de Winamax.
+- **Valor:** son mercados de una sola cara (solo «más de»), así que el margen no se puede quitar con precisión. Por eso el nivel del modelo se calibra con la media del mercado en los titulares probables (desplazamiento en escala logit por tipo de apuesta, mínimo 12 jugadores) y solo cuenta como valor lo que se aparta de ese patrón. Las casas tasan a los suplentes casi como titulares: un jugador con titularidad < 70 % nunca se recomienda. Entran en Value bets (filtro «Jugadores») y en Combinadas (una selección por partido, como mucho 2 de jugador).
+- **Perfiles tácticos**: requieren datos de eventos. La pestaña táctica lo indica en vez de inventar.
+- **Alineaciones probables** (solo confirmadas, ~1 h antes).
+
+Siguiente paso natural: un plan de API-Football con `fixtures/statistics` (tiros, córneres, tarjetas, xG por partido) para activar esos mercados.
+
+## Secciones: Fútbol y NBA
+
+Arriba del menú lateral hay dos secciones grandes:
+
+- **Fútbol:** todo lo anterior, más la **Copa del Rey**. Su calendario y sus cuotas salen de The Odds API, porque football-data.org no la incluye gratis. Los equipos de categorías inferiores no tienen datos, así que en esos partidos no se calcula modelo y se muestran las probabilidades del mercado sin margen.
+- **NBA:** usa `BALLDONTLIE_KEY` (gratis, 5 peticiones/min). De balldontlie salen los equipos y los partidos de la temporada; la app guarda los partidos y en cada actualización solo pide los últimos días. Las cuotas (ganador, hándicap y total) vienen de The Odds API.
+  - **Modelo:** ataque y defensa por equipo con los resultados (más peso a lo reciente) y ventaja de campo estimada con los datos. Juega en noches seguidas: −1,5 pts. Margen y total siguen una normal, con su desviación medida en los residuos.
+  - **Probabilidad estimada:** 30 % modelo y 70 % mercado sin margen, corrigiendo el sesgo de cada tipo de mercado.
+  - **Jugadores (nba.com, sin clave):** en cada actualización (cada 30 min) se descarga de `stats.nba.com` el registro jugador-partido de toda la temporada en una sola petición. Es la API que usa la propia web nba.com/stats: no está documentada, y si falla se usa la última copia guardada con aviso. Los partidos nuevos entran solos.
+    - Previsión de puntos, rebotes, asistencias y triples: minutos esperados (últimos 20 partidos, más peso a lo reciente) × producción por minuto de la temporada × ajuste por rival (no se aplica en triples, porque no mejoraba).
+    - Distribución binomial negativa con dispersión y calibración medidas **fuera de muestra**: cada partido se predice solo con los anteriores. Las métricas están en «Fuentes, modelo y limitaciones».
+    - Un jugador que no jugó el último partido de su equipo se marca como «¿baja?» y nunca se recomienda.
+  - **Cuotas de jugadores (bajo demanda):** no se descargan solas. En Jugadores → «Cargar cuotas de este partido» cuestan 4 créditos de The Odds API por partido (puntos, rebotes, asistencias y triples), y la app nunca baja de 20 créditos. Para cada línea se usa la casa de menor margen; la probabilidad estimada es 35 % modelo y 65 % mercado sin margen, y hay valor si el VE supera el +3 %. Entran en Value bets (filtro «Jugadores») y en Combinadas, con una selección por partido para no combinar apuestas correlacionadas.
+  - **Pestañas:** Partidos, Jugadores, Clasificación (calculada con los resultados), Value bets y Combinadas (mismo día, cuota objetivo).
+  - **Límites:** no hay parte oficial de lesiones, así que la confianza máxima es «media». Confirma siempre que el jugador juega.
+
+## Copia privada para el móvil (solo lectura)
+
+`npm.cmd run publish:static` genera en `publish/` una copia de solo lectura con los datos de la última actualización del servidor: la app entera en una página, más `snapshot.json`, `changes.json`, `history.json` y `status.json`. El script aborta si encuentra cualquier clave del `.env` en los archivos. Esa carpeta se publica como Artifact privado de claude.ai (solo visible con tu cuenta). La copia no se conecta a las APIs: para refrescarla, vuelve a generarla y publícala en el mismo enlace.
+
+## Estructura
+
+```
+server/            Express: proxy de APIs, caché, histórico inmutable (server/data/history.json)
+  state.ts         Ejecuta actualizaciones, detecta cambios (diff.ts), registra y liquida el histórico
+  scheduler.ts     Actualización automática con presupuesto de cuotas
+  providers/       football-data.org, API-Football, The Odds API
+  snapshot.ts      Normaliza todo al modelo de datos común (src/types.ts) sin inventar nada
+src/lib/           Modelos: stats, model (Poisson/Dixon-Coles/Monte Carlo/mercados), odds, evaluate
+                   (confianza + control de calidad), combos, tactics, tracking
+src/data/demo.ts   Generador de datos FICTICIOS
+src/tabs/          Las 10 pestañas
+```
+
+## Modelos (resumen)
+
+1. **Valoración de equipos**: últimos 10 partidos con decaimiento, 70 % xG ajustado por regresión + 30 % goles, neutralizando campo y ponderando la calidad del rival; contracción hacia la media de liga.
+2. **Regresión goles ~ xG** (MCO) sobre todo el dataset.
+3. **Poisson bivariante + Dixon-Coles** → 1X2, doble oportunidad, DNB, hándicaps, over/under 0.5–4.5, ambos marcan, goles por equipo y por parte.
+4. **Monte Carlo** (20.000 simulaciones) con incertidumbre de parámetros (λ ~ Gamma).
+5. **Ajustes**: bajas ponderadas por estado, XI confirmado, descanso, carga, fuerza de liga en Europa.
+6. **Córneres/tarjetas/faltas**: binomial negativa. **Jugadores**: tasas por 90' contraídas × minutos esperados si juega × factor del partido; calibradas con el mercado cuando hay cuotas.
+7. **Valor**: margen eliminado con el método de potencia; probabilidad estimada = mezcla modelo/mercado (modelo 25-45 % con xG, 20-40 % sin xG); VE = p × cuota − 1; umbral +2 %.
+8. **Confianza** y **control de calidad de 10 puntos** (los fallos críticos rebajan o descartan).
+9. **Corrección de sesgo sistemático**: en cada tipo de selección (con xG y sin xG por separado, mínimo 8 partidos) se mide la desviación media del modelo frente al mercado sin margen y se resta, para que solo cuente como valor lo específico de cada partido.
+12. **Enfrentamientos directos**: cada partido muestra los últimos 5 enfrentamientos (football-data.org, todas las competiciones y temporadas), con el balance del local, goles por partido, ambos marcan y más de 2.5. Se piden al abrir el partido y se guardan 24 h. Es contexto: el modelo no lo usa.
+11. **Cuotas: Winamax**. El valor esperado, las value bets, las combinadas y la cuota de cierre usan el precio de Winamax (web francesa en The Odds API; en España puede variar un poco). La probabilidad justa del mercado sigue saliendo de la casa con menor margen. **En The Odds API, Winamax solo publica el 1X2**: los demás mercados (más/menos, hándicaps, jugadores) no tienen cuota en la app; en el detalle de cada selección puedes escribir la cuota que veas en Winamax para saber si tiene valor. Por eso ya no se descargan cuotas de jugadores (Winamax no las publica). En el modo demo se usa la casa de referencia.
+10. **Combinadas**: todas las selecciones del mismo día (selector de día). Si ninguna combinación cumple las reglas estrictas de valor, la app propone igualmente una combinada **«con sentido»** (etiqueta propia; nunca en el modo «valor»): solo favoritos claros donde el mercado sin margen y el modelo dan ≥ 45 %, cuota 1,10–3,00, cuota de Winamax no más de un 8 % por encima de la justa (si no, huele a error de cuota), sin bajas críticas sin revisar y VE ≥ −15 % por selección. Solo se queda sin combinada un día sin al menos 2 partidos con cuotas. Cada selección ofrece hasta 2 alternativas que cumplen las mismas reglas y mantienen la cuota cerca del objetivo; los totales se recalculan al elegir.
+
+## Histórico
+
+- Append-only: las predicciones no se editan ni se borran; solo se liquidan **una vez** (el servidor responde 409 si se intenta de nuevo).
+- En vivo se registran automáticamente las value bets (recomendadas y descartadas) por fase (inicial / previa / alineaciones) y se liquidan solas las de goles y resultado al conocerse el marcador. Las de jugador se liquidan con el registro partido a partido (nula si el jugador no jugó): goleador en Premier, LaLiga y Serie A; tiros y tiros a puerta en LaLiga y Serie A. Las de tiros de la Premier se liquidan a mano.
+- Las entradas ficticias de demo se guardan aparte y sí pueden borrarse.
+
+## Limitaciones
+
+La actualización automática solo funciona con el servidor encendido: con el ordenador apagado no se capturan alineaciones ni se registran predicciones. Las cuotas se renuevan poco por el límite de créditos; comprueba su antigüedad antes de apostar. La cuota de cierre automática es la última observada por la app antes del inicio. Diez partidos son una muestra pequeña; córneres, tarjetas y mercados de jugador son especialmente ruidosos.
