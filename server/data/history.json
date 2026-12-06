@@ -96,7 +96,10 @@
   "jointProb": 0.3454322862003167,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 3.1,
+  "settledAt": "2026-12-06T22:29:11.569Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-559595|1X2:H|inicial",
@@ -336,7 +339,7 @@
   "status": "recomendada",
   "stake": 20,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "simple",
   "legs": [
@@ -355,7 +358,9 @@
     "modelProb": 0.45437104238940323,
     "fairProb": 0.5180118936169487,
     "ev": -0.12302151566391906,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "5-2"
    }
   ],
   "totalOdds": 1.76,
@@ -364,7 +369,10 @@
    "day": "2026-12-06",
    "slot": "simple",
    "note": "La más segura con cuota 1,50–1,90: 50 % estimado (mercado 52 %, modelo 45 %), VE -12.3 %. Elegida entre 1 candidata(s)."
-  }
+  },
+  "closingOdds": 1.76,
+  "settledAt": "2026-12-06T22:29:11.569Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-06|conservadora",
@@ -373,7 +381,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Conservadora (con sentido)",
@@ -411,7 +419,9 @@
     "modelProb": 0.5656964875241967,
     "fairProb": 0.6393410187010116,
     "ev": -0.09989362750714947,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "perdida",
+    "score": "5-6"
    }
   ],
   "totalOdds": 1.66,
@@ -420,7 +430,10 @@
    "day": "2026-12-06",
    "slot": "conservadora",
    "note": "Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "closingOdds": 1.66,
+  "settledAt": "2026-12-06T22:29:11.569Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-06|equilibrada",
@@ -429,7 +442,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Equilibrada (con sentido)",
@@ -467,7 +480,9 @@
     "modelProb": 0.49217264515131876,
     "fairProb": 0.47812553113784173,
     "ev": -0.09293734341380322,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "1-0"
    },
    {
     "fixtureId": "FD-565880",
@@ -484,7 +499,9 @@
     "modelProb": 0.45437104238940323,
     "fairProb": 0.5180118936169487,
     "ev": -0.12302151566391906,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "5-2"
    }
   ],
   "totalOdds": 4.47,
@@ -493,6 +510,108 @@
    "day": "2026-12-06",
    "slot": "equilibrada",
    "note": "Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "closingOdds": 4.47,
+  "settledAt": "2026-12-06T22:29:11.569Z",
+  "settledBy": "auto"
+ },
+ {
+  "id": "FD-560683|1X2:H|inicial",
+  "key": "FD-560683|1X2:H|inicial",
+  "createdAt": "2026-12-06T22:29:11.563Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Crystal Palace",
+    "odds": 2.85,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.38569650370437186,
+    "modelProb": 0.5066375641166692,
+    "fairProb": 0.2867447270034013,
+    "ev": 0.09923503555745983,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.85,
+  "jointProb": 0.38569650370437186,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575414|1X2:H|previa",
+  "key": "FD-575414|1X2:H|previa",
+  "createdAt": "2026-12-06T22:29:11.563Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Muestra suficiente; Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575414",
+    "fixtureLabel": "Viking FK vs Feyenoord Rotterdam",
+    "kickoff": "2026-12-08T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Viking",
+    "odds": 2.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.41654829959447914,
+    "modelProb": 0.616930327827915,
+    "fairProb": 0.3479611624139072,
+    "ev": 0.04137074898619786,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.5,
+  "jointProb": 0.41654829959447914,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575420|1X2:A|previa",
+  "key": "FD-575420|1X2:A|previa",
+  "createdAt": "2026-12-06T22:29:11.563Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575420",
+    "fixtureLabel": "Manchester United FC vs RB Leipzig",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana RB Leipzig",
+    "odds": 3.05,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.39452208940295175,
+    "modelProb": 0.6800303827676771,
+    "fairProb": 0.26625024745648085,
+    "ev": 0.2032923726790028,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 3.05,
+  "jointProb": 0.39452208940295175,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
