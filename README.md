@@ -71,15 +71,15 @@ GitHub Actions (`.github/workflows/actualizar.yml`) hace cada 15 minutos lo mism
 
 ### Seguimiento: cartera diaria ficticia
 
-La pestaña Seguimiento lleva una cartera con dinero ficticio. Cada día se eligen **1 apuesta simple** y **1 combinada por cada cuota objetivo** (≈2, 5, 10, 20 y 40), con **10 €** en cada una.
+La pestaña Seguimiento lleva una cartera con dinero ficticio. Cada día se eligen **1 apuesta simple de 20 €** y **1 combinada de 5 € por cada cuota objetivo** (≈2, 5, 10, 20 y 40).
 
-- **Cuándo se eligen:** en la primera actualización del servidor a partir de las 9:00, solo con partidos que aún no han empezado. Una vez elegidas no se cambian (registro en `server/data/dailyLog.json`). Si el servidor está apagado todo el día, ese día no hay cartera.
-- **La simple:** la value bet recomendada de una liga principal con más sentido: confianza Alta o Media, cuota 1,40–4, al menos un 40 % de probabilidad, ordenada por confianza y después por VE × probabilidad. Si no hay ninguna, el favorito «con sentido» que mejor paga para su probabilidad.
+- **Cuándo se eligen:** en la primera actualización a partir de las 9:00, solo con partidos que aún no han empezado. Una vez elegidas no se cambian (registro en `server/data/dailyLog.json`).
+- **La simple:** cuota 1,50–1,90 y la más segura posible. Tiene que ser de una liga principal, con lesiones comprobadas y la cuota no descolgada. El mercado la ve favorita (≥ 50 %), la estimación final le da ≥ 48 % y el modelo no la contradice (≥ 42 %). Entre las que cumplen, se elige la de mayor probabilidad estimada. Si ninguna cumple, ese día no hay simple.
 - **Las combinadas:** las del modo «Mayor probabilidad» de la pestaña Combinadas, incluida la de respaldo «con sentido». Si no se puede formar una sin forzar, ese hueco queda vacío y se muestra el motivo.
 - **Mercados:** solo los que se liquidan solos con el marcador (sin mercados de jugador).
 - **Liquidación:** automática. Cada pata guarda su resultado y el marcador, también en combinadas ya perdidas, para ver qué falló. Una pata nula cuenta como cuota 1.
 - **La cuenta:** por día (apostado, beneficio y saldo acumulado), por tipo de apuesta y total. Las estadísticas de todas las value bets (calibración, CLV…) siguen debajo, en «Validación del modelo».
-- El 5/12/2026 se puso el seguimiento a cero; el histórico anterior está en `server/data/history-copia-2026-12-05.json`.
+- El seguimiento se puso a cero el 5/12/2026 y otra vez el 6/12/2026, al cambiar las apuestas a 20 € la simple y 5 € cada combinada. Las copias del histórico anterior están en el ordenador, en `server/data/history-copia-*.json`.
 
 ### Ligas secundarias (solo para completar combinadas)
 

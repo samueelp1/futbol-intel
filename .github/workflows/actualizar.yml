@@ -25,7 +25,7 @@ env:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     outputs:
       changed: ${{ steps.run.outputs.changed }}
     steps:

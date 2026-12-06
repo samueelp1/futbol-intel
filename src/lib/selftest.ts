@@ -7,7 +7,7 @@ import { poissonCdf, negBinCdf } from './stats';
 import { minutesIfPlays, settleSelection } from './model';
 import { calibration, perf } from './tracking';
 import { autoResult, payoutOdds } from './historyUtil';
-import { dailyPicks, DAILY_STAKE } from './daily';
+import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, SIMPLE_ODDS } from './daily';
 import { profitOf } from './tracking';
 import type { HistoryEntry } from '../types';
 import { evaluateNbaProps, fitProps, pOver, projectGame } from './nbaProps';
@@ -188,8 +188,11 @@ import('./combos').then(() => undefined);
   const { entries, missing } = dailyPicks(ds, an, day, now);
   const slots = entries.map((e) => e.daily!.slot);
   ok(new Set(slots).size === slots.length && slots.length + Object.keys(missing).length === 6, `cartera diaria: ${slots.length} apuesta(s) y ${Object.keys(missing).length} hueco(s) vacío(s), nunca dos por hueco`);
-  ok(entries.every((e) => e.stake === DAILY_STAKE && e.key === `daily|${day}|${e.daily!.slot}` && e.legs.every((l) => new Date(l.kickoff).getTime() > now && l.group !== 'jugadores')),
-    'cartera diaria: 10 € por apuesta, solo partidos sin empezar y mercados que se liquidan solos');
+  ok(entries.every((e) => e.stake === (e.kind === 'simple' ? DAILY_STAKE_SIMPLE : DAILY_STAKE_COMBO) && e.key === `daily|${day}|${e.daily!.slot}` && e.legs.every((l) => new Date(l.kickoff).getTime() > now && l.group !== 'jugadores')),
+    'cartera diaria: 20 € la simple y 5 € cada combinada, solo partidos sin empezar y mercados que se liquidan solos');
+  const simple = entries.find((e) => e.kind === 'simple');
+  ok(!simple || (simple.totalOdds >= SIMPLE_ODDS[0] && simple.totalOdds <= SIMPLE_ODDS[1] && simple.jointProb >= 0.48),
+    `simple del día con cuota 1,50–1,90 y ≥ 48 % estimado${simple ? ` (@${simple.totalOdds}, ${(simple.jointProb * 100).toFixed(0)} %)` : ' (hoy sin simple)'}`);
   const later = dailyPicks(ds, an, day, now + 48 * 3600e3);
   ok(later.entries.length === 0 && Object.keys(later.missing).length === 6, 'cartera diaria: si ya han empezado todos los partidos, no se apuesta');
   // Combinada con una pata nula: se cobra sin ella

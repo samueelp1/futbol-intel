@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Card, CompBadge, Kpi, fmtDateTime } from '../components/ui';
-import { DAILY_LOCK_HOUR, DAILY_SLOTS, DAILY_STAKE, slotLabel } from '../lib/daily';
+import { DAILY_LOCK_HOUR, DAILY_SLOTS, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, SIMPLE_ODDS, slotLabel } from '../lib/daily';
 import { COMBO_DEFS } from '../lib/combos';
 import { fmtOdds, fmtPct } from '../lib/odds';
 import { profitOf } from '../lib/tracking';
@@ -142,7 +142,7 @@ export function DailyLedger() {
       <div>
         <h1>Seguimiento</h1>
         <div className="muted small">
-          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple</b> (la que tiene más sentido) y <b>1 combinada por cada cuota</b> (≈2, 5, 10, 20 y 40), con <b>{DAILY_STAKE} €</b> en cada una.
+          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple de {DAILY_STAKE_SIMPLE} €</b> (cuota {SIMPLE_ODDS[0].toFixed(2).replace('.', ',')}–{SIMPLE_ODDS[1].toFixed(2).replace('.', ',')}, la más segura del día) y <b>1 combinada de {DAILY_STAKE_COMBO} € por cada cuota</b> (≈2, 5, 10, 20 y 40).
           Se eligen solas a partir de las {DAILY_LOCK_HOUR}:00 (con el servidor encendido), solo con partidos que aún no han empezado, y después no se cambian. Se liquidan solas con el resultado final.
         </div>
       </div>
@@ -184,7 +184,7 @@ export function DailyLedger() {
               </tbody>
             </table>
           </div>
-          <div className="tiny muted" style={{ marginTop: 6 }}>Beneficio = cobrado − apostado, solo con apuestas ya liquidadas. Una nula devuelve los {DAILY_STAKE} €; en una combinada, la pata nula cuenta como cuota 1.</div>
+          <div className="tiny muted" style={{ marginTop: 6 }}>Beneficio = cobrado − apostado, solo con apuestas ya liquidadas. Una nula devuelve lo apostado; en una combinada, la pata nula cuenta como cuota 1.</div>
       </Card>
       {chart.length > 0 && (
         <Card title="Saldo acumulado por día (€)">
@@ -205,7 +205,7 @@ export function DailyLedger() {
         return (
           <Card key={day} title={<span>Día {dayTitle(day)}</span>} right={
             <div className="row mono small">
-              <span>Apostado {eur(t.n * DAILY_STAKE, false)}</span>
+              <span>Apostado {eur(es.reduce((a, e) => a + e.stake, 0), false)}</span>
               <span>Beneficio del día <b className={t.profit > 0 ? 'pos' : t.profit < 0 ? 'neg' : ''}>{eur(t.profit)}</b>{t.pending ? <span className="muted"> ({t.pending} pend.)</span> : null}</span>
               <span>Saldo acumulado <b className={balance > 0 ? 'pos' : balance < 0 ? 'neg' : ''}>{eur(balance)}</b></span>
             </div>
