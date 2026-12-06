@@ -18,6 +18,17 @@ const { getNba, nbaTick } = await import('./nba');
 const { buildStatus } = await import('./status');
 const { CACHE_DIR, DATA_DIR, writeJsonFile } = await import('./util');
 
+// Semilla de cuotas (server/cache-seed, del ordenador): se copia a la caché si falta o si es más reciente.
+// Evita gastar créditos para recuperar cuotas que ya se descargaron antes de pasar a GitHub.
+const seedDir = path.join(here, 'cache-seed');
+if (fs.existsSync(seedDir)) {
+  const at = (p: string) => { try { return new Date((JSON.parse(fs.readFileSync(p, 'utf8')) as { fetchedAt: string }).fetchedAt).getTime(); } catch { return 0; } };
+  for (const f of fs.readdirSync(seedDir)) {
+    const dst = path.join(CACHE_DIR, f);
+    if (!fs.existsSync(dst) || at(path.join(seedDir, f)) > at(dst)) fs.copyFileSync(path.join(seedDir, f), dst);
+  }
+}
+
 // La caché viaja entre ejecuciones de GitHub: se borran las respuestas de hace más de 14 días para que no crezca
 for (const f of fs.readdirSync(CACHE_DIR)) {
   const p = path.join(CACHE_DIR, f);
