@@ -7,5 +7,15 @@
    "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 20 sin forzar selecciones.",
    "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 40 sin forzar selecciones."
   }
+ },
+ "2026-12-07": {
+  "lockedAt": "2026-12-07T14:21:21.351Z",
+  "picks": 2,
+  "missing": {
+   "equilibrada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 2 selecciones con sentido de este día no se alcanza una cuota cercana a 5 sin forzar selecciones.",
+   "intermedia": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 2 selecciones con sentido de este día no se alcanza una cuota cercana a 10 sin forzar selecciones.",
+   "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 1 selección(es) con sentido este día en el rango de cuota de esta combinada.",
+   "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 1 selección(es) con sentido este día en el rango de cuota de esta combinada."
+  }
  }
 }
