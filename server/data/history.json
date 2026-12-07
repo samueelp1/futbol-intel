@@ -30,7 +30,10 @@
   "jointProb": 0.2733192274231745,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 3.9,
+  "settledAt": "2026-12-07T03:47:18.450Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560690|1X2:A|inicial",
@@ -402,7 +405,9 @@
     "modelProb": 0.8677186067943423,
     "fairProb": 0.7920867633171853,
     "ev": -0.07029279633358154,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "1-0"
    },
    {
     "fixtureId": "FD-564771",
@@ -463,7 +468,9 @@
     "modelProb": 0.6199628508992708,
     "fairProb": 0.6728590318243692,
     "ev": -0.1137773587542551,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "4-0"
    },
    {
     "fixtureId": "FD-559607",
@@ -610,6 +617,72 @@
   ],
   "totalOdds": 3.05,
   "jointProb": 0.39452208940295175,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558491|1X2:A|inicial",
+  "key": "FD-558491|1X2:A|inicial",
+  "createdAt": "2026-12-07T03:47:18.445Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558491",
+    "fixtureLabel": "Udinese Calcio vs Frosinone Calcio",
+    "kickoff": "2026-12-11T19:45:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Frosinone",
+    "odds": 2.05,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5105225897123431,
+    "modelProb": 0.7152731077794964,
+    "fairProb": 0.41853322652275254,
+    "ev": 0.046571308910303255,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.05,
+  "jointProb": 0.5105225897123431,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575416|1X2:A|previa",
+  "key": "FD-575416|1X2:A|previa",
+  "createdAt": "2026-12-07T03:47:18.445Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575416",
+    "fixtureLabel": "Aston Villa FC vs Paris Saint-Germain FC",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana PSG",
+    "odds": 1.74,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5885121225738501,
+    "modelProb": 0.7502191253938111,
+    "fairProb": 0.5158611502924184,
+    "ev": 0.02401109327849915,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.74,
+  "jointProb": 0.5885121225738501,
   "stake": 1,
   "demo": false,
   "result": "pendiente"
