@@ -1540,5 +1540,71 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-575413|1X2:D|alineaciones",
+  "key": "FD-575413|1X2:D|alineaciones",
+  "createdAt": "2026-12-08T17:15:57.918Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente",
+  "legs": [
+   {
+    "fixtureId": "FD-575413",
+    "fixtureLabel": "Villarreal CF vs Sabah FK",
+    "kickoff": "2026-12-08T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 8,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.13168646202885972,
+    "modelProb": 0.19547821922854364,
+    "fairProb": 0.10985169949742428,
+    "ev": 0.053491696230877794,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 8,
+  "jointProb": 0.13168646202885972,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575414|1X2:H|alineaciones",
+  "key": "FD-575414|1X2:H|alineaciones",
+  "createdAt": "2026-12-08T17:15:57.918Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente; Probabilidad razonable; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575414",
+    "fixtureLabel": "Viking FK vs Feyenoord Rotterdam",
+    "kickoff": "2026-12-08T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Viking",
+    "odds": 2.1,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.4868891658888165,
+    "modelProb": 0.6204281469279155,
+    "fairProb": 0.4411811925130175,
+    "ev": 0.022467248366514703,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.1,
+  "jointProb": 0.4868891658888165,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
