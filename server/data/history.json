@@ -1606,5 +1606,137 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-575415|1X2:H|alineaciones",
+  "key": "FD-575415|1X2:H|alineaciones",
+  "createdAt": "2026-12-08T19:31:17.678Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable",
+  "legs": [
+   {
+    "fixtureId": "FD-575415",
+    "fixtureLabel": "FC Barcelona vs Manchester City FC",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Barça",
+    "odds": 1.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5459967952116245,
+    "modelProb": 0.7035149622902823,
+    "fairProb": 0.4752277636255607,
+    "ev": 0.037393910902086436,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 1.9,
+  "jointProb": 0.5459967952116245,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575416|1X2:A|alineaciones",
+  "key": "FD-575416|1X2:A|alineaciones",
+  "createdAt": "2026-12-08T19:31:17.678Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable",
+  "legs": [
+   {
+    "fixtureId": "FD-575416",
+    "fixtureLabel": "Aston Villa FC vs Paris Saint-Germain FC",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana PSG",
+    "odds": 1.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5402342098845001,
+    "modelProb": 0.7033428345522501,
+    "fairProb": 0.466953523439569,
+    "ev": 0.026444998780550177,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 1.9,
+  "jointProb": 0.5402342098845001,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575417|1X2:D|alineaciones",
+  "key": "FD-575417|1X2:D|alineaciones",
+  "createdAt": "2026-12-08T19:31:17.678Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente",
+  "legs": [
+   {
+    "fixtureId": "FD-575417",
+    "fixtureLabel": "FC Bayern München vs SK Slavia Praha",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 8.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.12153606266217826,
+    "modelProb": 0.17959284354973132,
+    "fairProb": 0.10166427859999566,
+    "ev": 0.03305653262851527,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 8.5,
+  "jointProb": 0.12153606266217826,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575420|1X2:A|alineaciones",
+  "key": "FD-575420|1X2:A|alineaciones",
+  "createdAt": "2026-12-08T19:31:17.678Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable",
+  "legs": [
+   {
+    "fixtureId": "FD-575420",
+    "fixtureLabel": "Manchester United FC vs RB Leipzig",
+    "kickoff": "2026-12-08T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana RB Leipzig",
+    "odds": 2.85,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.4099134760991989,
+    "modelProb": 0.6790980243230229,
+    "fairProb": 0.288975490665307,
+    "ev": 0.16825340688271706,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 2.85,
+  "jointProb": 0.4099134760991989,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
