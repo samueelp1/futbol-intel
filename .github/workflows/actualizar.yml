@@ -4,10 +4,17 @@
 # Las claves vienen de los secretos cifrados del repositorio: nunca se escriben en archivos ni en la página.
 name: Actualizar y publicar
 
+# GitHub se salta muchas ejecuciones programadas en repositorios gratuitos: el ritmo real lo marca cron-job.org, que
+# cada 15 min pide una ejecución con «origen: cron» (API workflow_dispatch). La programación de aquí queda de reserva.
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      origen:
+        description: 'manual = publica la página siempre; cron = solo si hay datos nuevos'
+        required: false
+        default: manual
 
 permissions:
   contents: write
@@ -82,9 +89,9 @@ jobs:
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push -q origin "HEAD:${GITHUB_REF_NAME}"
 
-      # Página: solo si hay datos nuevos (o si se lanza a mano). El script aborta si encuentra alguna clave.
+      # Página: solo si hay datos nuevos (o si se lanza a mano desde GitHub; las de cron-job.org, solo con datos nuevos). El script aborta si encuentra alguna clave.
       - name: Generar página
-        if: steps.run.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.run.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.origen != 'cron')
         run: npm run publish:static
         env:
           VITE_AUTO: '1'
@@ -94,7 +101,7 @@ jobs:
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
 
       - name: Subir página
-        if: steps.run.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.run.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.origen != 'cron')
         uses: actions/upload-pages-artifact@v3
         with:
           path: publish
@@ -103,7 +110,7 @@ jobs:
 
   publicar:
     needs: actualizar
-    if: needs.actualizar.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.actualizar.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.origen != 'cron')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
