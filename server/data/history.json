@@ -1489,7 +1489,9 @@
     "modelProb": 0.49540020254447303,
     "fairProb": 0.33956150278957503,
     "ev": -0.013819034809607555,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "3-3"
    }
   ],
   "totalOdds": 16.04,
@@ -1550,7 +1552,9 @@
     "modelProb": 0.49540020254447303,
     "fairProb": 0.33956150278957503,
     "ev": -0.013819034809607555,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "3-3"
    },
    {
     "fixtureId": "FD-575418",
