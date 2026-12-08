@@ -125,6 +125,24 @@ Arriba del menú lateral hay dos secciones grandes:
   - **Pestañas:** Partidos, Jugadores, Clasificación (calculada con los resultados), Value bets y Combinadas (mismo día, cuota objetivo).
   - **Límites:** no hay parte oficial de lesiones, así que la confianza máxima es «media». Confirma siempre que el jugador juega.
 
+## Cuentas de usuario en la web pública (Firebase, gratis)
+
+La web pública permite crear una cuenta con correo y contraseña para guardar «Mis apuestas» en la nube.
+Sin configurar, la web funciona igual pero sin cuentas (las apuestas apuntadas se quedan en el navegador).
+
+1. En https://console.firebase.google.com crea un proyecto (plan gratuito Spark, sin tarjeta). Analytics no hace falta.
+2. **Authentication → Comenzar → Correo electrónico/contraseña → Habilitar.** En *Configuración → Dominios autorizados*,
+   añade `samueelp1.github.io`.
+3. **Firestore Database → Crear base de datos** (modo producción, ubicación europea, p. ej. `eur3`).
+   En **Reglas**, pega el contenido de `firestore.rules` y pulsa **Publicar**.
+4. **Configuración del proyecto → Tus apps → Web (</>)**: registra la app y copia el objeto `firebaseConfig`.
+5. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**, nombre `FIREBASE_WEB_CONFIG`,
+   valor: el objeto `firebaseConfig` tal cual.
+
+Esa configuración **no es secreta** (Firebase la diseña para ir dentro de la página); lo que protege los datos son las
+reglas de `firestore.rules`: cada usuario solo puede leer y escribir su propio documento. Firebase se descarga del CDN
+de Google solo cuando alguien abre «Mi cuenta» o ya había entrado.
+
 ## Copia privada para el móvil (solo lectura)
 
 `npm.cmd run publish:static` genera en `publish/` una copia de solo lectura con los datos de la última actualización del servidor: la app entera en una página, más `snapshot.json`, `changes.json`, `history.json` y `status.json`. El script aborta si encuentra cualquier clave del `.env` en los archivos. Esa carpeta se publica como Artifact privado de claude.ai (solo visible con tu cuenta). La copia no se conecta a las APIs: para refrescarla, vuelve a generarla y publícala en el mismo enlace.

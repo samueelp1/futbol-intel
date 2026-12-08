@@ -1,0 +1,20 @@
+// Reglas de seguridad de Cloud Firestore para las cuentas de la web pública.
+// Se copian en la consola de Firebase: Firestore Database → Reglas → Publicar.
+// Cada usuario solo puede leer, escribir y borrar SU documento (usuarios/{su uid}); nadie más, ni sin cuenta.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['apuestas', 'actualizado'])
+        && request.resource.data.apuestas is list
+        && request.resource.data.apuestas.size() <= 5000
+        && request.resource.data.actualizado is string;
+    }
+    // Todo lo demás, cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

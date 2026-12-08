@@ -1,5 +1,5 @@
 // «Mis apuestas»: las apuestas de la web que cada visitante marca como hechas, con su dinero y su cuota.
-// Se guardan SOLO en el navegador de quien las apunta (localStorage): no salen a ningún servidor.
+// Se guardan en el navegador (localStorage) y, si el usuario tiene cuenta y ha entrado, también en su cuenta (cloud.ts).
 import { useEffect, useState } from 'react';
 import type { PubBet, PublicData, Result } from './data';
 
@@ -21,6 +21,8 @@ export interface MyBet {
   result: Result;
   finalOdds?: number;
   addedAt: string;
+  /** Última vez que el usuario la cambió (para unir copias de varios dispositivos) */
+  editedAt?: string;
 }
 
 const KEY = 'fi.misApuestas.v1';
@@ -40,7 +42,19 @@ function valid(m: unknown): m is MyBet {
   const x = m as MyBet;
   return !!x && typeof x.key === 'string' && typeof x.day === 'string' && Number.isFinite(x.stake) && x.stake > 0 && Number.isFinite(x.odds) && x.odds > 1;
 }
-function write(list: MyBet[]) {
+// La cuenta (cloud.ts) se engancha aquí para subir cada cambio; así este archivo no depende de Firebase.
+let cloudHook: ((list: MyBet[]) => void) | null = null;
+export function setCloudHook(fn: ((list: MyBet[]) => void) | null) {
+  cloudHook = fn;
+}
+export const readMyBets = read;
+/** Sustituye la lista local por la de la cuenta (sin volver a subirla). */
+export function replaceMyBets(list: MyBet[]) {
+  write(list.filter(valid), true);
+}
+
+function write(list: MyBet[], fromCloud = false) {
+  if (!fromCloud) cloudHook?.(list);
   try {
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
@@ -70,7 +84,7 @@ export function saveMyBet(bet: PubBet, stake: number, odds: number) {
     picks: bet.legs.length ? bet.legs.map((l) => `${l.pick} (${l.match})`).join(' + ') : prev?.picks ?? '',
     stake: Math.round(stake * 100) / 100, odds: Math.round(odds * 100) / 100,
     pubOdds: prev?.pubOdds ?? bet.odds, result: bet.result, finalOdds: bet.result === 'pendiente' ? undefined : bet.odds,
-    addedAt: prev?.addedAt ?? new Date().toISOString(),
+    addedAt: prev?.addedAt ?? new Date().toISOString(), editedAt: new Date().toISOString(),
   };
   write([...list.filter((m) => m.key !== key), item]);
 }

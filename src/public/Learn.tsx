@@ -1,5 +1,6 @@
 // Aprende: guía corta para quien empieza, cómo funciona la web y juego responsable.
 import type { ReactNode } from 'react';
+import { cloudEnabled } from './cloud';
 import type { PublicData } from './data';
 
 const Q = ({ q, children, open }: { q: string; children: ReactNode; open?: boolean }) => (
@@ -60,7 +61,9 @@ export function Learn({ data }: { data: PublicData }) {
       </Q>
       <Q q="¿Cómo llevo la cuenta de lo que yo he apostado?">
         <p>Cuando hagas una de nuestras apuestas, pulsa <b>«＋ La he apostado»</b> en su tarjeta y escribe cuánto has puesto y la cuota que te dio tu casa. En <a href="#/resultados/mias">Resultados → Mis apuestas</a> verás tu balance real, tus aciertos y lo que tienes en juego. Los resultados se ponen solos al acabar los partidos.</p>
-        <p>Esos datos se guardan <b>solo en tu navegador</b>: no se envían a ningún sitio. Si cambias de móvil o borras los datos del navegador, se pierden, así que descarga una copia de vez en cuando (y la restauras en el otro dispositivo).</p>
+        {cloudEnabled
+          ? <p>Sin cuenta, se guardan <b>solo en tu navegador</b>. Si <a href="#/cuenta">creas una cuenta gratis</a> (correo y contraseña), se guardan también en la nube: no se pierden y las ves en el móvil y en el ordenador. Solo tú puedes verlas.</p>
+          : <p>Esos datos se guardan <b>solo en tu navegador</b>: no se envían a ningún sitio. Si cambias de móvil o borras los datos del navegador, se pierden, así que descarga una copia de vez en cuando (y la restauras en el otro dispositivo).</p>}
       </Q>
 
       <h2 className="lh">Juego responsable</h2>

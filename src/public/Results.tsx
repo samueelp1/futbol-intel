@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import type { PubBet, PublicData, Result } from './data';
 import { dayTitle, eur, odds, pct, time } from './format';
+import { cloudEnabled, useAccount } from './cloud';
 import { betKey, clearMyBets, exportMyBets, importMyBets, myProfit, useMyBets, type MyBet } from './mine';
 import { Empty, MineControl, ResultMark, Section, TIER } from './ui';
 
@@ -151,6 +152,7 @@ function asPub(m: MyBet, data: PublicData): PubBet {
 
 function MyResults({ data }: { data: PublicData }) {
   const raw = useMyBets();
+  const acc = useAccount();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
   // Resultado al día con los datos publicados (también se guarda en el navegador al cargar la web)
@@ -200,6 +202,12 @@ function MyResults({ data }: { data: PublicData }) {
   return (
     <>
       <p className="sec-sub">Solo las apuestas de la web que <b>tú has hecho</b>, con tu dinero y tu cuota. Pulsa <b>«＋ La he apostado»</b> en cualquier apuesta (en Hoy o en el día a día de la web) y apunta cuánto pusiste. Los resultados se ponen solos al acabar los partidos.</p>
+      {cloudEnabled && acc.status !== 'in' && (
+        <div className="cloud-banner">
+          <span><b>Crea una cuenta gratis</b> para no perder tus apuestas y verlas en el móvil y en el ordenador.</span>
+          <a className="btn-s primary" href="#/cuenta">Entrar o crear cuenta</a>
+        </div>
+      )}
 
       {list.length === 0 ? (
         <>
@@ -250,12 +258,14 @@ function MyResults({ data }: { data: PublicData }) {
         </>
       )}
 
-      <Section title="Tus datos" sub="Se guardan solo en este navegador: no se envían a ningún sitio y nadie más los ve. Si borras los datos del navegador o cambias de móvil, se pierden; descarga una copia de vez en cuando.">
+      <Section title="Tus datos" sub={acc.status === 'in'
+        ? <>Se guardan en tu cuenta (<a href="#/cuenta">{acc.email}</a>): solo tú puedes verlas y las tienes en cualquier dispositivo en el que entres. También puedes descargar una copia.</>
+        : <>Se guardan solo en este navegador: no se envían a ningún sitio y nadie más los ve. Si borras los datos del navegador o cambias de móvil, se pierden; {cloudEnabled ? <><a href="#/cuenta">crea una cuenta</a> o descarga una copia de vez en cuando.</> : 'descarga una copia de vez en cuando.'}</>}>
         <div className="backup">
           <button type="button" className="btn-s" onClick={exportMyBets} disabled={!list.length}>Descargar copia</button>
           <button type="button" className="btn-s" onClick={() => fileRef.current?.click()}>Restaurar copia</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
-          {list.length > 0 && <button type="button" className="btn-s danger" onClick={() => { if (confirm('¿Borrar todas tus apuestas apuntadas? No se puede deshacer (salvo que tengas una copia).')) clearMyBets(); }}>Borrar todo</button>}
+          {list.length > 0 && <button type="button" className="btn-s danger" onClick={() => { if (confirm(acc.status === 'in' ? '¿Borrar todas tus apuestas apuntadas, también de tu cuenta? No se puede deshacer (salvo que tengas una copia).' : '¿Borrar todas tus apuestas apuntadas? No se puede deshacer (salvo que tengas una copia).')) clearMyBets(); }}>Borrar todo</button>}
         </div>
         {msg && <p className="note">{msg}</p>}
       </Section>

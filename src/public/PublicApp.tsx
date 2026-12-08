@@ -2,18 +2,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PublicData } from './data';
 import { ago } from './format';
+import { Account } from './Account';
+import { cloudEnabled, initCloud, useAccount } from './cloud';
 import { Learn } from './Learn';
 import { MatchDetail, Matches } from './Matches';
 import { syncMyBets } from './mine';
 import { Results } from './Results';
 import { Today } from './Today';
 
-type Route = { page: 'hoy' | 'partidos' | 'partido' | 'resultados' | 'aprende'; id?: string };
+type Route = { page: 'hoy' | 'partidos' | 'partido' | 'resultados' | 'aprende' | 'cuenta'; id?: string };
 function parse(): Route {
   const [p, id] = window.location.hash.replace(/^#\/?/, '').split('/');
   if (p === 'partido' && id) return { page: 'partido', id: decodeURIComponent(id) };
   if (p === 'resultados') return { page: p, id: id === 'mias' ? 'mias' : undefined };
   if (p === 'partidos' || p === 'aprende') return { page: p };
+  if (p === 'cuenta' && cloudEnabled) return { page: p };
   return { page: 'hoy' };
 }
 
@@ -23,6 +26,18 @@ const NAV: { page: Route['page']; label: string; icon: JSX.Element }[] = [
   { page: 'resultados', label: 'Resultados', icon: <svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8" /></svg> },
   { page: 'aprende', label: 'Aprende', icon: <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5" /></svg> },
 ];
+
+/** Botón de cuenta en la barra superior (solo si las cuentas están activadas). */
+function AccountButton({ on }: { on: boolean }) {
+  const a = useAccount();
+  const inside = a.status === 'in';
+  return (
+    <a href="#/cuenta" className={`acct-btn${on ? ' on' : ''}${inside ? ' in' : ''}`} aria-label={inside ? `Mi cuenta (${a.email})` : 'Entrar o crear cuenta'} title={inside ? a.email : 'Entrar o crear cuenta'}>
+      {inside ? <span className="acct-av">{(a.email[0] ?? '?').toUpperCase()}</span> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" /></svg>}
+      <span className="acct-lbl">{inside ? 'Mi cuenta' : 'Entrar'}</span>
+    </a>
+  );
+}
 
 export function PublicApp() {
   const [route, setRoute] = useState<Route>(parse);
@@ -44,6 +59,7 @@ export function PublicApp() {
   }, []);
 
   useEffect(() => {
+    initCloud();
     load();
     const reload = setInterval(load, 5 * 60e3); // los datos cambian cada ~15 min
     const clock = setInterval(() => tick((x) => x + 1), 60e3);
@@ -64,6 +80,7 @@ export function PublicApp() {
           <nav className="nav-top" aria-label="Secciones">
             {NAV.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}</a>)}
           </nav>
+          {cloudEnabled && <AccountButton on={route.page === 'cuenta'} />}
           <span className="age-badge" title="Solo para mayores de 18 años">+18</span>
         </div>
       </header>
@@ -77,6 +94,7 @@ export function PublicApp() {
           {route.page === 'partido' && <MatchDetail data={data} id={route.id!} />}
           {route.page === 'resultados' && <Results data={data} mine={route.id === 'mias'} />}
           {route.page === 'aprende' && <Learn data={data} />}
+          {route.page === 'cuenta' && <Account />}
           <p className="updated">Datos actualizados {ago(data.generatedAt)} · se renuevan cada 15 minutos.</p>
         </>}
       </main>
