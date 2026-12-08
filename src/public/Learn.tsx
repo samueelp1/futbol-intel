@@ -58,6 +58,10 @@ export function Learn({ data }: { data: PublicData }) {
       <Q q="¿Por qué enseñáis también las que falláis?">
         <p>Porque es la única forma honesta de saber si los pronósticos sirven. En <a href="#/resultados">Resultados</a> están todas las apuestas publicadas, con su resultado y el balance con dinero ficticio. No borramos nada.</p>
       </Q>
+      <Q q="¿Cómo llevo la cuenta de lo que yo he apostado?">
+        <p>Cuando hagas una de nuestras apuestas, pulsa <b>«＋ La he apostado»</b> en su tarjeta y escribe cuánto has puesto y la cuota que te dio tu casa. En <a href="#/resultados/mias">Resultados → Mis apuestas</a> verás tu balance real, tus aciertos y lo que tienes en juego. Los resultados se ponen solos al acabar los partidos.</p>
+        <p>Esos datos se guardan <b>solo en tu navegador</b>: no se envían a ningún sitio. Si cambias de móvil o borras los datos del navegador, se pierden, así que descarga una copia de vez en cuando (y la restauras en el otro dispositivo).</p>
+      </Q>
 
       <h2 className="lh">Juego responsable</h2>
       <div className="card responsible">

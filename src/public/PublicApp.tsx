@@ -4,6 +4,7 @@ import type { PublicData } from './data';
 import { ago } from './format';
 import { Learn } from './Learn';
 import { MatchDetail, Matches } from './Matches';
+import { syncMyBets } from './mine';
 import { Results } from './Results';
 import { Today } from './Today';
 
@@ -11,7 +12,8 @@ type Route = { page: 'hoy' | 'partidos' | 'partido' | 'resultados' | 'aprende'; 
 function parse(): Route {
   const [p, id] = window.location.hash.replace(/^#\/?/, '').split('/');
   if (p === 'partido' && id) return { page: 'partido', id: decodeURIComponent(id) };
-  if (p === 'partidos' || p === 'resultados' || p === 'aprende') return { page: p };
+  if (p === 'resultados') return { page: p, id: id === 'mias' ? 'mias' : undefined };
+  if (p === 'partidos' || p === 'aprende') return { page: p };
   return { page: 'hoy' };
 }
 
@@ -32,7 +34,9 @@ export function PublicApp() {
     try {
       const r = await fetch(`./public.json?v=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(String(r.status));
-      setData(await r.json());
+      const d: PublicData = await r.json();
+      setData(d);
+      syncMyBets(d); // los resultados de «Mis apuestas» se ponen solos
       setError(false);
     } catch {
       setError(true);
@@ -71,7 +75,7 @@ export function PublicApp() {
           {route.page === 'hoy' && <Today data={data} />}
           {route.page === 'partidos' && <Matches data={data} />}
           {route.page === 'partido' && <MatchDetail data={data} id={route.id!} />}
-          {route.page === 'resultados' && <Results data={data} />}
+          {route.page === 'resultados' && <Results data={data} mine={route.id === 'mias'} />}
           {route.page === 'aprende' && <Learn data={data} />}
           <p className="updated">Datos actualizados {ago(data.generatedAt)} · se renuevan cada 15 minutos.</p>
         </>}

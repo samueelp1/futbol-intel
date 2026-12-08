@@ -1,7 +1,8 @@
 // Piezas visuales de la web pública.
 import { useState, type ReactNode } from 'react';
 import type { Form, Outcome, PubBet, PubTeam, Result, Tier } from './data';
-import { initials, odds, oneIn, pct, time } from './format';
+import { eur, initials, odds, oneIn, pct, time } from './format';
+import { betKey, myProfit, parseNum, removeMyBet, saveMyBet, useMyBets } from './mine';
 
 export function Crest({ team, size = 28 }: { team: PubTeam; size?: number }) {
   const [broken, setBroken] = useState(false);
@@ -93,9 +94,10 @@ export function BetCard({ bet, big = false, showStake = true }: { bet: PubBet; b
             {settled ? <>
               <span className={`res res-${bet.result}`}>{bet.result === 'ganada' ? 'Acertada' : bet.result === 'perdida' ? 'Fallada' : 'Nula'}</span>
               <span className={bet.profit > 0 ? 'pos' : bet.profit < 0 ? 'neg' : ''}>{bet.profit > 0 ? '+' : ''}{bet.profit.toFixed(2).replace('.', ',')} €</span>
-            </> : <span className="muted">Seguimiento: {bet.stake} € ficticios</span>}
+            </> : <span className="muted">Seguimiento de la web: {bet.stake} € ficticios</span>}
           </div>
         )}
+        <MineControl bet={bet} />
       </footer>
     </article>
   );
@@ -115,4 +117,59 @@ export function Section({ title, sub, right, children }: { title: string; sub?: 
 
 export function Empty({ icon, children }: { icon: string; children: ReactNode }) {
   return <div className="empty"><span className="empty-ico" aria-hidden="true">{icon}</span><div>{children}</div></div>;
+}
+
+/** «La he apostado»: apunta una apuesta de la web en «Mis apuestas» con el dinero y la cuota del usuario. */
+export function MineControl({ bet, compact = false }: { bet: PubBet; compact?: boolean }) {
+  const mine = useMyBets().find((m) => m.key === betKey(bet));
+  const [open, setOpen] = useState(false);
+  const [stake, setStake] = useState('');
+  const [odd, setOdd] = useState('');
+  const [err, setErr] = useState('');
+
+  const start = () => {
+    setStake(mine ? String(mine.stake).replace('.', ',') : '');
+    setOdd(odds(mine ? mine.odds : bet.odds));
+    setErr('');
+    setOpen(true);
+  };
+  const save = () => {
+    const s = parseNum(stake), o = parseNum(odd);
+    if (!(s > 0) || s > 100000) return setErr('Escribe cuánto has apostado (por ejemplo 5 o 2,50).');
+    if (!(o > 1) || o > 10000) return setErr('La cuota tiene que ser mayor que 1 (por ejemplo 1,85).');
+    saveMyBet(bet, s, o);
+    setOpen(false);
+  };
+
+  if (open) {
+    return (
+      <form className={`mine-form${compact ? ' compact' : ''}`} onSubmit={(e) => { e.preventDefault(); save(); }}>
+        <label>
+          <span>He apostado</span>
+          <span className="inp"><input inputMode="decimal" autoFocus placeholder="10" value={stake} onChange={(e) => setStake(e.target.value)} aria-label="Dinero apostado en euros" /><i>€</i></span>
+        </label>
+        <label>
+          <span>A cuota</span>
+          <span className="inp"><input inputMode="decimal" value={odd} onChange={(e) => setOdd(e.target.value)} aria-label="Cuota que te dio tu casa" /></span>
+        </label>
+        <div className="mine-actions">
+          <button type="submit" className="btn-s primary">Guardar</button>
+          <button type="button" className="btn-s" onClick={() => setOpen(false)}>Cancelar</button>
+        </div>
+        {err ? <p className="mine-err">{err}</p> : <p className="mine-hint">Si tu casa te dio otra cuota, cámbiala. Se guarda solo en este dispositivo.</p>}
+      </form>
+    );
+  }
+  if (mine) {
+    const p = myProfit(mine);
+    return (
+      <div className={`mine-on${compact ? ' compact' : ''}`}>
+        <span className="mine-tick" aria-hidden="true">✓</span>
+        <span className="mine-txt">Apostaste <b>{eur(mine.stake)}</b> a {odds(mine.odds)}{mine.result === 'pendiente' ? <> · cobrarías <b>{eur(mine.stake * mine.odds)}</b></> : <> · <b className={p > 0 ? 'pos' : p < 0 ? 'neg' : ''}>{eur(p, true)}</b></>}</span>
+        <button type="button" className="link" onClick={start}>Editar</button>
+        <button type="button" className="link danger" onClick={() => { if (confirm(`¿Quitar «${bet.title}» de tus apuestas?`)) removeMyBet(mine.key); }}>Quitar</button>
+      </div>
+    );
+  }
+  return <button type="button" className={`mine-add${compact ? ' compact' : ''}`} onClick={start}>＋ La he apostado</button>;
 }

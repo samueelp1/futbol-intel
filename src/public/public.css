@@ -293,6 +293,47 @@ b { font-weight: 700; }
 .dlegs { list-style: none; margin: 0; padding: 6px 16px 12px 48px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; background: var(--surface2); }
 .dlegs li { display: flex; gap: 10px; align-items: flex-start; }
 
+/* ---------- Mis apuestas ---------- */
+.seg { display: inline-flex; gap: 4px; padding: 4px; margin-top: 12px; background: var(--surface2); border: 1px solid var(--line); border-radius: 999px; max-width: 100%; }
+.seg a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.seg a.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.seg-n { font-size: 11px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; display: inline-grid; place-items: center; background: var(--brand); color: var(--brand-ink); }
+.page-head + .sec-sub, .page-head ~ .sec-sub { margin-bottom: 4px; }
+.mine-add { font: inherit; font-weight: 700; font-size: 14px; align-self: stretch; border: 1.5px dashed color-mix(in srgb, var(--brand) 55%, var(--line)); background: transparent; color: var(--brand); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.mine-add:hover { background: var(--brand-soft); }
+.mine-add.compact { align-self: flex-start; font-size: 13px; padding: 5px 10px; }
+.mine-on { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; background: var(--brand-soft); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+.mine-on.compact { background: transparent; padding: 2px 0 0; }
+.mine-tick { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--brand-ink); font-size: 12px; font-weight: 900; flex: none; }
+.mine-on.compact .mine-tick { display: none; }
+.mine-txt { flex: 1; min-width: 160px; }
+.link { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 0; padding: 2px 0; color: var(--blue); cursor: pointer; }
+.link.danger, .btn-s.danger { color: var(--bad); }
+.mine-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.mine-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.inp { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); padding: 0 10px; }
+.inp:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.inp input { font: inherit; font-size: 16px; font-weight: 700; color: var(--text); background: transparent; border: 0; outline: 0; width: 100%; padding: 7px 0; font-variant-numeric: tabular-nums; }
+.inp i { font-style: normal; color: var(--muted); font-weight: 700; }
+.mine-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.mine-hint, .mine-err { grid-column: 1 / -1; margin: 0; font-size: 12px; color: var(--muted); }
+.mine-err { color: var(--bad); font-weight: 600; }
+.btn-s { font: inherit; font-size: 13.5px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+.btn-s.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn-s:disabled { opacity: .5; cursor: default; }
+.dmine { padding: 0 16px 12px 48px; background: var(--surface2); }
+.add-today { padding: 4px 0; }
+.add-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); }
+.add-row:first-child { border-top: 0; }
+.add-row .mine-form, .add-row .mine-on { grid-column: 1 / -1; }
+.add-row .mine-add { align-self: center; }
+.dh-r { white-space: nowrap; font-weight: 700; }
+.add-info { display: flex; flex-direction: column; min-width: 0; }
+.my-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 16px; border-top: 1px solid var(--line); }
+.my-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.my-title { font-weight: 700; }
+.backup { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* ---------- Aprende ---------- */
 .lh { margin: 26px 0 10px; }
 .faq { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
