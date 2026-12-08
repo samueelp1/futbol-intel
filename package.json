@@ -12,7 +12,8 @@
     "publish:static": "vite build --mode static && node scripts/export-static.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
     "test": "tsx src/lib/selftest.ts && tsx server/namestest.ts && tsx server/propstest.ts && tsx server/livetest.ts",
-    "once": "tsx server/runOnce.ts"
+    "once": "tsx server/runOnce.ts",
+    "public:data": "tsx server/buildPublic.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

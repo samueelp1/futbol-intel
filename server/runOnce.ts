@@ -62,6 +62,8 @@ if (NBA_ENABLED) try {
 
 // Estado para la página (sin el registro de URLs consultadas)
 writeJsonFile('status.json', { ...buildStatus(k), running: null, fetchLog: [] });
+// Datos ya calculados para la página pública (public.json)
+try { (await import('./buildPublic')).writePublicData(); } catch (e) { did.push(`página pública: error (${(e as Error).message})`); }
 
 const changed = before.v !== getLatest()?.version || before.nba !== getNba()?.generatedAt || before.h !== fileSig('history.json');
 console.log(`${new Date().toLocaleString('es-ES')} · ${did.length ? did.join(' · ') : 'nada que actualizar'} · ${changed ? 'hay cambios' : 'sin cambios'}`);

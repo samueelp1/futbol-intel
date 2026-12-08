@@ -20,14 +20,23 @@ const jsSrc = /<script type="module"[^>]*src="([^"]+\.js)"[^>]*><\/script>/.exec
 if (!cssHref || !jsSrc) throw new Error('No se encontraron los recursos compilados en dist-static/index.html');
 const css = fs.readFileSync(path.join(dist, cssHref), 'utf8');
 const js = fs.readFileSync(path.join(dist, jsSrc), 'utf8').replace(/<\/script/gi, '<\\/script');
+// Web pública (VITE_AUTO=1): título, descripción e icono propios
+const publicSite = process.env.VITE_AUTO === '1';
+const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d63"/><stop offset="1" stop-color="#2f6fec"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><text x="32" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">FI</text></svg>')}`;
+const head = publicSite
+  ? `<title>Football Intel · Pronósticos de fútbol explicados</title>
+<meta name="description" content="Pronósticos de fútbol con probabilidades reales y explicados en lenguaje sencillo: la apuesta del día, combinadas, partidos y resultados sin trampa. +18, juega con responsabilidad.">
+<meta name="theme-color" content="#0f9d63">
+<link rel="icon" href="${icon}">`
+  : '<title>Football Betting Intelligence</title>';
 const page = `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football Betting Intelligence</title>
+${head}
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
 <style>${css}</style>
 </head>
 <body>
@@ -72,7 +81,11 @@ status = {
 const nbaOn = /NBA_ENABLED\s*=\s*true/.test(fs.readFileSync(path.join(root, 'src', 'features.ts'), 'utf8'));
 const nba = nbaOn ? (fromServer && (await api('/api/nba'))) || readFile('nba_snapshot.json', null) : null;
 if (!nba) fs.rmSync(path.join(out, 'nba.json'), { force: true }); // no dejar una NBA antigua de otra publicación
-const files = { 'snapshot.json': snapshot, 'changes.json': changes, 'history.json': history, 'status.json': status, ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
+// Web pública: datos ya calculados (los genera runOnce o «npm.cmd run public:data»). La instantánea completa se sigue
+// publicando porque el ordenador la baja con «Abrir Football Intel.bat».
+const pub = readFile('public.json', null);
+if (publicSite && !pub) throw new Error('Falta server/data/public.json: ejecuta «npm.cmd run public:data» antes de publicar la web pública.');
+const files = { 'snapshot.json': snapshot, 'changes.json': changes, 'history.json': history, 'status.json': status, ...(pub ? { 'public.json': pub } : {}), ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
 for (const [n, d] of Object.entries(files)) fs.writeFileSync(path.join(out, n), JSON.stringify(d));
 
 // ---------- 3) Control de secretos ----------
