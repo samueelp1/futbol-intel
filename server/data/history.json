@@ -793,7 +793,7 @@
   "status": "recomendada",
   "stake": 20,
   "demo": false,
-  "result": "pendiente",
+  "result": "ganada",
   "phase": "previa",
   "kind": "simple",
   "legs": [
@@ -812,7 +812,9 @@
     "modelProb": 0.4896774370324577,
     "fairProb": 0.5537291932962509,
     "ev": -0.11377057290157155,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "3-1"
    }
   ],
   "totalOdds": 1.66,
@@ -821,7 +823,10 @@
    "day": "2026-12-07",
    "slot": "simple",
    "note": "La más segura con cuota 1,50–1,90: 53 % estimado (mercado 55 %, modelo 49 %), VE -11.4 %. Elegida entre 1 candidata(s)."
-  }
+  },
+  "closingOdds": 1.66,
+  "settledAt": "2026-12-08T03:41:59.510Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-07|conservadora",
@@ -830,7 +835,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "ganada",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Conservadora (con sentido)",
@@ -851,7 +856,9 @@
     "modelProb": 0.7698358174866083,
     "fairProb": 0.6778799713733109,
     "ev": -0.025186928537562325,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "6-1"
    },
    {
     "fixtureId": "FD-558503",
@@ -868,7 +875,9 @@
     "modelProb": 0.4896774370324577,
     "fairProb": 0.5537291932962509,
     "ev": -0.11377057290157155,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "3-1"
    }
   ],
   "totalOdds": 2.29,
@@ -877,6 +886,141 @@
    "day": "2026-12-07",
    "slot": "conservadora",
    "note": "Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "closingOdds": 2.29,
+  "settledAt": "2026-12-08T03:41:59.510Z",
+  "settledBy": "auto"
+ },
+ {
+  "id": "FD-564787|1X2:D|inicial",
+  "key": "FD-564787|1X2:D|inicial",
+  "createdAt": "2026-12-08T03:41:59.503Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (78/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-564787",
+    "fixtureLabel": "Club Atlético de Madrid vs Valencia CF",
+    "kickoff": "2026-12-13T13:00:00Z",
+    "competition": "PD",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.18758143019233808,
+    "modelProb": 0.23390913917401546,
+    "fairProb": 0.1667675319541932,
+    "ev": 0.031697866057859514,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.5,
+  "jointProb": 0.18758143019233808,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-564780|1X2:D|inicial",
+  "key": "FD-564780|1X2:D|inicial",
+  "createdAt": "2026-12-08T03:41:59.503Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (78/100): titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-564780",
+    "fixtureLabel": "Real Madrid CF vs CA Osasuna",
+    "kickoff": "2026-12-13T20:00:00Z",
+    "competition": "PD",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.11607883333956093,
+    "modelProb": 0.16043316320219136,
+    "fairProb": 0.09615152572011827,
+    "ev": 0.044709500056048235,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 9,
+  "jointProb": 0.11607883333956093,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558489|1X2:A|inicial",
+  "key": "FD-558489|1X2:A|inicial",
+  "createdAt": "2026-12-08T03:41:59.503Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558489",
+    "fixtureLabel": "SSC Napoli vs AC Milan",
+    "kickoff": "2026-12-13T19:45:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Milan",
+    "odds": 2.85,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.35913522537266285,
+    "modelProb": 0.5026659556183554,
+    "fairProb": 0.2946504045376415,
+    "ev": 0.02353539231208912,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.85,
+  "jointProb": 0.35913522537266285,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-575317|1X2:H|previa",
+  "key": "FD-575317|1X2:H|previa",
+  "createdAt": "2026-12-08T03:41:59.503Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente; Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575317",
+    "fixtureLabel": "LASK Linz vs Fenerbahçe SK",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana LASK",
+    "odds": 2.65,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.394052642642838,
+    "modelProb": 0.5693806906059504,
+    "fairProb": 0.33404102891049753,
+    "ev": 0.04423950300352075,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.65,
+  "jointProb": 0.394052642642838,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]

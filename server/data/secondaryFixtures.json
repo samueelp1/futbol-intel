@@ -136,5 +136,17 @@
   "kickoff": "2026-12-13T19:00:00Z",
   "home": "Ajax",
   "away": "Cambuur"
+ },
+ "OA-7f1ccd681d614d7a917e569c494ef297": {
+  "comp": "PPL",
+  "kickoff": "2026-12-14T20:15:00Z",
+  "home": "Benfica",
+  "away": "Sp Braga"
+ },
+ "OA-8d9df539be577e09b30caf4c40cf429b": {
+  "comp": "TSL",
+  "kickoff": "2026-12-14T17:00:00Z",
+  "home": "Gaziantep",
+  "away": "Besiktas"
  }
 }
