@@ -21,6 +21,9 @@ const LINEUP_EVERY_MIN = 5;
 const LINEUP_WINDOW_MIN = 75;
 
 export const getSettings = () => settings;
+/** En el ordenador, con la app ya funcionando en GitHub (lo pone el .bat): no se actualiza solo, para no gastar dos veces
+ *  las mismas cuotas y peticiones. Los datos llegan de la nube al abrir; «Actualizar» sigue funcionando a mano. */
+export const cloudMode = () => process.env.ACTUALIZACION_AUTO === 'off';
 export function setAutoRefresh(on: boolean) {
   settings.autoRefresh = on;
   writeJsonFile('settings.json', settings);
@@ -76,7 +79,8 @@ export function oddsDue(ds: Dataset | null, keys: Keys, now = Date.now()): Compe
 export function schedulerStatus(keys: Keys) {
   const ds = getLatest();
   return {
-    enabled: settings.autoRefresh,
+    enabled: settings.autoRefresh && !cloudMode(),
+    cloud: cloudMode(),
     lastTick: st.lastTick,
     lastAction: st.lastAction,
     lastError: st.lastError,
@@ -117,6 +121,7 @@ export async function schedulerTick(k: Keys): Promise<string | undefined> {
 }
 
 export function startScheduler(keys: () => Keys) {
+  if (cloudMode()) return;
   let busy = false;
   const run = async () => {
     if (busy) return;

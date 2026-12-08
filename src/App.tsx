@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Ago, Toasts } from './components/refresh';
 import { BasketballIcon, FootballIcon } from './components/SportIcons';
 import { NbaHome } from './tabs/NbaHome';
+import { NBA_ENABLED } from './features';
 import { SelectionModal } from './components/shared';
 import { fmtDateTime } from './components/ui';
 import { useApp, type CompFilter } from './state/store';
@@ -59,7 +60,7 @@ export default function App() {
   const { route, mode, setMode, comp, setComp, loading, loadingMsg, error, ds, refresh, refreshing, lastRefresh, status, autoRefresh, setAutoRefresh } = app;
   const tab = route.path[0] || 'dashboard';
   // Dos secciones grandes: Fútbol (todas las pestañas actuales) y NBA
-  const sport: 'futbol' | 'nba' = tab === 'nba' ? 'nba' : 'futbol';
+  const sport: 'futbol' | 'nba' = NBA_ENABLED && tab === 'nba' ? 'nba' : 'futbol';
   const today = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   return (
     <div className="app">
@@ -68,10 +69,12 @@ export default function App() {
           <div className="brand-logo">FB</div>
           <div><b>Football Betting Intelligence</b><span>Análisis estadístico · v0.1</span></div>
         </div>
-        <div className="sport-switch" role="tablist" aria-label="Deporte">
-          <a href="#/dashboard" role="tab" aria-selected={sport === 'futbol'} className={sport === 'futbol' ? 'on' : ''}><FootballIcon /> Fútbol</a>
-          <a href="#/nba" role="tab" aria-selected={sport === 'nba'} className={sport === 'nba' ? 'on' : ''}><BasketballIcon /> NBA</a>
-        </div>
+        {NBA_ENABLED && (
+          <div className="sport-switch" role="tablist" aria-label="Deporte">
+            <a href="#/dashboard" role="tab" aria-selected={sport === 'futbol'} className={sport === 'futbol' ? 'on' : ''}><FootballIcon /> Fútbol</a>
+            <a href="#/nba" role="tab" aria-selected={sport === 'nba'} className={sport === 'nba' ? 'on' : ''}><BasketballIcon /> NBA</a>
+          </div>
+        )}
         <nav className="nav" style={{ display: sport === 'futbol' ? undefined : 'none' }}>
           {TABS.map((t) => (
             <a key={t.id} href={`#/${t.id}`} className={tab === t.id ? 'active' : ''}><span className="ico">{t.ico}</span>{t.label}</a>
@@ -91,11 +94,10 @@ export default function App() {
           </select>
           <Search />
           <div className="grow" />
-          <div className="seg" title="Origen de los datos">
-            <button className={mode === 'live' ? 'on' : ''} disabled={!status?.liveAvailable} onClick={() => setMode('live')} title={status?.liveAvailable ? 'Datos reales vía API' : 'Configura FOOTBALL_DATA_KEY en .env'}>En vivo</button>
-            <button className={mode === 'demo' ? 'on' : ''} onClick={() => setMode('demo')}>Demo ficticia</button>
-          </div>
-          {mode === 'live' && !READ_ONLY && (
+          {mode === 'live' && !READ_ONLY && status?.scheduler.cloud && (
+            <span className="badge b-blue" title="La actualización automática la hace GitHub cada 15 min (datos, cuotas, cartera diaria). Este servidor toma esos datos al abrirse con el acceso directo y no gasta créditos solo; «Actualizar» sigue funcionando a mano.">Auto en GitHub</span>
+          )}
+          {mode === 'live' && !READ_ONLY && !status?.scheduler.cloud && (
             <label className="switch" title={autoRefresh ? `Activada: alineaciones cada ${status?.scheduler.everyMin.lineups ?? 5} min antes de cada partido, datos cada ${status?.scheduler.everyMin.base ?? 30} min, cuotas según créditos. Funciona mientras el servidor esté encendido, aunque cierres esta pestaña.` : 'Desactivada: solo se actualiza al pulsar «Actualizar»'}>
               <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} aria-label="Actualización automática" />
               Auto

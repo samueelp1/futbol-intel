@@ -2,7 +2,7 @@
 // detección de cambios, registro y liquidación automáticos del histórico, y bitácora de ejecuciones.
 import { analyze, bookFor, PLAY_BOOK, type Analysis } from '../src/lib/evaluate';
 import { autoResult, legResult, payoutOdds, valueEntries } from '../src/lib/historyUtil';
-import { DAILY_LOCK_HOUR, dailyPicks } from '../src/lib/daily';
+import { DAILY_LOCK_HOUR, dailyPicks, forcedSlots } from '../src/lib/daily';
 import { localDay } from '../src/lib/combos';
 import { COMPETITION_IDS, type ChangeEvent, type DailyDay, type CompetitionId, type Dataset, type RefreshReport, type RefreshSource, type RefreshTrigger } from '../src/types';
 import { computeChanges } from './diff';
@@ -141,9 +141,22 @@ function lockDailyPicks(ds: Dataset, an: Analysis, nowMs = Date.now()): number {
   if (now.getHours() < DAILY_LOCK_HOUR) return 0;
   const day = localDay(now.toISOString());
   const log = readJsonFile<Record<string, DailyDay>>('dailyLog.json', {});
-  if (log[day]) return 0;
   const pending = ds.fixtures.filter((f) => f.status === 'programado' && localDay(f.kickoff) === day && new Date(f.kickoff).getTime() > nowMs);
   const withOdds = an.selections.some((s) => s.odds && localDay(s.kickoff) === day && new Date(s.kickoff).getTime() > nowMs);
+  if (log[day]) {
+    // Día ya elegido con algún hueco obligatorio vacío (simple, ≈2, 5 o 10; p. ej. de antes de que fueran obligatorios):
+    // se rellenan solo esos huecos, con partidos que aún no han empezado. Lo ya elegido no se toca.
+    const holes = forcedSlots(day).filter((k) => log[day].missing?.[k]);
+    if (!holes.length || !withOdds) return 0;
+    const fill = dailyPicks(ds, an, day, nowMs).entries.filter((e) => e.daily && holes.includes(e.daily.slot));
+    if (!fill.length) return 0;
+    const added = appendHistory(fill);
+    const missingNow = { ...log[day].missing };
+    for (const e of fill) delete missingNow[e.daily!.slot];
+    log[day] = { ...log[day], picks: log[day].picks + added, missing: missingNow };
+    writeJsonFile('dailyLog.json', log);
+    return added;
+  }
   if (pending.length && !withOdds) return 0;
   const { entries, missing } = dailyPicks(ds, an, day, nowMs);
   const added = appendHistory(entries);

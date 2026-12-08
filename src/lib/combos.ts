@@ -24,7 +24,9 @@ export type ComboMode = 'probabilidad' | 'valor';
  * sensata: respaldo para que haya combinada cada día: favoritos razonables en los que el modelo y el mercado
  * coinciden (nada de «errores de cuota»), sin exigir valor esperado positivo.
  */
-export type ComboTier = 'estricta' | 'sensata';
+/* forzada: último recurso, solo para la cartera diaria (cuotas ≈2, 5 y 10, que se apuestan siempre): las selecciones
+ * más probables del día con cuota, sin filtros de calidad, y un margen más amplio alrededor de la cuota objetivo. */
+export type ComboTier = 'estricta' | 'sensata' | 'forzada';
 
 export interface ComboResult {
   def: ComboDef;
@@ -43,7 +45,7 @@ export interface ComboResult {
 }
 
 /** Margen alrededor de la cuota objetivo. */
-const TOL: Record<ComboTier, [number, number]> = { estricta: [0.8, 1.3], sensata: [0.8, 1.4] };
+const TOL: Record<ComboTier, [number, number]> = { estricta: [0.8, 1.3], sensata: [0.8, 1.4], forzada: [0.8, 1.8] };
 
 const checkFails = (s: EvaluatedSelection, id: number) => s.checks.find((c) => c.id === id)?.pass === false;
 
@@ -65,6 +67,7 @@ export function sensibleForCombos(s: EvaluatedSelection): boolean {
 
 export function eligibleForCombos(s: EvaluatedSelection, mode: ComboMode, tier: ComboTier = 'estricta'): boolean {
   if (tier === 'sensata') return sensibleForCombos(s);
+  if (tier === 'forzada') return !!s.odds && s.odds >= 1.05 && s.odds <= 6 && s.group !== 'jugadores';
   if (!s.odds || s.odds < 1.12 || s.odds > 6) return false;
   if (s.confidence !== 'Alta' && s.confidence !== 'Media') return false;
   if (s.checks.some((c) => c.critical && c.pass === false)) return false;
@@ -94,11 +97,15 @@ export function comboDays(all: EvaluatedSelection[], now = Date.now()): string[]
  * construye la de respaldo «con sentido» (ver sensibleForCombos) para que haya propuesta cada día salvo que no haya
  * nada razonable. El modo «valor» nunca relaja sus reglas.
  */
-export function buildCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, variant = 0, now = Date.now(), day?: string): ComboResult {
+export function buildCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, variant = 0, now = Date.now(), day?: string, force = false): ComboResult {
   const strict = searchCombo(all, def, mode, 'estricta', variant, now, day);
   if (!strict.noProposalReason || mode === 'valor') return strict;
   const sens = searchCombo(all, def, mode, 'sensata', variant, now, day);
   if (!sens.noProposalReason) return sens;
+  if (force) {
+    const forced = searchCombo(all, def, mode, 'forzada', variant, now, day);
+    if (!forced.noProposalReason) return forced;
+  }
   return { ...strict, noProposalReason: `${strict.noProposalReason} Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): ${sens.noProposalReason}` };
 }
 
@@ -110,14 +117,14 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   // Por partido, como máximo las 3 mejores selecciones candidatas
   const byFx = new Map<string, EvaluatedSelection[]>();
   // Rango de cuota por pata coherente con el objetivo (evita patas de 1.05 para llegar a 40)
-  const legLo = Math.max(1.1, Math.pow(def.target, 1 / def.maxLegs) * 0.85);
-  const legHi = Math.min(tier === 'sensata' ? 3 : 6, Math.pow(def.target, 1 / def.minLegs) * 1.3);
+  const legLo = tier === 'forzada' ? 1.05 : Math.max(1.1, Math.pow(def.target, 1 / def.maxLegs) * 0.85);
+  const legHi = Math.min(tier === 'sensata' ? 3 : 6, Math.pow(def.target, 1 / def.minLegs) * (tier === 'forzada' ? 1.8 : 1.3));
   for (const s of upcoming.filter((x) => eligibleForCombos(x, mode, tier) && (x.odds as number) >= legLo && (x.odds as number) <= legHi)) byFx.set(s.fixtureId, [...(byFx.get(s.fixtureId) ?? []), s]);
   const score = (s: EvaluatedSelection) => (mode === 'valor' ? (s.ev ?? 0) : s.estimated) + CONF_ORDER.indexOf(s.confidence) * 0.02;
   let cands: EvaluatedSelection[] = [];
   for (const list of byFx.values()) cands.push(...list.sort((a, b) => score(b) - score(a)).slice(0, 3));
   cands = cands.sort((a, b) => score(b) - score(a)).slice(0, 24);
-  const what = tier === 'sensata' ? 'selección(es) con sentido' : `selección(es) superan el control de calidad para el modo «${mode}»`;
+  const what = tier === 'forzada' ? 'selección(es) con cuota' : tier === 'sensata' ? 'selección(es) con sentido' : `selección(es) superan el control de calidad para el modo «${mode}»`;
   if (cands.length < def.minLegs) {
     return { ...base, noProposalReason: `Solo ${cands.length} ${what}${day ? ' este día' : ''} en el rango de cuota de esta combinada.` };
   }
@@ -131,7 +138,7 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   const dfs = (start: number, odds: number, p: number) => {
     if (++nodes > 400000) return;
     // Al menos una pata de una liga principal: las secundarias solo completan
-    if (legs.length >= def.minLegs && odds >= lo && odds <= hi && legs.some((l) => !isSecondaryLeg(l))) {
+    if (legs.length >= def.minLegs && odds >= lo && odds <= hi && (tier === 'forzada' || legs.some((l) => !isSecondaryLeg(l)))) {
       const ev = p * odds - 1;
       const nSec = legs.filter(isSecondaryLeg).length;
       const obj = mode === 'valor' ? ev - 0.03 * nSec : p * Math.pow(SECONDARY_PENALTY, nSec);
@@ -181,6 +188,7 @@ export function finalizeCombo(base: ComboResult, legs: EvaluatedSelection[]): Co
   const sameComp = new Map<string, number>();
   for (const l of legs) sameComp.set(l.competition, (sameComp.get(l.competition) ?? 0) + 1);
   if ([...sameComp.values()].some((v) => v >= 3)) notes.push('Tres o más patas de la misma competición y día: posible correlación débil por contexto común.');
+  if (base.tier === 'forzada') notes.unshift('Combinada forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido», así que se han tomado las selecciones más probables del día con cuota. Sin garantías de valor.');
   if (base.tier === 'sensata') notes.unshift('Combinada «con sentido»: ninguna combinación supera hoy todos los filtros de valor, así que se han elegido favoritos razonables en los que el modelo y el mercado coinciden. No busca valor esperado positivo: el VE negativo refleja el margen de la casa en cada pata.');
   const nSec = legs.filter(isSecondaryLeg).length;
   if (nSec) notes.push(`${nSec} pata(s) de ligas secundarias (${[...new Set(legs.filter(isSecondaryLeg).map((l) => COMPETITIONS[l.competition as keyof typeof COMPETITIONS].short))].join(', ')}) para completar la cuota: sin lesiones ni alineaciones de esos equipos; modelo basado en resultados${legs.some((l) => l.competition === 'NOR' && isSecondaryLeg(l)) ? ' (en Noruega sin xG)' : ' y xG'} de football-data.co.uk.`);

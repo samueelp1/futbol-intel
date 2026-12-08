@@ -178,11 +178,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       hapi.current = await historyApi();
       setHB(hapi.current.backend);
       setHistory(await hapi.current.list());
-      let pref: string | null = null;
-      try { pref = localStorage.getItem('fbi.mode'); } catch { /* */ }
-      const m = st?.liveAvailable && pref !== 'demo' ? 'live' : 'demo';
-      setModeState(m);
-      await load(m);
+      // Siempre datos reales: la demo ficticia ya no se ofrece (si no hay datos, se muestra el error, sin inventar nada)
+      void st;
+      try { localStorage.removeItem('fbi.mode'); } catch { /* */ }
+      setModeState('live');
+      await load('live');
     })();
   }, [load]);
 

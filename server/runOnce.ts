@@ -1,6 +1,6 @@
 // Una sola actualización, sin servidor: la usa GitHub Actions cada 15 min (y sirve en local: npm.cmd run once).
 // Hace lo mismo que una comprobación del programador (datos, cuotas con presupuesto, alineaciones, cartera diaria,
-// liquidación), actualiza la NBA si toca y guarda status.json para la página publicada. Después termina.
+// liquidación), actualiza la NBA si está activada y toca, y guarda status.json para la página publicada. Después termina.
 import dotenv from 'dotenv';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,7 +53,8 @@ if (!getLatest() || getLatest()!.mode !== 'live') {
 }
 const tick = await schedulerTick(k);
 if (tick) did.push(tick);
-try {
+const { NBA_ENABLED } = await import('../src/features');
+if (NBA_ENABLED) try {
   await nbaTick({ bdl: process.env.BALLDONTLIE_KEY?.trim() || undefined, odds: k.odds, oddsRegions: k.oddsRegions }, oddsBudget(k).reserve);
 } catch (e) {
   did.push(`NBA: error (${(e as Error).message})`);

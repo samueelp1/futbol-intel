@@ -68,7 +68,10 @@ status = {
   runs: status?.runs ?? readFile('runs.json', []).slice(0, 20),
   fetchLog: [], // no se publica el registro de URLs consultadas
 };
-const nba = (fromServer && (await api('/api/nba'))) || readFile('nba_snapshot.json', null);
+// NBA solo si está activada en src/features.ts
+const nbaOn = /NBA_ENABLED\s*=\s*true/.test(fs.readFileSync(path.join(root, 'src', 'features.ts'), 'utf8'));
+const nba = nbaOn ? (fromServer && (await api('/api/nba'))) || readFile('nba_snapshot.json', null) : null;
+if (!nba) fs.rmSync(path.join(out, 'nba.json'), { force: true }); // no dejar una NBA antigua de otra publicación
 const files = { 'snapshot.json': snapshot, 'changes.json': changes, 'history.json': history, 'status.json': status, ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
 for (const [n, d] of Object.entries(files)) fs.writeFileSync(path.join(out, n), JSON.stringify(d));
 

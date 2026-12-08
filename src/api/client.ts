@@ -26,6 +26,8 @@ export interface RunLog {
 }
 export interface SchedulerStatus {
   enabled: boolean;
+  /** En el ordenador con la app ya en GitHub: la actualización automática la hace GitHub, aquí solo a mano. */
+  cloud?: boolean;
   lastTick?: string;
   lastAction?: string;
   lastError?: string;

@@ -109,6 +109,8 @@ Siguiente paso natural: un plan de API-Football con `fixtures/statistics` (tiros
 
 ## Secciones: Fútbol y NBA
 
+> **NBA desactivada de momento** (`NBA_ENABLED = false` en `src/features.ts`): no se muestra, no se descarga y no gasta créditos de cuotas. Para recuperarla, poner `true`. La demo ficticia también se ha quitado: la app usa siempre datos reales.
+
 Arriba del menú lateral hay dos secciones grandes:
 
 - **Fútbol:** todo lo anterior, más la **Copa del Rey**. Su calendario y sus cuotas salen de The Odds API, porque football-data.org no la incluye gratis. Los equipos de categorías inferiores no tienen datos, así que en esos partidos no se calcula modelo y se muestran las probabilidades del mercado sin margen.

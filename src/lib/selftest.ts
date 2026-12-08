@@ -7,7 +7,7 @@ import { poissonCdf, negBinCdf } from './stats';
 import { minutesIfPlays, settleSelection } from './model';
 import { calibration, perf } from './tracking';
 import { autoResult, payoutOdds } from './historyUtil';
-import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, SIMPLE_ODDS } from './daily';
+import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, FORCED_SLOTS, pickSingle, SIMPLE_ODDS } from './daily';
 import { profitOf } from './tracking';
 import type { HistoryEntry } from '../types';
 import { evaluateNbaProps, fitProps, pOver, projectGame } from './nbaProps';
@@ -191,8 +191,21 @@ import('./combos').then(() => undefined);
   ok(entries.every((e) => e.stake === (e.kind === 'simple' ? DAILY_STAKE_SIMPLE : DAILY_STAKE_COMBO) && e.key === `daily|${day}|${e.daily!.slot}` && e.legs.every((l) => new Date(l.kickoff).getTime() > now && l.group !== 'jugadores')),
     'cartera diaria: 20 € la simple y 5 € cada combinada, solo partidos sin empezar y mercados que se liquidan solos');
   const simple = entries.find((e) => e.kind === 'simple');
-  ok(!simple || (simple.totalOdds >= SIMPLE_ODDS[0] && simple.totalOdds <= SIMPLE_ODDS[1] && simple.jointProb >= 0.48),
-    `simple del día con cuota 1,50–1,90 y ≥ 48 % estimado${simple ? ` (@${simple.totalOdds}, ${(simple.jointProb * 100).toFixed(0)} %)` : ' (hoy sin simple)'}`);
+  const forced = !!simple?.daily?.note?.startsWith('Forzada');
+  const offRange = !!simple?.daily?.note?.includes('fuera de rango');
+  ok(!!simple && (offRange || (simple.totalOdds >= SIMPLE_ODDS[0] && simple.totalOdds <= SIMPLE_ODDS[1])) && (forced || simple.jointProb >= 0.48),
+    `simple del día siempre presente, con cuota 1,50–1,90 (y ≥ 48 % si no es forzada)${simple ? ` (@${simple.totalOdds}, ${(simple.jointProb * 100).toFixed(0)} %${forced ? ', forzada' : ''})` : ' (hoy sin simple)'}`);
+  // Si ninguna pasa los filtros de seguridad, se fuerza la más probable del rango
+  const weak = an.selections.filter((s) => s.odds && new Date(s.kickoff).getTime() > now).map((s) => ({ ...s, odds: 1.7, fair: 0.3, estimated: 0.3 + (s.prob % 0.1), prob: 0.3 }));
+  const ps = pickSingle(weak);
+  ok('sel' in ps && !!ps.forced && ps.sel.odds === 1.7, 'simple forzada: si ninguna es segura, la más probable con cuota 1,50–1,90');
+  // Combinadas ≈2/5/10 forzadas si nada pasa los filtros; ≈20/40 nunca se fuerzan
+  const forcedCombo = buildCombo(weak, COMBO_DEFS[0], 'probabilidad', 0, now, day, true);
+  const notForced = buildCombo(weak, COMBO_DEFS[4], 'probabilidad', 0, now, day, false);
+  ok(!forcedCombo.noProposalReason && forcedCombo.tier === 'forzada' && !!notForced.noProposalReason, `combinada ≈2 forzada si nada pasa los filtros (@${forcedCombo.totalOdds.toFixed(2)}); la de ≈40 no se fuerza`);
+  ok(FORCED_SLOTS.join() === 'simple,conservadora,equilibrada,intermedia', 'huecos obligatorios: simple, ≈2, ≈5 y ≈10');
+  const far = pickSingle(weak.map((s, i) => ({ ...s, odds: i === 0 ? 2.05 : 3 })));
+  ok('sel' in far && far.sel.odds === 2.05 && far.note.includes('fuera de rango'), 'simple forzada: sin nada en el rango, la de cuota más cercana');
   const later = dailyPicks(ds, an, day, now + 48 * 3600e3);
   ok(later.entries.length === 0 && Object.keys(later.missing).length === 6, 'cartera diaria: si ya han empezado todos los partidos, no se apuesta');
   // Combinada con una pata nula: se cobra sin ella

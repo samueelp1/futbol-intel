@@ -69,7 +69,7 @@ export function Dashboard() {
       </Card>
 
       {ds.mode === 'live' && (
-        <Card title="Cambios recientes" right={<span className="tiny muted">{autoRefresh ? `Auto activa${status?.scheduler.watchingLineups.length ? ` · vigilando XI de ${status.scheduler.watchingLineups.length} partido(s)` : ''}${status?.scheduler.lastAction ? ` · última: ${status.scheduler.lastAction}` : ''}` : 'Auto desactivada'}</span>}>
+        <Card title="Cambios recientes" right={<span className="tiny muted">{autoRefresh ? `Auto activa${status?.scheduler.watchingLineups.length ? ` · vigilando XI de ${status.scheduler.watchingLineups.length} partido(s)` : ''}${status?.scheduler.lastAction ? ` · última: ${status.scheduler.lastAction}` : ''}` : status?.scheduler.cloud ? 'Auto en GitHub (cada 15 min)' : 'Auto desactivada'}</span>}>
           <ChangeList items={changes.filter((c) => comp === 'ALL' || !c.fixtureId || ds.fixtures.find((f) => f.id === c.fixtureId)?.competition === comp)} max={8}
             empty="Aún no hay cambios: se detectan comparando cada actualización con la anterior (cuotas que se mueven ≥ 5 %, bajas nuevas, XI confirmados, horarios y value bets nuevas)." />
         </Card>

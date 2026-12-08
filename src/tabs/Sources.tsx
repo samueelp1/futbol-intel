@@ -67,7 +67,8 @@ export function Sources() {
         <Card title="Actualización de datos" right={
           <div className="row">
             {READ_ONLY ? <span className="badge b-blue">Copia de solo lectura: estado en el momento de publicarla</span> : <>
-              <label className="switch"><input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} /> Actualización automática</label>
+              {sch?.cloud ? <span className="badge b-blue">Automática en GitHub</span>
+                : <label className="switch"><input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} /> Actualización automática</label>}
               <button className="btn sm" disabled={!!refreshing} onClick={() => refresh()}>{refreshing ? 'Actualizando…' : '⟳ Actualizar ahora'}</button>
             </>}
           </div>
@@ -78,13 +79,14 @@ export function Sources() {
               <ul className="clean">
                 <li><b>Alineaciones:</b> cada {sch.everyMin.lineups} min para partidos que empiezan en menos de {sch.everyMin.lineupWindow} min (cada 3 min en los últimos 45), hasta que se confirman los dos XI. API-Football suele publicarlos 20-40 min antes del inicio; si salen antes en la web del club, puedes pegarlos a mano en el partido. Entonces se recalcula todo y se registra la fase «alineaciones».</li>
                 <li><b>Partidos, resultados y lesiones:</b> cada {sch.everyMin.base} min (lesiones con caché de 3 h para no agotar las 100 peticiones diarias).</li>
-                <li><b>Cuotas (The Odds API):</b> en fútbol solo el 1X2 de Winamax y otras casas (1 crédito por competición). Solo competiciones con partidos en las próximas 36 h, primero las que juegan antes, como mucho cada 6 h (cada 2 h si un partido empieza en menos de 3 h), nada de madrugada y solo si quedan créditos para el resto del mes. La NBA, como mucho una vez al día.</li>
+                <li><b>Cuotas (The Odds API):</b> en fútbol solo el 1X2 de Winamax y otras casas (1 crédito por competición). Solo competiciones con partidos en las próximas 36 h, primero las que juegan antes, como mucho cada 6 h (cada 2 h si un partido empieza en menos de 3 h), nada de madrugada y solo si quedan créditos para el resto del mes.</li>
                 <li><b>Histórico:</b> en cada actualización se registran las value bets nuevas y se liquidan solas las de goles/resultado al conocerse el marcador.</li>
               </ul>
               <div>Al pulsar <b>Actualizar</b> se fuerzan todas las fuentes, reutilizando lo muy reciente: cuotas &lt; 15 min, lesiones &lt; 30 min, partidos &lt; 5 min.</div>
             </div>
             <div className="stack" style={{ gap: 6 }}>
-              <div>Estado: {sch.enabled ? <span className="badge b-alta">Automática activada</span> : <span className="badge b-neutral">Solo manual</span>} · última comprobación <Ago iso={sch.lastTick} /></div>
+              {sch.cloud && <div><b>La actualización automática la hace GitHub</b> cada 15 min (también con el ordenador apagado). Este servidor toma los datos de GitHub al abrirse con el acceso directo y no se actualiza solo, para no gastar dos veces los mismos créditos. «Actualizar ahora» sigue funcionando a mano.</div>}
+              <div>Estado: {sch.enabled ? <span className="badge b-alta">Automática activada</span> : <span className="badge b-neutral">{sch.cloud ? 'Aquí solo manual' : 'Solo manual'}</span>} · última comprobación <Ago iso={sch.lastTick} /></div>
               {sch.lastAction && <div>Última acción automática: {sch.lastAction}</div>}
               {sch.lastError && <div style={{ color: 'var(--bad)' }}>Último error: {sch.lastError}</div>}
               <div>Vigilando alineaciones: {sch.watchingLineups.length ? sch.watchingLineups.map((w) => `${w.label} (${fmtDateTime(w.kickoff)})`).join(' · ') : 'ningún partido empieza en la próxima hora'}</div>
@@ -95,7 +97,7 @@ export function Sources() {
           <div className="grid g4" style={{ marginBottom: 12 }}>
             <Kpi label="football-data.org" value={q.footballData.availableMinute ?? '—'} sub="peticiones libres este minuto (de 10)" />
             <Kpi label="API-Football (hoy)" value={q.apiFootball.remaining !== undefined ? `${q.apiFootball.remaining} / ${q.apiFootball.limit ?? 100}` : '—'} sub={`Con ≤ ${sch.apiFootball.reserve} solo se piden alineaciones`} />
-            <Kpi label="The Odds API (mes)" value={q.odds.remaining ?? '—'} sub={`créditos · reserva ${sch.oddsBudget.reserve} para ${sch.oddsBudget.daysLeft} días · ${sch.oddsBudget.costPerComp} por competición de fútbol (NBA 3)`} />
+            <Kpi label="The Odds API (mes)" value={q.odds.remaining ?? '—'} sub={`créditos · reserva ${sch.oddsBudget.reserve} para ${sch.oddsBudget.daysLeft} días · ${sch.oddsBudget.costPerComp} por competición de fútbol`} />
             <Kpi label="Antigüedad de cuotas" value={<span style={{ fontSize: 13 }}>{COMPETITION_IDS.filter((c) => q.oddsAgesMin[c] !== undefined && q.oddsAgesMin[c] !== null).map((c) => `${COMPETITIONS[c].short} ${fmtMin(q.oddsAgesMin[c]!)}`).join(' · ') || 'sin descargar'}</span>} />
           </div>
           <h4 style={{ marginBottom: 6 }}>Últimas actualizaciones</h4>

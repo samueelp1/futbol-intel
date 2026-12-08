@@ -142,8 +142,8 @@ export function DailyLedger() {
       <div>
         <h1>Seguimiento</h1>
         <div className="muted small">
-          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple de {DAILY_STAKE_SIMPLE} €</b> (cuota {SIMPLE_ODDS[0].toFixed(2).replace('.', ',')}–{SIMPLE_ODDS[1].toFixed(2).replace('.', ',')}, la más segura del día) y <b>1 combinada de {DAILY_STAKE_COMBO} € por cada cuota</b> (≈2, 5, 10, 20 y 40).
-          Se eligen solas a partir de las {DAILY_LOCK_HOUR}:00 (con el servidor encendido), solo con partidos que aún no han empezado, y después no se cambian. Se liquidan solas con el resultado final.
+          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple de {DAILY_STAKE_SIMPLE} €</b> (cuota {SIMPLE_ODDS[0].toFixed(2).replace('.', ',')}–{SIMPLE_ODDS[1].toFixed(2).replace('.', ',')}, la más segura del día; si ninguna pasa los filtros de seguridad se elige igualmente la más probable y se marca como «forzada») y <b>1 combinada de {DAILY_STAKE_COMBO} € por cada cuota</b> (≈2, 5, 10, 20 y 40). La simple y las combinadas ≈2, 5 y 10 se apuestan <b>siempre</b> (si ninguna pasa los filtros, se fuerzan con las selecciones más probables y se marcan como «forzada»); las de ≈20 y 40, solo si pasan los filtros.
+          Se eligen solas a partir de las {DAILY_LOCK_HOUR}:00 (en GitHub, cada 15 min), solo con partidos que aún no han empezado, y después no se cambian. Se liquidan solas con el resultado final.
         </div>
       </div>
 

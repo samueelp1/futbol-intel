@@ -10,12 +10,13 @@ import { appendHistory, clearDemoHistory, loadHistory, settleHistory, SettleErro
 import { afQuota } from './providers/apiFootball';
 import { fdHead2Head, fdQuota } from './providers/footballData';
 import { oddsCacheAgeMin, oddsQuota } from './providers/oddsApi';
-import { getSettings, oddsDue, schedulerStatus, setAutoRefresh, startScheduler } from './scheduler';
+import { cloudMode, getSettings, oddsDue, schedulerStatus, setAutoRefresh, startScheduler } from './scheduler';
 import type { Keys } from './snapshot';
 import { currentRun, getChanges, getLatest, getRuns, getVersion, loadFootballProps, runRefresh } from './state';
 import { fetchLog, readJsonFile, writeJsonFile } from './util';
 import type { ManualLineups } from './snapshot';
 import { getNba, loadNbaProps, nbaTick, refreshNba, type NbaKeys } from './nba';
+import { NBA_ENABLED } from '../src/features';
 import { oddsBudget } from './scheduler';
 import { buildStatus } from './status';
 import { readKeys } from './keys';
@@ -108,6 +109,8 @@ app.post('/api/props', async (req, res) => {
 });
 
 // ---------- NBA ----------
+// Con la NBA apagada (src/features.ts) no responde nada ni gasta créditos
+app.use('/api/nba', (_req, res, next) => (NBA_ENABLED ? next() : res.status(404).json({ error: 'La sección NBA está desactivada.' })));
 const nbaKeys = (): NbaKeys => ({ bdl: process.env.BALLDONTLIE_KEY?.trim() || undefined, odds: keys().odds, oddsRegions: keys().oddsRegions });
 app.get('/api/nba', async (_req, res) => {
   const k = nbaKeys();
@@ -166,8 +169,8 @@ app.get('/api/changes', (req, res) => {
 });
 
 app.post('/api/scheduler', (req, res) => {
-  setAutoRefresh(!!req.body?.enabled);
-  res.json({ enabled: getSettings().autoRefresh, oddsDueNow: oddsDue(getLatest(), keys()) });
+  if (!cloudMode()) setAutoRefresh(!!req.body?.enabled);
+  res.json({ enabled: getSettings().autoRefresh && !cloudMode(), oddsDueNow: oddsDue(getLatest(), keys()) });
 });
 
 // ---------- Histórico (append-only; solo se puede liquidar una vez) ----------
@@ -206,12 +209,12 @@ app.listen(port, () => {
   // NBA: comprobación cada minuto (datos cada 30 min, cuotas cada 6 h con créditos)
   let nbaBusy = false;
   setInterval(async () => {
-    if (nbaBusy || !getSettings().autoRefresh) return;
+    if (!NBA_ENABLED || nbaBusy || !getSettings().autoRefresh || cloudMode()) return;
     nbaBusy = true;
     try { await nbaTick(nbaKeys(), oddsBudget(keys()).reserve); } catch { /* se reintenta en el siguiente minuto */ } finally { nbaBusy = false; }
   }, 60e3);
   if (k.footballData) {
     startScheduler(keys);
-    console.log(`Actualización automática: ${getSettings().autoRefresh ? 'activada' : 'desactivada'}`);
+    console.log(`Actualización automática: ${cloudMode() ? 'la hace GitHub (aquí solo a mano)' : getSettings().autoRefresh ? 'activada' : 'desactivada'}`);
   }
 });
