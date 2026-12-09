@@ -2076,5 +2076,38 @@
    "slot": "intermedia",
    "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
   }
+ },
+ {
+  "id": "FD-575295|1X2:A|previa",
+  "key": "FD-575295|1X2:A|previa",
+  "createdAt": "2026-12-09T15:15:51.205Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente; Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575295",
+    "fixtureLabel": "Liverpool FC vs FC Porto",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Porto",
+    "odds": 5.3,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.1924704241722211,
+    "modelProb": 0.2859570381414403,
+    "fairProb": 0.1604716502632937,
+    "ev": 0.0200932481127718,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 5.3,
+  "jointProb": 0.1924704241722211,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
