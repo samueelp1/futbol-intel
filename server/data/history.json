@@ -1871,5 +1871,210 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "daily|2026-12-09|simple",
+  "key": "daily|2026-12-09|simple",
+  "createdAt": "2026-12-09T08:31:17.961Z",
+  "status": "recomendada",
+  "stake": 20,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "simple",
+  "legs": [
+   {
+    "fixtureId": "FD-575423",
+    "fixtureLabel": "ŠK Slovan Bratislava vs FK Shakhtar Donetsk",
+    "kickoff": "2026-12-09T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Shaktar",
+    "odds": 1.56,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5807296743387338,
+    "modelProb": 0.5765228811089036,
+    "fairProb": 0.5821695834308234,
+    "ev": -0.09406170803157521,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.56,
+  "jointProb": 0.5807296743387338,
+  "daily": {
+   "day": "2026-12-09",
+   "slot": "simple",
+   "note": "La más segura con cuota 1,50–1,90: 58 % estimado (mercado 58 %, modelo 58 %), VE -9.4 %. Elegida entre 2 candidata(s)."
+  }
+ },
+ {
+  "id": "daily|2026-12-09|conservadora",
+  "key": "daily|2026-12-09|conservadora",
+  "createdAt": "2026-12-09T08:31:17.961Z",
+  "status": "recomendada",
+  "stake": 5,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "combinada",
+  "comboType": "Conservadora (con sentido)",
+  "comboMode": "probabilidad",
+  "legs": [
+   {
+    "fixtureId": "FD-575295",
+    "fixtureLabel": "Liverpool FC vs FC Porto",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Liverpool",
+    "odds": 1.41,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.6058123396447659,
+    "modelProb": 0.4705721753095988,
+    "fairProb": 0.6521025972359975,
+    "ev": -0.14580460110088012,
+    "confidence": "Sin recomendación"
+   },
+   {
+    "fixtureId": "FD-575423",
+    "fixtureLabel": "ŠK Slovan Bratislava vs FK Shakhtar Donetsk",
+    "kickoff": "2026-12-09T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Shaktar",
+    "odds": 1.56,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5807296743387338,
+    "modelProb": 0.5765228811089036,
+    "fairProb": 0.5821695834308234,
+    "ev": -0.09406170803157521,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.2,
+  "jointProb": 0.3518132027122913,
+  "daily": {
+   "day": "2026-12-09",
+   "slot": "conservadora",
+   "note": "Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor)."
+  }
+ },
+ {
+  "id": "daily|2026-12-09|equilibrada",
+  "key": "daily|2026-12-09|equilibrada",
+  "createdAt": "2026-12-09T08:31:17.961Z",
+  "status": "recomendada",
+  "stake": 5,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "combinada",
+  "comboType": "Equilibrada (forzada)",
+  "comboMode": "probabilidad",
+  "legs": [
+   {
+    "fixtureId": "FD-575423",
+    "fixtureLabel": "ŠK Slovan Bratislava vs FK Shakhtar Donetsk",
+    "kickoff": "2026-12-09T17:45:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Shaktar",
+    "odds": 1.56,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5807296743387338,
+    "modelProb": 0.5765228811089036,
+    "fairProb": 0.5821695834308234,
+    "ev": -0.09406170803157521,
+    "confidence": "Sin recomendación"
+   },
+   {
+    "fixtureId": "FD-575317",
+    "fixtureLabel": "LASK Linz vs Fenerbahçe SK",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana LASK",
+    "odds": 2.65,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3874821263403977,
+    "modelProb": 0.5522956749089809,
+    "fairProb": 0.33106943521960747,
+    "ev": 0.026827634802053746,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 4.13,
+  "jointProb": 0.22502236904173925,
+  "daily": {
+   "day": "2026-12-09",
+   "slot": "equilibrada",
+   "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
+  }
+ },
+ {
+  "id": "daily|2026-12-09|intermedia",
+  "key": "daily|2026-12-09|intermedia",
+  "createdAt": "2026-12-09T08:31:17.961Z",
+  "status": "recomendada",
+  "stake": 5,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "combinada",
+  "comboType": "Intermedia (forzada)",
+  "comboMode": "probabilidad",
+  "legs": [
+   {
+    "fixtureId": "FD-575317",
+    "fixtureLabel": "LASK Linz vs Fenerbahçe SK",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana LASK",
+    "odds": 2.65,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3874821263403977,
+    "modelProb": 0.5522956749089809,
+    "fairProb": 0.33106943521960747,
+    "ev": 0.026827634802053746,
+    "confidence": "Sin recomendación"
+   },
+   {
+    "fixtureId": "FD-575322",
+    "fixtureLabel": "VfB Stuttgart vs Lille OSC",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Lille",
+    "odds": 3.25,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2982387815399857,
+    "modelProb": 0.3683323208429124,
+    "fairProb": 0.2667474812734534,
+    "ev": -0.030723959995046513,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 8.61,
+  "jointProb": 0.115562197228283,
+  "daily": {
+   "day": "2026-12-09",
+   "slot": "intermedia",
+   "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
+  }
  }
 ]
