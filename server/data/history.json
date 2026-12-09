@@ -2141,5 +2141,38 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-558491|1X2:A|previa",
+  "key": "FD-558491|1X2:A|previa",
+  "createdAt": "2026-12-09T19:45:45.765Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558491",
+    "fixtureLabel": "Udinese Calcio vs Frosinone Calcio",
+    "kickoff": "2026-12-11T19:45:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Frosinone",
+    "odds": 2,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5285605144698782,
+    "modelProb": 0.6928069294110829,
+    "fairProb": 0.4547686468875977,
+    "ev": 0.057121028939756346,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2,
+  "jointProb": 0.5285605144698782,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
