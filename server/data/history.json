@@ -1879,7 +1879,7 @@
   "status": "recomendada",
   "stake": 20,
   "demo": false,
-  "result": "pendiente",
+  "result": "ganada",
   "phase": "previa",
   "kind": "simple",
   "legs": [
@@ -1898,7 +1898,9 @@
     "modelProb": 0.5765228811089036,
     "fairProb": 0.5821695834308234,
     "ev": -0.09406170803157521,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-3"
    }
   ],
   "totalOdds": 1.56,
@@ -1907,7 +1909,10 @@
    "day": "2026-12-09",
    "slot": "simple",
    "note": "La más segura con cuota 1,50–1,90: 58 % estimado (mercado 58 %, modelo 58 %), VE -9.4 %. Elegida entre 2 candidata(s)."
-  }
+  },
+  "closingOdds": 1.5,
+  "settledAt": "2026-12-09T20:01:33.035Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-09|conservadora",
@@ -1954,7 +1959,9 @@
     "modelProb": 0.5765228811089036,
     "fairProb": 0.5821695834308234,
     "ev": -0.09406170803157521,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-3"
    }
   ],
   "totalOdds": 2.2,
@@ -1993,7 +2000,9 @@
     "modelProb": 0.5765228811089036,
     "fairProb": 0.5821695834308234,
     "ev": -0.09406170803157521,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-3"
    },
    {
     "fixtureId": "FD-575317",
@@ -2171,6 +2180,39 @@
   ],
   "totalOdds": 2,
   "jointProb": 0.5285605144698782,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558490|1X2:D|inicial",
+  "key": "FD-558490|1X2:D|inicial",
+  "createdAt": "2026-12-09T20:01:33.026Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-558490",
+    "fixtureLabel": "Como 1907 vs Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.26339197628425515,
+    "modelProb": 0.3342870258991463,
+    "fairProb": 0.23154057718191273,
+    "ev": 0.027228707508595074,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 3.9,
+  "jointProb": 0.26339197628425515,
   "stake": 1,
   "demo": false,
   "result": "pendiente"
