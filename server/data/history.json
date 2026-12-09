@@ -1838,5 +1838,38 @@
   "closingOdds": 2.85,
   "settledAt": "2026-12-08T22:01:28.579Z",
   "settledBy": "auto"
+ },
+ {
+  "id": "FD-575280|1X2:A|previa",
+  "key": "FD-575280|1X2:A|previa",
+  "createdAt": "2026-12-09T07:01:14.312Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-575280",
+    "fixtureLabel": "Arsenal FC vs Real Madrid CF",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Real Madrid",
+    "odds": 2.7,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3803664109989551,
+    "modelProb": 0.49039984121677727,
+    "fairProb": 0.33093110177065815,
+    "ev": 0.02698930969717872,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.7,
+  "jointProb": 0.3803664109989551,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
