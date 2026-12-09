@@ -2109,5 +2109,37 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-575322|1X2:D|previa",
+  "key": "FD-575322|1X2:D|previa",
+  "createdAt": "2026-12-09T19:31:03.109Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-575322",
+    "fixtureLabel": "VfB Stuttgart vs Lille OSC",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "competition": "CL",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2620526663907597,
+    "modelProb": 0.28376711504501834,
+    "fairProb": 0.25229689960406376,
+    "ev": 0.022005398923962805,
+    "confidence": "Media"
+   }
+  ],
+  "totalOdds": 3.9,
+  "jointProb": 0.2620526663907597,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
