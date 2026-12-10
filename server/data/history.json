@@ -2706,5 +2706,38 @@
    "slot": "conservadora",
    "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
   }
+ },
+ {
+  "id": "FD-560684|1X2:H|inicial",
+  "key": "FD-560684|1X2:H|inicial",
+  "createdAt": "2026-12-10T20:01:28.214Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560684",
+    "fixtureLabel": "Hull City AFC vs Tottenham Hotspur FC",
+    "kickoff": "2026-12-14T20:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Hull City",
+    "odds": 3.75,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.27326605307614144,
+    "modelProb": 0.35721933429984304,
+    "fairProb": 0.20457700480220373,
+    "ev": 0.024747699035530424,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 3.75,
+  "jointProb": 0.27326605307614144,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
