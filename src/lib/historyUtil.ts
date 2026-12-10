@@ -12,7 +12,7 @@ export function phaseOf(fx: Fixture, now = Date.now()): HistoryEntry['phase'] {
 export function legFromSelection(s: EvaluatedSelection): HistoryLeg {
   return {
     fixtureId: s.fixtureId, fixtureLabel: s.fixtureLabel, kickoff: s.kickoff, competition: s.competition, selectionId: s.id, group: s.group,
-    marketLabel: s.market, selectionLabel: s.label, odds: s.odds ?? 0, bookmaker: s.bookmaker, estimatedProb: s.estimated, modelProb: s.prob, fairProb: s.fair, ev: s.ev ?? 0, confidence: s.confidence,
+    marketLabel: s.market, selectionLabel: s.label, odds: s.odds ?? 0, bookmaker: s.oddsEstimated ? undefined : s.bookmaker, ...(s.oddsEstimated ? { estOdds: true } : {}), estimatedProb: s.estimated, modelProb: s.prob, fairProb: s.fair, ev: s.ev ?? 0, confidence: s.confidence,
   };
 }
 
@@ -39,7 +39,7 @@ export function legResult(l: HistoryLeg, fixtures: Fixture[], players: Player[] 
   if (fx?.status !== 'finalizado' || !fx.score) return undefined;
   const pm = /^(PG|PA|PC|PSOT2?|PSH[123]):(.+)$/.exec(l.selectionId);
   if (pm) return settlePlayer(pm[1], pm[2], fx, players);
-  return settleSelection(l.selectionId, fx.score.home, fx.score.away);
+  return settleSelection(l.selectionId, fx.score.home, fx.score.away, fx.corners);
 }
 
 /** Cuota que se cobra: en una combinada ganada con patas nulas, estas cuentan como cuota 1 (como en las casas). */

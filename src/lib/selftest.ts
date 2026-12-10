@@ -7,7 +7,7 @@ import { poissonCdf, negBinCdf } from './stats';
 import { minutesIfPlays, settleSelection } from './model';
 import { calibration, perf } from './tracking';
 import { autoResult, payoutOdds } from './historyUtil';
-import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, FORCED_SLOTS, pickSingle, SIMPLE_ODDS } from './daily';
+import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, FORCED_SLOTS, pickSingle, SIMPLE_ODDS, withEstimatedOdds } from './daily';
 import { profitOf } from './tracking';
 import type { HistoryEntry } from '../types';
 import { evaluateNbaProps, fitProps, pOver, projectGame } from './nbaProps';
@@ -26,6 +26,8 @@ ok(overround(o) > 0, `margen 1X2 ejemplo = ${(overround(o) * 100).toFixed(2)} %`
 ok(near(poissonCdf(30, 2.5), 1, 1e-9), 'CDF Poisson converge a 1');
 ok(near(negBinCdf(80, 10, 20), 1, 1e-6), 'CDF binomial negativa converge a 1');
 ok(settleSelection('OU:2.5:O', 2, 1) === 'ganada' && settleSelection('DNB:H', 1, 1) === 'nula' && settleSelection('AH:-1.5:H', 2, 1) === 'perdida', 'liquidación automática de mercados');
+ok(settleSelection('CRN:9.5:O', 1, 0, { home: 6, away: 5 }) === 'ganada' && settleSelection('CRN:9.5:U', 1, 0, { home: 6, away: 5 }) === 'perdida' && settleSelection('CRN:9.5:O', 1, 0) === undefined,
+  'córneres: se liquidan con los córneres del partido y quedan pendientes mientras no llegan');
 
 const ds = buildDemoDataset(new Date('2026-12-02T10:00:00Z'));
 const an = analyze(ds);
@@ -214,6 +216,13 @@ import('./combos').then(() => undefined);
   ok([...usesCount.values()].every((n) => n <= 3), `cada selección en como mucho 3 apuestas del día (máx. ${Math.max(0, ...usesCount.values())})`);
   const drawOnly = weak.map((s) => ({ ...s, id: '1X2:D' }));
   ok(!!buildCombo(drawOnly, COMBO_DEFS[0], 'probabilidad', 0, now, day, true).noProposalReason, 'ni forzando se mete un empate en una combinada');
+  // Cuota aproximada: probabilidad estimada y margen de la casa; nunca para el 1X2 (ese tiene cuota real)
+  const base0 = an.selections[0];
+  const btts = withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.6 });
+  ok(!!btts && btts.oddsEstimated === true && btts.odds === 1.55 && withEstimatedOdds({ ...base0, odds: undefined }) === undefined && withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.3 }) === undefined,
+    `cuota aproximada de ambos marcan al 60 %: ${btts?.odds} (margen 7 %); ni para el 1X2 ni fuera de 1,15–2,50`);
+  ok(combos.every((e) => e.legs.filter((l) => l.estOdds).length <= Math.ceil(e.legs.length / 2)) && (simple ? !simple.legs[0].estOdds : true),
+    'como mucho la mitad de las patas con cuota aproximada; la simple siempre con cuota real');
   const far = pickSingle(weak.map((s, i) => ({ ...s, odds: i === 0 ? 2.05 : 3 })));
   ok('sel' in far && far.sel.odds === 2.05 && far.note.includes('fuera de rango'), 'simple forzada: sin nada en el rango, la de cuota más cercana');
   const later = dailyPicks(ds, an, day, now + 48 * 3600e3);

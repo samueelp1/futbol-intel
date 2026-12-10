@@ -458,8 +458,8 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
   for (const [side, lam, nm] of [['H', lambdaH, hN], ['A', lambdaA, aN]] as const) {
     for (const L of [0.5, 1.5, 2.5]) {
       const pO = 1 - poissonCdf(Math.floor(L), lam);
-      add({ id: `TT:${side}:${L}:O`, family: `TT:${side}:${L}`, exhaustive: true, group: 'goles', market: `Goles ${nm} ${L}`, label: `${nm} más de ${L}`, prob: pO, basis: `Poisson λ=${lam.toFixed(2)}` });
-      add({ id: `TT:${side}:${L}:U`, family: `TT:${side}:${L}`, exhaustive: true, group: 'goles', market: `Goles ${nm} ${L}`, label: `${nm} menos de ${L}`, prob: 1 - pO, basis: `Poisson λ=${lam.toFixed(2)}` });
+      add({ id: `TT:${side}:${L}:O`, family: `TT:${side}:${L}`, exhaustive: true, group: 'goles', market: `Goles ${nm} ${L}`, label: `${nm} marca más de ${L} goles`, prob: pO, basis: `Poisson λ=${lam.toFixed(2)}` });
+      add({ id: `TT:${side}:${L}:U`, family: `TT:${side}:${L}`, exhaustive: true, group: 'goles', market: `Goles ${nm} ${L}`, label: `${nm} marca menos de ${L} goles`, prob: 1 - pO, basis: `Poisson λ=${lam.toFixed(2)}` });
     }
   }
   const FH = 0.44; // proporción histórica de goles en la 1.ª parte (supuesto)
@@ -616,7 +616,10 @@ export function labelStatus(s: Availability['status']): string {
 }
 
 /** Liquida una selección a partir del marcador final (solo mercados de goles/resultado). */
-export function settleSelection(selectionId: string, home: number, away: number): 'ganada' | 'perdida' | 'nula' | undefined {
+/** Ligas con córneres por partido (football-data.co.uk) para liquidar las apuestas de córneres. */
+export const CORNER_COMPS = ['PL', 'PD', 'BL1', 'SA', 'FL1'];
+
+export function settleSelection(selectionId: string, home: number, away: number, corners?: { home: number; away: number }): 'ganada' | 'perdida' | 'nula' | undefined {
   const [k, a, b] = selectionId.split(':');
   const tot = home + away;
   const win = (c: boolean) => (c ? 'ganada' : 'perdida');
@@ -628,6 +631,8 @@ export function settleSelection(selectionId: string, home: number, away: number)
     case 'OU': return win(b === 'O' ? tot > parseFloat(a) : tot < parseFloat(a));
     case 'BTTS': return win(a === 'Y' ? home > 0 && away > 0 : !(home > 0 && away > 0));
     case 'TT': { const g = a === 'H' ? home : away; const L = parseFloat(b); const o = selectionId.endsWith(':O'); return win(o ? g > L : g < L); }
+    case 'CRN': { if (!corners) return undefined; const c = corners.home + corners.away; return win(b === 'O' ? c > parseFloat(a) : c < parseFloat(a)); }
+    case 'CRT': { if (!corners) return undefined; const c = a === 'H' ? corners.home : corners.away; const L = parseFloat(b); return win(selectionId.endsWith(':O') ? c > L : c < L); }
     default: return undefined;
   }
 }

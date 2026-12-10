@@ -102,7 +102,7 @@ function ComboBlock({ e, fixtures }: { e: HistoryEntry; fixtures: Fixture[] }) {
                   <td><Mark r={l.result} /></td>
                   <td className="small"><CompBadge c={l.competition} /> {l.fixtureLabel}</td>
                   <td className="small"><b>{l.selectionLabel}</b> <span className="muted">· {l.marketLabel}</span></td>
-                  <td className="num mono">{fmtOdds(l.odds)}</td>
+                  <td className="num mono" title={l.estOdds ? 'Cuota aproximada (calculada con la probabilidad estimada y el margen habitual de la casa)' : undefined}>{l.estOdds ? '≈' : ''}{fmtOdds(l.odds)}</td>
                   <td className="num mono">{fmtPct(l.estimatedProb, 0)}</td>
                   <td className="small mono">{legState(l, fx)}</td>
                 </tr>

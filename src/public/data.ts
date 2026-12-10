@@ -51,6 +51,8 @@ export interface PubLeg {
   prob: number;
   result?: Result;
   score?: string;
+  /** Cuota aproximada (calculada por nosotros: la casa no la publica en nuestras fuentes) */
+  est?: boolean;
 }
 
 export interface PubBet {

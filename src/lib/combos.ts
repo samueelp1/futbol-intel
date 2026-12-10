@@ -23,7 +23,7 @@ export const COMBO_DEFS: ComboDef[] = [
 /** Cuota máxima de una pata: nada de «cuotas sin sentido» para inflar la combinada. */
 export const LEG_MAX_ODDS = 2.5;
 /** Probabilidad mínima estimada de cada pata (también en las forzadas). */
-export const LEG_MIN_PROB = 0.4;
+export const LEG_MIN_PROB = 0.45;
 /** El empate casi nunca tiene sentido en una combinada: no entra. */
 export const isDrawPick = (s: EvaluatedSelection) => s.id === '1X2:D';
 /** Veces que una misma selección puede aparecer entre todas las combinadas del día. */
@@ -79,9 +79,21 @@ export function sensibleForCombos(s: EvaluatedSelection): boolean {
   return (s.ev ?? -1) >= -0.15;
 }
 
+/**
+ * Selección con CUOTA APROXIMADA (ambos marcan, goles, córneres): no hay cuota de mercado con la que contrastar, así
+ * que no se le pide valor esperado; se le pide que sea probable (≥ 50 %), datos completos y lesiones comprobadas.
+ */
+export function estimatedSensible(s: EvaluatedSelection): boolean {
+  if (!s.oddsEstimated || s.estimated < 0.5) return false;
+  if (s.dataGaps.length) return false;
+  return !s.checks.some((c) => c.critical && c.pass === false && c.id !== 6);
+}
+
 export function eligibleForCombos(s: EvaluatedSelection, mode: ComboMode, tier: ComboTier = 'estricta'): boolean {
   // Reglas comunes a todos los niveles: sin empates, sin cuotas disparadas y una probabilidad mínima razonable
   if (!s.odds || s.odds > LEG_MAX_ODDS || isDrawPick(s) || s.estimated < LEG_MIN_PROB) return false;
+  // Cuota aproximada: nunca en combinadas «estrictas» (no hay valor que medir), sí en las «con sentido» y forzadas
+  if (s.oddsEstimated) return mode !== 'valor' && (tier === 'forzada' || (tier === 'sensata' && estimatedSensible(s)));
   if (tier === 'sensata') return sensibleForCombos(s);
   if (tier === 'forzada') return s.odds >= 1.05 && s.group !== 'jugadores';
   if (s.odds < 1.12) return false;
@@ -93,12 +105,24 @@ export function eligibleForCombos(s: EvaluatedSelection, mode: ComboMode, tier: 
 }
 
 const familyType = (s: EvaluatedSelection) => s.id.split(':')[0];
+/**
+ * Máximo de patas de cada tipo de mercado en una combinada: obliga a mezclar resultado, goles, ambos marcan y córneres
+ * en vez de encadenar siempre «gana X».
+ */
+const TYPE_CAP: Record<string, number> = { '1X2': 4, OU: 3, BTTS: 2, TT: 2, CRN: 2 };
+/** Como mucho la mitad de las patas con cuota aproximada; y, a igualdad, se prefiere la cuota real de la casa. */
+const maxEstimated = (n: number) => Math.ceil(n / 2);
+const EST_PENALTY = 0.95;
 /** Partido de una liga secundaria (Noruega, Portugal…): solo sirve para completar la cuota de una combinada. */
 export const isSecondaryLeg = (s: EvaluatedSelection) => !!COMPETITIONS[s.competition as keyof typeof COMPETITIONS]?.secondary;
 /** Penalización por pata de liga secundaria: solo entran si hacen falta para llegar a la cuota (o mejoran mucho la combinada). */
 const SECONDARY_PENALTY = 0.85;
 /** Límite de patas del mismo tipo de mercado. El 1X2 de partidos distintos no tiene esa concentración (y Winamax solo publica el 1X2). */
-const tooManyOfType = (legs: EvaluatedSelection[], s: EvaluatedSelection) => familyType(s) !== '1X2' && legs.filter((l) => familyType(l) === familyType(s)).length >= 3;
+const tooManyOfType = (legs: EvaluatedSelection[], s: EvaluatedSelection, tier: ComboTier = 'estricta') => {
+  const t = familyType(s);
+  const cap = tier === 'forzada' && t === '1X2' ? 5 : TYPE_CAP[t] ?? 3;
+  return legs.filter((l) => familyType(l) === t).length >= cap;
+};
 
 /** Fecha local (aaaa-mm-dd) del inicio de un partido: las combinadas se construyen con partidos de un mismo día. */
 export const localDay = (iso: string) => new Date(iso).toLocaleDateString('sv-SE');
@@ -144,10 +168,28 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   for (const s of upcoming.filter((x) => eligibleForCombos(x, mode, tier) && (x.odds as number) >= legLo && (x.odds as number) <= legHi && used(x) < maxUses)) byFx.set(s.fixtureId, [...(byFx.get(s.fixtureId) ?? []), s]);
   const score = (s: EvaluatedSelection) => (mode === 'valor' ? (s.ev ?? 0) : s.estimated) + CONF_ORDER.indexOf(s.confidence) * 0.02;
   let cands: EvaluatedSelection[] = [];
-  for (const list of byFx.values()) cands.push(...list.sort((a, b) => score(b) - score(a)).slice(0, 3));
+  // Por partido, las 3 mejores de tipos distintos (si no, un partido aportaría tres «más de X goles» casi iguales)
+  // (y siempre la mejor con cuota real, para que el 1X2 no quede fuera frente a «más de 0,5 goles» y similares)
+  for (const list of byFx.values()) {
+    const sorted = list.sort((a, b) => score(b) - score(a));
+    const seen = new Set<string>();
+    const distinct = (x: EvaluatedSelection) => { const t = familyType(x); if (seen.has(t)) return false; seen.add(t); return true; };
+    const real = sorted.filter((x) => !x.oddsEstimated).filter(distinct).slice(0, 2);
+    const est = sorted.filter((x) => x.oddsEstimated).filter(distinct).slice(0, 3 - real.length);
+    cands.push(...real, ...est);
+  }
   // Las selecciones aún sin usar suben en la lista (variedad entre las combinadas del día)
   const rank = (s: EvaluatedSelection) => score(s) - 0.06 * used(s);
-  cands = cands.sort((a, b) => rank(b) - rank(a)).slice(0, def.maxLegs >= 6 ? 26 : 24);
+  // Candidatos repartidos por tramos de cuota: si solo se cogen los más probables, todos tienen cuota 1,15-1,30 y no
+  // se llega a las cuotas altas con un número razonable de patas
+  const BANDS = [1.25, 1.45, 1.7, 2, Infinity];
+  const perBand = def.maxLegs >= 6 ? 7 : 6;
+  const banded: EvaluatedSelection[] = [];
+  for (let bi = 0; bi < BANDS.length; bi++) {
+    const lo = bi ? BANDS[bi - 1] : 0;
+    banded.push(...cands.filter((c) => (c.odds as number) >= lo && (c.odds as number) < BANDS[bi]).sort((a, b) => rank(b) - rank(a)).slice(0, perBand));
+  }
+  cands = banded.sort((a, b) => rank(b) - rank(a));
   const what = tier === 'forzada' ? 'selección(es) con cuota' : tier === 'sensata' ? 'selección(es) con sentido' : `selección(es) superan el control de calidad para el modo «${mode}»`;
   if (cands.length < def.minLegs) {
     return { ...base, noProposalReason: `Solo ${cands.length} ${what}${day ? ' este día' : ''} en el rango de cuota de esta combinada.` };
@@ -162,11 +204,13 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   const dfs = (start: number, odds: number, p: number) => {
     if (++nodes > 1500000) return;
     // Al menos una pata de una liga principal: las secundarias solo completan
-    if (legs.length >= def.minLegs && odds >= lo && odds <= hi && (tier === 'forzada' || legs.some((l) => !isSecondaryLeg(l)))) {
+    const nEst = legs.filter((l) => l.oddsEstimated).length;
+    if (nEst > maxEstimated(def.maxLegs)) return;
+    if (legs.length >= def.minLegs && odds >= lo && odds <= hi && nEst <= maxEstimated(legs.length) && (tier === 'forzada' || legs.some((l) => !isSecondaryLeg(l)))) {
       const ev = p * odds - 1;
       const nSec = legs.filter(isSecondaryLeg).length;
       const nReused = legs.filter((l) => used(l) > 0).length;
-      const obj = mode === 'valor' ? ev - 0.03 * nSec - 0.05 * nReused : p * Math.pow(SECONDARY_PENALTY, nSec) * Math.pow(REUSE_PENALTY, nReused);
+      const obj = mode === 'valor' ? ev - 0.03 * nSec - 0.05 * nReused : p * Math.pow(SECONDARY_PENALTY, nSec) * Math.pow(REUSE_PENALTY, nReused) * Math.pow(EST_PENALTY, nEst);
       sols.push({ legs: [...legs], odds, p, obj });
     }
     if (legs.length >= def.maxLegs || odds > hi) return;
@@ -174,7 +218,7 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
     for (let i = start; i < cands.length; i++) {
       const c = cands[i];
       if (usedFx.has(c.fixtureId)) continue; // nunca dos selecciones del mismo partido (correlación)
-      if (tooManyOfType(legs, c)) continue; // evita concentrar el mismo tipo de evento
+      if (tooManyOfType(legs, c, tier)) continue; // obliga a mezclar tipos de mercado
       if (c.group === 'jugadores' && legs.filter((l) => l.group === 'jugadores').length >= 2) continue;
       legs.push(c);
       usedFx.add(c.fixtureId);
@@ -218,6 +262,7 @@ export function finalizeCombo(base: ComboResult, legs: EvaluatedSelection[]): Co
   const nSec = legs.filter(isSecondaryLeg).length;
   if (nSec) notes.push(`${nSec} pata(s) de ligas secundarias (${[...new Set(legs.filter(isSecondaryLeg).map((l) => COMPETITIONS[l.competition as keyof typeof COMPETITIONS].short))].join(', ')}) para completar la cuota: sin lesiones ni alineaciones de esos equipos; modelo basado en resultados${legs.some((l) => l.competition === 'NOR' && isSecondaryLeg(l)) ? ' (en Noruega sin xG)' : ' y xG'} de football-data.co.uk.`);
   if (legs.some((l) => checkFails(l, 1))) notes.push('Alguna cuota tiene varias horas: compruébala en Winamax antes de apostar.');
+  if (legs.some((l) => l.oddsEstimated)) notes.push('Alguna pata lleva cuota APROXIMADA (ambos marcan, goles o córneres): Winamax no la publica en nuestras fuentes y la calculamos con nuestra probabilidad y el margen habitual de la casa. Compruébala antes de apostar.');
   return { ...base, legs, totalOdds: odds, jointProb: p, ev: p * odds - 1, confidence: CONF_ORDER[conf], correlationNotes: notes, noProposalReason: undefined };
 }
 
@@ -242,7 +287,7 @@ export function legAlternatives(c: ComboResult, i: number, all: EvaluatedSelecti
     if (!eligibleForCombos(s, c.mode, tier)) return false;
     const total = restOdds * (s.odds as number);
     if (total < lo || total > hi) return false;
-    if (tooManyOfType(others, s)) return false;
+    if (tooManyOfType(others, s, tier)) return false;
     if (s.group === 'jugadores' && others.filter((l) => l.group === 'jugadores').length >= 2) return false;
     if (isSecondaryLeg(s) && others.every(isSecondaryLeg)) return false; // siempre al menos una pata principal
     return true;

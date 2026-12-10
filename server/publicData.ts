@@ -118,7 +118,8 @@ function pubBet(e: HistoryEntry): PubBet {
   return {
     day: e.daily!.day, slot: e.daily!.slot, title: slotLabel(e.daily!.slot), kind: e.kind, tier: tierOf(e),
     stake: e.stake, odds: r2(e.settledOdds ?? e.totalOdds), prob: r3(e.jointProb), result: e.result, profit: r2(profitOf(e)), why: e.daily?.note,
-    legs: e.legs.map((l) => ({ match: l.fixtureLabel, comp: COMPETITIONS[l.competition]?.short ?? l.competition, kickoff: l.kickoff, market: l.marketLabel, pick: l.selectionLabel, odds: l.odds, prob: r3(l.estimatedProb), result: l.result, score: l.score })),
+    // Decimales a la española en las líneas («Más de 2,5 goles»); cuota aproximada marcada
+    legs: e.legs.map((l) => ({ match: l.fixtureLabel, comp: COMPETITIONS[l.competition]?.short ?? l.competition, kickoff: l.kickoff, market: l.marketLabel, pick: l.selectionLabel.replace(/(\d)\.5\b/g, '$1,5'), odds: l.odds, prob: r3(l.estimatedProb), result: l.result, score: l.score, ...(l.estOdds ? { est: true } : {}) })),
   };
 }
 

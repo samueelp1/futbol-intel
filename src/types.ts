@@ -213,6 +213,8 @@ export interface Fixture {
   stage?: string;
   status: 'programado' | 'en_juego' | 'finalizado' | 'aplazado';
   score?: { home: number; away: number };
+  /** Córneres del partido terminado (football-data.co.uk; llegan 1-4 días después y solo en las 5 grandes ligas) */
+  corners?: { home: number; away: number };
   restDaysHome?: number;
   restDaysAway?: number;
   matchesLast21Home?: number;
@@ -326,6 +328,8 @@ export interface HistoryLeg {
   odds: number;
   /** Casa cuya cuota se registró */
   bookmaker?: string;
+  /** Cuota APROXIMADA: la casa no la publica en nuestras fuentes; se calcula con la probabilidad estimada y su margen habitual */
+  estOdds?: boolean;
   estimatedProb: number;
   modelProb: number;
   fairProb?: number;

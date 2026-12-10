@@ -120,6 +120,8 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
       warnings.push({ level: 'warn', source: 'football-data.co.uk', message: `${c}: ${(e as Error).message}` });
     }
   }
+  /** Córneres de un partido jugado (para liquidar apuestas de córneres) */
+  const cornersOf = (fdId: number) => { const r = statsOf.get(fdId) as unknown as { hc?: number; ac?: number } | undefined; return r && r.hc !== undefined && r.ac !== undefined ? { home: r.hc, away: r.ac } : undefined; };
   // ---------- 1c) xG y xGA por partido de la Premier (suma del xG de los jugadores en el Fantasy Premier League) ----------
   const xgOf = new Map<number, { h: number; a: number }>();
   if (opts.competitions.includes('PL')) {
@@ -177,6 +179,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
       id, competition: m.comp, kickoff: m.utcDate, homeId, awayId, stage: m.matchday ? `Jornada ${m.matchday}` : m.stage,
       status: m.status === 'FINISHED' ? 'finalizado' : m.status === 'POSTPONED' ? 'aplazado' : m.status === 'IN_PLAY' || m.status === 'PAUSED' ? 'en_juego' : 'programado',
       score: m.score.fullTime.home !== null ? { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number } : undefined,
+      corners: cornersOf(m.id),
       restDaysHome: rest(m.homeTeam.id), restDaysAway: rest(m.awayTeam.id), matchesLast21Home: count21(m.homeTeam.id), matchesLast21Away: count21(m.awayTeam.id),
       referee: ref ? { name: ref.name, source: { name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' } } : undefined,
       updates: log, lineups: { home: { teamId: homeId, status: 'sin_datos', starters: [] }, away: { teamId: awayId, status: 'sin_datos', starters: [] } },
@@ -187,7 +190,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   for (const m of finished.filter((x) => now.getTime() - new Date(x.utcDate).getTime() < 10 * 86400e3)) {
     const id = `FD-${m.id}`;
     if (fixtures.some((f) => f.id === id)) continue;
-    fixtures.push({ id, competition: m.comp, kickoff: m.utcDate, homeId: tid(m.homeTeam.id), awayId: tid(m.awayTeam.id), status: 'finalizado', score: { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number }, updates: fxLog[id] ?? {}, sources: [{ name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' }] });
+    fixtures.push({ id, competition: m.comp, kickoff: m.utcDate, homeId: tid(m.homeTeam.id), awayId: tid(m.awayTeam.id), status: 'finalizado', score: { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number }, corners: cornersOf(m.id), updates: fxLog[id] ?? {}, sources: [{ name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' }] });
   }
 
   // ---------- 2-bis) Ligas secundarias (solo los equipos elegidos; solo para completar combinadas) ----------

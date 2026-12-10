@@ -52,9 +52,13 @@ export function Learn({ data }: { data: PublicData }) {
         <p>Cada día, a partir de las {data.pickHour}:00, se eligen solo entre partidos que aún no han empezado, y <b>no se cambian después</b>:</p>
         <ul>
           <li><b>La apuesta del día:</b> una simple con cuota entre 1,50 y 1,90, la más probable que encontramos.</li>
-          <li><b>Las combinadas:</b> una para cada cuota objetivo (≈2, 5, 10, 20 y 40), buscando la combinación más probable.</li>
+          <li><b>Las combinadas:</b> una para cada cuota objetivo (≈2, 5, 10, 20 y 40), buscando la combinación más probable. Cuanto más alta la cuota, más selecciones (de 2-3 en la de ≈2 a 6-8 en la de ≈40), cada una con cuota de 2,50 como mucho y al menos un 45 % de probabilidad. Sin empates, mezclando resultado, goles, ambos marcan y córneres, y sin repetir siempre las mismas selecciones.</li>
         </ul>
         <p>Cada apuesta lleva una etiqueta: <b>selección fuerte</b> (pasa todos los filtros), <b>razonable</b> (favoritos sensatos) o <b>confianza baja</b> (ese día no había nada mejor, la publicamos igualmente para que el seguimiento sea completo).</p>
+      </Q>
+      <Q q="¿Qué significa una cuota con «≈»?">
+        <p>Que es <b>aproximada</b>. De Winamax solo recibimos las cuotas de resultado (1X2). Para ambos marcan, más/menos goles, goles de un equipo y córneres calculamos la cuota con nuestra probabilidad y el margen habitual de la casa en ese mercado.</p>
+        <p>La cuota real puede ser algo distinta: <b>compruébala siempre en tu casa antes de apostar</b>. En «Mis apuestas» puedes apuntar la cuota que te hayan dado de verdad. En el seguimiento de la web, las apuestas con cuotas aproximadas tienen también un balance aproximado.</p>
       </Q>
       <Q q="¿Por qué enseñáis también las que falláis?">
         <p>Porque es la única forma honesta de saber si los pronósticos sirven. En <a href="#/resultados">Resultados</a> están todas las apuestas publicadas, con su resultado y el balance con dinero ficticio. No borramos nada.</p>

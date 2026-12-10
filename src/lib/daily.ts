@@ -5,7 +5,7 @@ import type { Dataset, HistoryEntry } from '../types';
 import { buildCombo, COMBO_DEFS, isDrawPick, isSecondaryLeg, localDay, useKey } from './combos';
 import type { Analysis, EvaluatedSelection } from './evaluate';
 import { legFromSelection, phaseOf } from './historyUtil';
-import { settleSelection } from './model';
+import { CORNER_COMPS, settleSelection } from './model';
 
 /** Apuesta ficticia (€): la simple del día y cada combinada. */
 export const DAILY_STAKE_SIMPLE = 20;
@@ -27,12 +27,46 @@ const EXTRA_FORCED: Record<string, string[]> = {
 export const forcedSlots = (day: string) => [...FORCED_SLOTS, ...(EXTRA_FORCED[day] ?? [])];
 export const slotLabel =(k: string) => DAILY_SLOTS.find((s) => s.key === k)?.label ?? k;
 
-/** Solo mercados que se liquidan solos con el marcador final (sin jugadores: sus estadísticas llegan tarde o no llegan). */
-const settleable = (s: EvaluatedSelection) => s.group !== 'jugadores' && settleSelection(s.id, 1, 0) !== undefined;
+/**
+ * Solo mercados que se liquidan solos (sin jugadores: sus estadísticas llegan tarde o no llegan). Los córneres, solo
+ * en las ligas con córneres por partido (football-data.co.uk): en la Champions no se podrían liquidar.
+ */
+const settleable = (s: EvaluatedSelection) => {
+  if (s.group === 'jugadores') return false;
+  if (s.group === 'corneres' && !CORNER_COMPS.includes(s.competition)) return false;
+  return settleSelection(s.id, 1, 0, { home: 5, away: 5 }) !== undefined;
+};
 
-/** Selecciones del día que aún no han empezado, con cuota y liquidables automáticamente. Sin empates: casi nunca tienen sentido. */
+/**
+ * Mercados con CUOTA APROXIMADA: nuestras fuentes solo traen de Winamax el 1X2, así que para ambos marcan, más/menos
+ * goles, goles de cada equipo y córneres totales se calcula la cuota con la probabilidad estimada y el margen habitual
+ * de la casa en ese mercado. Se marca como aproximada en todas partes: hay que comprobarla en la casa antes de apostar.
+ */
+const EST_FAMILIES = /^(BTTS|OU:(1\.5|2\.5|3\.5)|TT:[HA]:(0\.5|1\.5)|CRN:\d+\.5)$/;
+/** Margen habitual de la casa (sobreprecio): algo mayor en córneres. */
+const EST_MARGIN: Record<string, number> = { goles: 1.07, corneres: 1.09 };
+export const EST_ODDS_RANGE: [number, number] = [1.15, 2.5];
+export function withEstimatedOdds(s: EvaluatedSelection): EvaluatedSelection | undefined {
+  if (s.odds || !EST_FAMILIES.test(s.family)) return undefined;
+  const m = EST_MARGIN[s.group];
+  if (!m || !(s.estimated > 0)) return undefined;
+  const odds = Math.floor((1 / (s.estimated * m)) * 100) / 100;
+  if (odds < EST_ODDS_RANGE[0] || odds > EST_ODDS_RANGE[1]) return undefined;
+  return { ...s, odds, oddsEstimated: true, ev: s.estimated * odds - 1, bookmaker: undefined };
+}
+
+/**
+ * Selecciones del día que aún no han empezado, liquidables automáticamente: las de cuota real de la casa y, para
+ * ambos marcan, goles y córneres, las de cuota aproximada. Sin empates: casi nunca tienen sentido.
+ */
 export function dailyPool(an: Analysis, day: string, now = Date.now()): EvaluatedSelection[] {
-  return an.selections.filter((s) => s.odds && localDay(s.kickoff) === day && new Date(s.kickoff).getTime() > now && settleable(s) && !isDrawPick(s));
+  const out: EvaluatedSelection[] = [];
+  for (const s of an.selections) {
+    if (localDay(s.kickoff) !== day || new Date(s.kickoff).getTime() <= now || !settleable(s) || isDrawPick(s)) continue;
+    if (s.odds) out.push(s);
+    else { const e = withEstimatedOdds(s); if (e) out.push(e); }
+  }
+  return out;
 }
 
 const checkFails = (s: EvaluatedSelection, id: number) => s.checks.find((c) => c.id === id)?.pass === false;
@@ -95,7 +129,8 @@ export function dailyPicks(ds: Dataset, an: Analysis, day: string, now = Date.no
   const uses = new Map<string, number>();
   const mark = (sels: EvaluatedSelection[]) => { for (const s of sels) uses.set(useKey(s), (uses.get(useKey(s)) ?? 0) + 1); };
 
-  const single = pickSingle(pool);
+  // La simple del día, siempre con cuota real de la casa
+  const single = pickSingle(pool.filter((s) => !s.oddsEstimated));
   if ('sel' in single) {
     const s = single.sel;
     mark([s]);
@@ -107,7 +142,7 @@ export function dailyPicks(ds: Dataset, an: Analysis, day: string, now = Date.no
     if (c.noProposalReason || !c.legs.length) { missing[def.key] = c.noProposalReason ?? 'Sin propuesta.'; continue; }
     mark(c.legs);
     const note = c.tier === 'forzada' ? 'Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota.'
-      : c.tier === 'sensata' ? 'Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor).' : 'Combinada de mayor probabilidad que supera todos los filtros de calidad.';
+      : c.tier === 'sensata' ? 'Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor).' : 'Combinada de mayor probabilidad que supera todos los filtros de calidad.';
     entries.push({
       ...base(def.key), phase: phaseOfLegs(c.legs), kind: 'combinada', comboType: c.tier === 'forzada' ? `${def.label} (forzada)` : c.tier === 'sensata' ? `${def.label} (con sentido)` : def.label, comboMode: 'probabilidad',
       legs: c.legs.map(legFromSelection), totalOdds: +c.totalOdds.toFixed(2), jointProb: c.jointProb, daily: { day, slot: def.key, note },

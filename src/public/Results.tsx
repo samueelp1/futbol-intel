@@ -77,7 +77,7 @@ function WebResults({ data }: { data: PublicData }) {
 
   return (
     <>
-      <p className="sec-sub">Todas las apuestas que hemos publicado, acertadas y falladas, sin borrar ninguna. Las seguimos con <b>dinero ficticio</b>: {data.stakes.simple} € en la simple del día y {data.stakes.combo} € en cada combinada. Para llevar la cuenta de las que tú hayas hecho, usa <a href="#/resultados/mias">Mis apuestas</a>.</p>
+      <p className="sec-sub">Todas las apuestas que hemos publicado, acertadas y falladas, sin borrar ninguna. Las seguimos con <b>dinero ficticio</b>: {data.stakes.simple} € en la simple del día y {data.stakes.combo} € en cada combinada. Las cuotas con <b>≈</b> son aproximadas (ambos marcan, goles y córneres: Winamax no las publica en nuestras fuentes), así que en esas apuestas el balance también es aproximado. Para llevar la cuenta de las que tú hayas hecho, usa <a href="#/resultados/mias">Mis apuestas</a>.</p>
       {days.length < 30 && <p className="note">Llevamos {days.length} {days.length === 1 ? 'día' : 'días'} de seguimiento (desde el {new Date(`${first}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}). Es poco tiempo: unos pocos días buenos o malos no demuestran nada.</p>}
 
       <div className="kpis">
@@ -119,14 +119,14 @@ function WebResults({ data }: { data: PublicData }) {
                     <summary>
                       <ResultMark r={b.result} />
                       <span className="dbet-title">{b.title}{b.tier !== 'normal' && <span className="muted small"> · {TIER[b.tier].text.toLowerCase()}</span>}</span>
-                      <span className="dbet-odds">{odds(b.odds)}</span>
+                      <span className="dbet-odds">{b.legs.some((l) => l.est) ? '≈' : ''}{odds(b.odds)}</span>
                       <span className={`dbet-profit ${b.profit > 0 ? 'pos' : b.profit < 0 ? 'neg' : 'muted'}`}>{b.result === 'pendiente' ? `${b.stake} €` : eur(b.profit, true)}</span>
                     </summary>
                     <ul className="dlegs">
                       {b.legs.map((l, i) => (
                         <li key={i}>
                           <ResultMark r={l.result ?? (b.legs.length === 1 ? b.result : undefined)} />
-                          <span><b>{l.pick}</b> <span className="muted">({odds(l.odds)})</span><br /><span className="muted small">{l.match} · {time(l.kickoff)}{l.score ? ` · terminó ${l.score}` : ''}</span></span>
+                          <span><b>{l.pick}</b> <span className="muted">({l.est ? '≈' : ''}{odds(l.odds)})</span><br /><span className="muted small">{l.match} · {time(l.kickoff)}{l.score ? ` · terminó ${l.score}` : ''}</span></span>
                         </li>
                       ))}
                     </ul>

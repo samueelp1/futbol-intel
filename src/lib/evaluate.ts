@@ -38,6 +38,8 @@ export interface EvaluatedSelection extends MarketSelection {
   margin?: number;
   modelWeight: number;
   estimated: number;
+  /** Cuota aproximada calculada por nosotros (la casa no la publica en nuestras fuentes): solo para la cartera diaria */
+  oddsEstimated?: boolean;
   ev?: number;
   edge?: number;
   confidence: Confidence;
