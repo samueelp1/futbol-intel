@@ -2739,5 +2739,37 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-559601|1X2:D|inicial",
+  "key": "FD-559601|1X2:D|inicial",
+  "createdAt": "2026-12-10T20:45:55.968Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-559601",
+    "fixtureLabel": "FC Lorient vs Lille OSC",
+    "kickoff": "2026-12-13T14:00:00Z",
+    "competition": "FL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.05,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3350631954153369,
+    "modelProb": 0.3989845743563869,
+    "fairProb": 0.3063448947316768,
+    "ev": 0.021942746016777592,
+    "confidence": "Media"
+   }
+  ],
+  "totalOdds": 3.05,
+  "jointProb": 0.3350631954153369,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
