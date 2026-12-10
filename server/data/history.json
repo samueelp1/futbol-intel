@@ -2482,5 +2482,38 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-559596|1X2:D|previa",
+  "key": "FD-559596|1X2:D|previa",
+  "createdAt": "2026-12-10T16:45:52.111Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (74/100): titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-559596",
+    "fixtureLabel": "Paris Saint-Germain FC vs Paris FC",
+    "kickoff": "2026-12-12T16:15:00Z",
+    "competition": "FL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.4,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2033627582986763,
+    "modelProb": 0.28087484162077847,
+    "fairProb": 0.1685384889800507,
+    "ev": 0.09815889481285223,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.4,
+  "jointProb": 0.2033627582986763,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
