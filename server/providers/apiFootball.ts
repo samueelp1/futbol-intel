@@ -11,6 +11,8 @@ export interface AfFixture {
   fixture: { id: number; date: string; referee: string | null; status: { short: string } };
   league: { id: number; season: number };
   goals?: { home: number | null; away: number | null };
+  /** Marcador a los 90 min (sin prórroga ni penaltis) */
+  score?: { fulltime?: { home: number | null; away: number | null } };
   teams: { home: { id: number; name: string }; away: { id: number; name: string } };
 }
 export interface AfInjury {

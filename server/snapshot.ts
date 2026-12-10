@@ -6,7 +6,7 @@ import {
 } from '../src/types';
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
 import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
-import { oaOdds, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
+import { oaEvents, oaOdds, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
 import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
 import { plPlayerSeason, plSeason } from './providers/premierLeague';
@@ -44,6 +44,9 @@ export interface BuildOpts {
   lineupFixtureId?: string;
 }
 
+/** Partido de Europa League guardado entre ejecuciones (nombres tal como los da la casa). */
+interface CupStored { comp: CompetitionId; kickoff: string; home: string; away: string; score?: { home: number; away: number } }
+
 export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Dataset> {
   const now = new Date();
   const nowIso = now.toISOString();
@@ -65,7 +68,8 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   const horizon = now.getTime() + opts.days * 86400e3;
   const allMatches: (FdMatch & { comp: CompetitionId })[] = [];
   const rankOf = new Map<number, { rank: number; size: number; pts: number; played: number; gd: number; gf?: number; ga?: number; league: CompetitionId }>();
-  for (const c of opts.competitions.filter((x) => x !== 'CDR' && !isSecondary(x))) {
+  // Copa del Rey y Europa League no están en el plan gratuito de football-data.org: su calendario sale de The Odds API
+  for (const c of opts.competitions.filter((x) => x !== 'CDR' && x !== 'EL' && !isSecondary(x))) {
     try {
       const r = await fdCompetitionMatches(c, keys.footballData, opts.force.has('partidos'));
       // Solo partidos jugados o dentro del horizonte; el resto del calendario de la temporada se descarta
@@ -232,6 +236,55 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     }
   }
 
+  // ---------- 2c) Europa League: calendario de la lista de eventos de The Odds API (gratis, no gasta créditos) ----------
+  // football-data.org no la incluye en el plan gratuito. Los partidos se guardan en cupFixtures.json para poder liquidarlos
+  // cuando API-Football dé el resultado (la casa retira el evento al terminar).
+  const cupStore = readJsonFile<Record<string, CupStored>>('cupFixtures.json', {});
+  if (keys.odds && opts.competitions.includes('EL')) {
+    const nameKey = (n: string) => normName(n).replace(/\s+/g, '-');
+    // Equipos que ya conocemos (ligas principales y secundarias): con su forma reciente el modelo puede calcular
+    const known = Object.values(teams).filter((t) => !/^(CDR|EL)-T-/.test(t.id));
+    const teamFor = (name: string, fetchedAt: string): string => {
+      const k = bestTeam(name, known, (t) => t.name, 0.8);
+      if (k) { if (!k.competitions.includes('EL')) k.competitions.push('EL'); return k.id; }
+      const id = `EL-T-${nameKey(name)}`;
+      teams[id] ??= { id, name, short: name, leagueId: 'EL', competitions: ['EL'], recent: [], context: ['Equipo de una liga que no descargamos: sin datos propios, solo se muestran las cuotas del mercado (no entra en las apuestas).'], source: { name: 'The Odds API', fetchedAt, verification: 'verificado' } };
+      return id;
+    };
+    try {
+      const ev = await oaEvents('EL', keys.odds);
+      for (const e of ev.data) {
+        const t = new Date(e.commence_time).getTime();
+        if (t < now.getTime() - 3 * 3600e3 || t > horizon) continue;
+        const prev = cupStore[`OA-${e.id}`];
+        cupStore[`OA-${e.id}`] = { comp: 'EL', kickoff: e.commence_time, home: e.home_team, away: e.away_team, score: prev?.score };
+      }
+      sources.push({ name: 'The Odds API — calendario de la Europa League', url: 'https://the-odds-api.com', fetchedAt: ev.fetchedAt, verification: 'verificado' });
+    } catch (e) {
+      warnings.push({ level: 'warn', source: 'The Odds API', message: `Europa League (calendario): ${(e as Error).message}` });
+    }
+    // Partidos guardados: próximos, en juego o terminados hace < 10 días (para liquidar el histórico)
+    for (const [id, c] of Object.entries(cupStore)) {
+      if (c.comp !== 'EL') continue;
+      const t = new Date(c.kickoff).getTime();
+      if (now.getTime() - t > 10 * 86400e3) { delete cupStore[id]; continue; }
+      if (t > horizon || fixtures.some((f) => f.id === id)) continue;
+      // Sin resultado: «en juego» hasta 30 h después del inicio; luego se deja de mostrar (no se inventa nada)
+      if (!c.score && now.getTime() - t > 30 * 3600e3) continue;
+      const homeId = teamFor(c.home, nowIso), awayId = teamFor(c.away, nowIso);
+      const log = (fxLog[id] ??= {});
+      log.inicial ??= nowIso;
+      const hoursTo = (t - now.getTime()) / 3.6e6;
+      if (hoursTo <= 48 && hoursTo > -2) log.previa = nowIso;
+      fixtures.push({
+        id, competition: 'EL', kickoff: c.kickoff, homeId, awayId, stage: 'Europa League', status: c.score ? 'finalizado' : t > now.getTime() ? 'programado' : 'en_juego',
+        score: c.score,
+        updates: log, lineups: { home: { teamId: homeId, status: 'sin_datos', starters: [] }, away: { teamId: awayId, status: 'sin_datos', starters: [] } },
+        sources: [{ name: 'The Odds API (calendario de la Europa League)', fetchedAt: nowIso, verification: 'no_verificado', note: 'football-data.org no incluye la Europa League en el plan gratuito; resultado de API-Football' }],
+      });
+    }
+  }
+
   // ---------- 2b) Fantasy Premier League: jugadores (xG, xA, minutos...) y bajas oficiales de la Premier ----------
   let injuriesOk = false, lineupsOk = false, playersOk = false;
   if (opts.competitions.includes('PL')) {
@@ -391,9 +444,13 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
       else warnings.push({ level: 'warn', source: 'Contraste', message: `${h} vs ${a}: la hora difiere ${Math.round(diff)} min entre football-data.org y API-Football.` });
       if (!fx.referee && match.fixture.referee) fx.referee = { name: match.fixture.referee, source: { name: 'API-Football', fetchedAt: nowIso, verification: 'no_verificado' } };
       // Ligas secundarias: el CSV tarda días en traer el resultado; API-Football lo da al terminar
-      if (isSecondary(fx.competition) && ['FT', 'AET', 'PEN'].includes(match.fixture.status.short) && match.goals?.home != null && match.goals?.away != null) {
+      // (también Europa League: su calendario no viene de football-data.org)
+      if ((isSecondary(fx.competition) || fx.competition === 'EL') && ['FT', 'AET', 'PEN'].includes(match.fixture.status.short) && match.goals?.home != null && match.goals?.away != null) {
         fx.status = 'finalizado';
-        fx.score = { home: match.goals.home, away: match.goals.away };
+        // Resultado a los 90 minutos (lo que liquida las apuestas), no el de la prórroga
+        const ft = match.score?.fulltime;
+        fx.score = ft?.home != null && ft?.away != null ? { home: ft.home, away: ft.away } : { home: match.goals.home, away: match.goals.away };
+        if (cupStore[fx.id]) cupStore[fx.id].score = fx.score;
       }
     }
     // Cuotas de bet365/bwin de API-Football (todos sus mercados) para los partidos de las próximas 12 h. Cada partido
@@ -598,7 +655,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         oddsOk = true;
         sources.push({ name: `The Odds API — ${c}`, url: 'https://the-odds-api.com', fetchedAt: r.fetchedAt, verification: 'verificado' });
         // Ligas secundarias: los partidos salen de estos mismos eventos (id OA-…); el resto de eventos no interesa
-        const oaPairs = isSecondary(c)
+        const oaPairs = isSecondary(c) || c === 'EL'
           ? new Map(r.data.flatMap((e) => { const f = fixtures.find((x) => x.id === `OA-${e.id}` && x.status !== 'finalizado'); return f ? [[e, f] as const] : []; }))
           : matchFixtures(r.data, fixtures.filter((f) => f.competition === c && f.status !== 'finalizado'), (e) => ({ home: e.home_team, away: e.away_team, at: e.commence_time }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
         const upcomingEv = r.data.filter((e) => new Date(e.commence_time).getTime() < now.getTime() + opts.days * 86400e3);
@@ -666,6 +723,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   odds.push(...bestExtra.values());
 
   writeJsonFile('fixtureLog.json', fxLog);
+  writeJsonFile('cupFixtures.json', cupStore);
 
   // ---------- 4b) Cuotas de jugadores cargadas bajo demanda (se limpian los partidos ya jugados) ----------
   const pStore = readFootProps();
