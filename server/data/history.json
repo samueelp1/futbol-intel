@@ -2350,5 +2350,38 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-565887|1X2:A|inicial",
+  "key": "FD-565887|1X2:A|inicial",
+  "createdAt": "2026-12-10T13:45:49.139Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (74/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-565887",
+    "fixtureLabel": "Borussia Dortmund vs FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00Z",
+    "competition": "BL1",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Augsburg",
+    "odds": 5.1,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.20066352701222598,
+    "modelProb": 0.2675660796682546,
+    "fairProb": 0.17060585842763343,
+    "ev": 0.02338398776235251,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.1,
+  "jointProb": 0.20066352701222598,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
