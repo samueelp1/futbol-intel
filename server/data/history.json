@@ -2515,5 +2515,196 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-559595|1X2:H|previa",
+  "key": "FD-559595|1X2:H|previa",
+  "createdAt": "2026-12-10T19:46:06.445Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-559595",
+    "fixtureLabel": "OGC Nice vs Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00Z",
+    "competition": "FL1",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Nice",
+    "odds": 2.2,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.4636903343542806,
+    "modelProb": 0.6058103115969717,
+    "fairProb": 0.3998393300858251,
+    "ev": 0.020118735579417457,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.2,
+  "jointProb": 0.4636903343542806,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "OA-53e8fe5cddc0274fa5b093aa1c31b239|1X2:H|previa",
+  "key": "OA-53e8fe5cddc0274fa5b093aa1c31b239|1X2:H|previa",
+  "createdAt": "2026-12-10T19:46:06.445Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "OA-53e8fe5cddc0274fa5b093aa1c31b239",
+    "fixtureLabel": "AC Milan vs Sunderland AFC",
+    "kickoff": "2026-12-10T20:00:00Z",
+    "competition": "EL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Milan",
+    "odds": 1.74,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5980251580147241,
+    "modelProb": 0.7689604915092823,
+    "fairProb": 0.5212281241258647,
+    "ev": 0.040563774945620024,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.74,
+  "jointProb": 0.5980251580147241,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "OA-125a811d4892638eccd0ef01051664c9|1X2:A|previa",
+  "key": "OA-125a811d4892638eccd0ef01051664c9|1X2:A|previa",
+  "createdAt": "2026-12-10T19:46:06.445Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Los datos son actuales; Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "OA-125a811d4892638eccd0ef01051664c9",
+    "fixtureLabel": "Bayer 04 Leverkusen vs Beşiktaş",
+    "kickoff": "2026-12-10T20:00:00Z",
+    "competition": "EL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Beşiktaş",
+    "odds": 4.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.22682921137676085,
+    "modelProb": 0.3501728713268878,
+    "fairProb": 0.17141394386293568,
+    "ev": 0.020731451195423745,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 4.5,
+  "jointProb": 0.22682921137676085,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "daily|2026-12-10|simple",
+  "key": "daily|2026-12-10|simple",
+  "createdAt": "2026-12-10T19:46:06.449Z",
+  "status": "recomendada",
+  "stake": 20,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "simple",
+  "legs": [
+   {
+    "fixtureId": "OA-53e8fe5cddc0274fa5b093aa1c31b239",
+    "fixtureLabel": "AC Milan vs Sunderland AFC",
+    "kickoff": "2026-12-10T20:00:00Z",
+    "competition": "EL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Milan",
+    "odds": 1.74,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5980251580147241,
+    "modelProb": 0.7689604915092823,
+    "fairProb": 0.5212281241258647,
+    "ev": 0.040563774945620024,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.74,
+  "jointProb": 0.5980251580147241,
+  "daily": {
+   "day": "2026-12-10",
+   "slot": "simple",
+   "note": "La más segura con cuota 1,50–1,90: 60 % estimado (mercado 52 %, modelo 77 %), VE +4.1 %. Elegida entre 1 candidata(s)."
+  }
+ },
+ {
+  "id": "daily|2026-12-10|conservadora",
+  "key": "daily|2026-12-10|conservadora",
+  "createdAt": "2026-12-10T19:46:06.449Z",
+  "status": "recomendada",
+  "stake": 5,
+  "demo": false,
+  "result": "pendiente",
+  "phase": "previa",
+  "kind": "combinada",
+  "comboType": "Conservadora (con sentido)",
+  "comboMode": "probabilidad",
+  "legs": [
+   {
+    "fixtureId": "OA-125a811d4892638eccd0ef01051664c9",
+    "fixtureLabel": "Bayer 04 Leverkusen vs Beşiktaş",
+    "kickoff": "2026-12-10T20:00:00Z",
+    "competition": "EL",
+    "selectionId": "TT:A:0.5:O",
+    "group": "goles",
+    "marketLabel": "Goles Beşiktaş 0.5",
+    "selectionLabel": "Beşiktaş marca más de 0.5 goles",
+    "odds": 1.17,
+    "estOdds": true,
+    "estimatedProb": 0.7937841990976737,
+    "modelProb": 0.7937841990976737,
+    "ev": -0.07127248705572176,
+    "confidence": "Baja"
+   },
+   {
+    "fixtureId": "OA-53e8fe5cddc0274fa5b093aa1c31b239",
+    "fixtureLabel": "AC Milan vs Sunderland AFC",
+    "kickoff": "2026-12-10T20:00:00Z",
+    "competition": "EL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Milan",
+    "odds": 1.74,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5980251580147241,
+    "modelProb": 0.7689604915092823,
+    "fairProb": 0.5212281241258647,
+    "ev": 0.040563774945620024,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.04,
+  "jointProb": 0.4747029210949776,
+  "daily": {
+   "day": "2026-12-10",
+   "slot": "conservadora",
+   "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
+  }
  }
 ]
