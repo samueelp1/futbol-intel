@@ -30,5 +30,17 @@
    "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 3 selecciones con sentido de este día no se alcanza una cuota cercana a 20 sin forzar selecciones.",
    "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 2 selección(es) con sentido este día en el rango de cuota de esta combinada."
   }
+ },
+ "2026-12-10": {
+  "lockedAt": "2026-12-10T08:01:15.063Z",
+  "picks": 0,
+  "missing": {
+   "simple": "No queda ningún partido pendiente con cuotas este día.",
+   "conservadora": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 0 selección(es) con sentido este día en el rango de cuota de esta combinada.",
+   "equilibrada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 0 selección(es) con sentido este día en el rango de cuota de esta combinada.",
+   "intermedia": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 0 selección(es) con sentido este día en el rango de cuota de esta combinada.",
+   "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 0 selección(es) con sentido este día en el rango de cuota de esta combinada.",
+   "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Solo 0 selección(es) con sentido este día en el rango de cuota de esta combinada."
+  }
  }
 }
