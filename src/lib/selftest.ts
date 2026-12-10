@@ -196,7 +196,7 @@ import('./combos').then(() => undefined);
   ok(!!simple && (offRange || (simple.totalOdds >= SIMPLE_ODDS[0] && simple.totalOdds <= SIMPLE_ODDS[1])) && (forced || simple.jointProb >= 0.48),
     `simple del día siempre presente, con cuota 1,50–1,90 (y ≥ 48 % si no es forzada)${simple ? ` (@${simple.totalOdds}, ${(simple.jointProb * 100).toFixed(0)} %${forced ? ', forzada' : ''})` : ' (hoy sin simple)'}`);
   // Si ninguna pasa los filtros de seguridad, se fuerza la más probable del rango
-  const weak = an.selections.filter((s) => s.odds && new Date(s.kickoff).getTime() > now).map((s) => ({ ...s, odds: 1.7, fair: 0.3, estimated: 0.3 + (s.prob % 0.1), prob: 0.3 }));
+  const weak = an.selections.filter((s) => s.odds && new Date(s.kickoff).getTime() > now).map((s) => ({ ...s, odds: 1.7, fair: 0.3, estimated: 0.4 + (s.prob % 0.1), prob: 0.3 }));
   const ps = pickSingle(weak);
   ok('sel' in ps && !!ps.forced && ps.sel.odds === 1.7, 'simple forzada: si ninguna es segura, la más probable con cuota 1,50–1,90');
   // Combinadas ≈2/5/10 forzadas si nada pasa los filtros; ≈20/40 nunca se fuerzan
@@ -204,6 +204,16 @@ import('./combos').then(() => undefined);
   const notForced = buildCombo(weak, COMBO_DEFS[4], 'probabilidad', 0, now, day, false);
   ok(!forcedCombo.noProposalReason && forcedCombo.tier === 'forzada' && !!notForced.noProposalReason, `combinada ≈2 forzada si nada pasa los filtros (@${forcedCombo.totalOdds.toFixed(2)}); la de ≈40 no se fuerza`);
   ok(FORCED_SLOTS.join() === 'simple,conservadora,equilibrada,intermedia', 'huecos obligatorios: simple, ≈2, ≈5 y ≈10');
+  // Reglas de la metodología: patas mínimas por cuota, sin empates, cuotas por pata ≤ 2,5 y poca repetición entre combinadas
+  const combos = entries.filter((e) => e.kind === 'combinada');
+  ok(combos.every((e) => { const d = COMBO_DEFS.find((x) => x.key === e.daily!.slot)!; return e.legs.length >= d.minLegs && e.legs.length <= d.maxLegs; }), `patas acordes a la cuota (${combos.map((e) => `${e.daily!.slot}: ${e.legs.length}`).join(', ')})`);
+  ok(entries.every((e) => e.legs.every((l) => l.selectionId !== '1X2:D')), 'sin empates en la cartera diaria');
+  ok(combos.every((e) => e.legs.every((l) => l.odds <= 2.5)), 'ninguna pata con cuota mayor que 2,5');
+  const usesCount = new Map<string, number>();
+  for (const e of entries) for (const l of e.legs) usesCount.set(`${l.fixtureId}|${l.selectionId}`, (usesCount.get(`${l.fixtureId}|${l.selectionId}`) ?? 0) + 1);
+  ok([...usesCount.values()].every((n) => n <= 3), `cada selección en como mucho 3 apuestas del día (máx. ${Math.max(0, ...usesCount.values())})`);
+  const drawOnly = weak.map((s) => ({ ...s, id: '1X2:D' }));
+  ok(!!buildCombo(drawOnly, COMBO_DEFS[0], 'probabilidad', 0, now, day, true).noProposalReason, 'ni forzando se mete un empate en una combinada');
   const far = pickSingle(weak.map((s, i) => ({ ...s, odds: i === 0 ? 2.05 : 3 })));
   ok('sel' in far && far.sel.odds === 2.05 && far.note.includes('fuera de rango'), 'simple forzada: sin nada en el rango, la de cuota más cercana');
   const later = dailyPicks(ds, an, day, now + 48 * 3600e3);

@@ -10,13 +10,27 @@ export interface ComboDef {
   maxLegs: number;
 }
 
+// Número de patas acorde con la cuota: las cuotas altas se construyen sumando favoritos razonables, no metiendo
+// dos o tres selecciones de cuota alta (p. ej. ≈10 con 2 patas exigiría cuotas de 3,2 por pata).
 export const COMBO_DEFS: ComboDef[] = [
   { key: 'conservadora', label: 'Conservadora', target: 2, minLegs: 2, maxLegs: 3 },
-  { key: 'equilibrada', label: 'Equilibrada', target: 5, minLegs: 2, maxLegs: 4 },
-  { key: 'intermedia', label: 'Intermedia', target: 10, minLegs: 2, maxLegs: 5 },
-  { key: 'arriesgada', label: 'Arriesgada', target: 20, minLegs: 3, maxLegs: 6 },
-  { key: 'muy_arriesgada', label: 'Muy arriesgada', target: 40, minLegs: 3, maxLegs: 7 },
+  { key: 'equilibrada', label: 'Equilibrada', target: 5, minLegs: 3, maxLegs: 4 },
+  { key: 'intermedia', label: 'Intermedia', target: 10, minLegs: 4, maxLegs: 5 },
+  { key: 'arriesgada', label: 'Arriesgada', target: 20, minLegs: 5, maxLegs: 6 },
+  { key: 'muy_arriesgada', label: 'Muy arriesgada', target: 40, minLegs: 6, maxLegs: 8 },
 ];
+
+/** Cuota máxima de una pata: nada de «cuotas sin sentido» para inflar la combinada. */
+export const LEG_MAX_ODDS = 2.5;
+/** Probabilidad mínima estimada de cada pata (también en las forzadas). */
+export const LEG_MIN_PROB = 0.4;
+/** El empate casi nunca tiene sentido en una combinada: no entra. */
+export const isDrawPick = (s: EvaluatedSelection) => s.id === '1X2:D';
+/** Veces que una misma selección puede aparecer entre todas las combinadas del día. */
+export const MAX_USES: Record<'normal' | 'forzada', number> = { normal: 2, forzada: 3 };
+/** Penalización por cada pata ya usada en otra combinada del día: se prefieren combinadas con selecciones distintas. */
+const REUSE_PENALTY = 0.8;
+export const useKey = (s: EvaluatedSelection) => `${s.fixtureId}|${s.id}`;
 
 export type ComboMode = 'probabilidad' | 'valor';
 /**
@@ -45,7 +59,7 @@ export interface ComboResult {
 }
 
 /** Margen alrededor de la cuota objetivo. */
-const TOL: Record<ComboTier, [number, number]> = { estricta: [0.8, 1.3], sensata: [0.8, 1.4], forzada: [0.8, 1.8] };
+const TOL: Record<ComboTier, [number, number]> = { estricta: [0.8, 1.3], sensata: [0.8, 1.4], forzada: [0.8, 1.5] };
 
 const checkFails = (s: EvaluatedSelection, id: number) => s.checks.find((c) => c.id === id)?.pass === false;
 
@@ -66,9 +80,11 @@ export function sensibleForCombos(s: EvaluatedSelection): boolean {
 }
 
 export function eligibleForCombos(s: EvaluatedSelection, mode: ComboMode, tier: ComboTier = 'estricta'): boolean {
+  // Reglas comunes a todos los niveles: sin empates, sin cuotas disparadas y una probabilidad mínima razonable
+  if (!s.odds || s.odds > LEG_MAX_ODDS || isDrawPick(s) || s.estimated < LEG_MIN_PROB) return false;
   if (tier === 'sensata') return sensibleForCombos(s);
-  if (tier === 'forzada') return !!s.odds && s.odds >= 1.05 && s.odds <= 6 && s.group !== 'jugadores';
-  if (!s.odds || s.odds < 1.12 || s.odds > 6) return false;
+  if (tier === 'forzada') return s.odds >= 1.05 && s.group !== 'jugadores';
+  if (s.odds < 1.12) return false;
   if (s.confidence !== 'Alta' && s.confidence !== 'Media') return false;
   if (s.checks.some((c) => c.critical && c.pass === false)) return false;
   if (s.dataGaps.length) return false;
@@ -97,19 +113,23 @@ export function comboDays(all: EvaluatedSelection[], now = Date.now()): string[]
  * construye la de respaldo «con sentido» (ver sensibleForCombos) para que haya propuesta cada día salvo que no haya
  * nada razonable. El modo «valor» nunca relaja sus reglas.
  */
-export function buildCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, variant = 0, now = Date.now(), day?: string, force = false): ComboResult {
-  const strict = searchCombo(all, def, mode, 'estricta', variant, now, day);
+export function buildCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, variant = 0, now = Date.now(), day?: string, force = false, uses?: Map<string, number>): ComboResult {
+  const strict = searchCombo(all, def, mode, 'estricta', variant, now, day, uses);
   if (!strict.noProposalReason || mode === 'valor') return strict;
-  const sens = searchCombo(all, def, mode, 'sensata', variant, now, day);
+  const sens = searchCombo(all, def, mode, 'sensata', variant, now, day, uses);
   if (!sens.noProposalReason) return sens;
   if (force) {
-    const forced = searchCombo(all, def, mode, 'forzada', variant, now, day);
+    const forced = searchCombo(all, def, mode, 'forzada', variant, now, day, uses);
     if (!forced.noProposalReason) return forced;
   }
   return { ...strict, noProposalReason: `${strict.noProposalReason} Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): ${sens.noProposalReason}` };
 }
 
-function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, tier: ComboTier, variant: number, now: number, day?: string): ComboResult {
+/**
+ * `uses`: veces que cada selección ya se ha usado en otras apuestas del día (cartera diaria). Una selección no puede
+ * aparecer en más de MAX_USES apuestas y, entre combinadas posibles, se prefieren las que repiten menos.
+ */
+function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, tier: ComboTier, variant: number, now: number, day?: string, uses?: Map<string, number>): ComboResult {
   const base: ComboResult = { def, mode, tier, legs: [], totalOdds: 1, jointProb: 1, ev: 0, confidence: 'Sin recomendación', correlationNotes: [], alternatives: 0, variant };
   const [TOL_LO, TOL_HI] = TOL[tier];
   // Solo partidos que no han empezado (margen 2 h) y, si se indica, todos del mismo día
@@ -118,12 +138,16 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   const byFx = new Map<string, EvaluatedSelection[]>();
   // Rango de cuota por pata coherente con el objetivo (evita patas de 1.05 para llegar a 40)
   const legLo = tier === 'forzada' ? 1.05 : Math.max(1.1, Math.pow(def.target, 1 / def.maxLegs) * 0.85);
-  const legHi = Math.min(tier === 'sensata' ? 3 : 6, Math.pow(def.target, 1 / def.minLegs) * (tier === 'forzada' ? 1.8 : 1.3));
-  for (const s of upcoming.filter((x) => eligibleForCombos(x, mode, tier) && (x.odds as number) >= legLo && (x.odds as number) <= legHi)) byFx.set(s.fixtureId, [...(byFx.get(s.fixtureId) ?? []), s]);
+  const legHi = Math.min(LEG_MAX_ODDS, Math.pow(def.target, 1 / def.minLegs) * (tier === 'forzada' ? 1.45 : 1.3));
+  const maxUses = MAX_USES[tier === 'forzada' ? 'forzada' : 'normal'];
+  const used = (s: EvaluatedSelection) => uses?.get(useKey(s)) ?? 0;
+  for (const s of upcoming.filter((x) => eligibleForCombos(x, mode, tier) && (x.odds as number) >= legLo && (x.odds as number) <= legHi && used(x) < maxUses)) byFx.set(s.fixtureId, [...(byFx.get(s.fixtureId) ?? []), s]);
   const score = (s: EvaluatedSelection) => (mode === 'valor' ? (s.ev ?? 0) : s.estimated) + CONF_ORDER.indexOf(s.confidence) * 0.02;
   let cands: EvaluatedSelection[] = [];
   for (const list of byFx.values()) cands.push(...list.sort((a, b) => score(b) - score(a)).slice(0, 3));
-  cands = cands.sort((a, b) => score(b) - score(a)).slice(0, 24);
+  // Las selecciones aún sin usar suben en la lista (variedad entre las combinadas del día)
+  const rank = (s: EvaluatedSelection) => score(s) - 0.06 * used(s);
+  cands = cands.sort((a, b) => rank(b) - rank(a)).slice(0, def.maxLegs >= 6 ? 26 : 24);
   const what = tier === 'forzada' ? 'selección(es) con cuota' : tier === 'sensata' ? 'selección(es) con sentido' : `selección(es) superan el control de calidad para el modo «${mode}»`;
   if (cands.length < def.minLegs) {
     return { ...base, noProposalReason: `Solo ${cands.length} ${what}${day ? ' este día' : ''} en el rango de cuota de esta combinada.` };
@@ -136,12 +160,13 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   const usedFx = new Set<string>();
   let nodes = 0;
   const dfs = (start: number, odds: number, p: number) => {
-    if (++nodes > 400000) return;
+    if (++nodes > 1500000) return;
     // Al menos una pata de una liga principal: las secundarias solo completan
     if (legs.length >= def.minLegs && odds >= lo && odds <= hi && (tier === 'forzada' || legs.some((l) => !isSecondaryLeg(l)))) {
       const ev = p * odds - 1;
       const nSec = legs.filter(isSecondaryLeg).length;
-      const obj = mode === 'valor' ? ev - 0.03 * nSec : p * Math.pow(SECONDARY_PENALTY, nSec);
+      const nReused = legs.filter((l) => used(l) > 0).length;
+      const obj = mode === 'valor' ? ev - 0.03 * nSec - 0.05 * nReused : p * Math.pow(SECONDARY_PENALTY, nSec) * Math.pow(REUSE_PENALTY, nReused);
       sols.push({ legs: [...legs], odds, p, obj });
     }
     if (legs.length >= def.maxLegs || odds > hi) return;

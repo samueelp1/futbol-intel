@@ -2,7 +2,7 @@
 // cada cuota objetivo (≈2, 5, 10, 20, 40; 5 € cada una), con dinero ficticio. Se eligen una sola vez al día y no se
 // cambian: así el seguimiento es honesto.
 import type { Dataset, HistoryEntry } from '../types';
-import { buildCombo, COMBO_DEFS, isSecondaryLeg, localDay } from './combos';
+import { buildCombo, COMBO_DEFS, isDrawPick, isSecondaryLeg, localDay, useKey } from './combos';
 import type { Analysis, EvaluatedSelection } from './evaluate';
 import { legFromSelection, phaseOf } from './historyUtil';
 import { settleSelection } from './model';
@@ -30,9 +30,9 @@ export const slotLabel =(k: string) => DAILY_SLOTS.find((s) => s.key === k)?.lab
 /** Solo mercados que se liquidan solos con el marcador final (sin jugadores: sus estadísticas llegan tarde o no llegan). */
 const settleable = (s: EvaluatedSelection) => s.group !== 'jugadores' && settleSelection(s.id, 1, 0) !== undefined;
 
-/** Selecciones del día que aún no han empezado, con cuota y liquidables automáticamente. */
+/** Selecciones del día que aún no han empezado, con cuota y liquidables automáticamente. Sin empates: casi nunca tienen sentido. */
 export function dailyPool(an: Analysis, day: string, now = Date.now()): EvaluatedSelection[] {
-  return an.selections.filter((s) => s.odds && localDay(s.kickoff) === day && new Date(s.kickoff).getTime() > now && settleable(s));
+  return an.selections.filter((s) => s.odds && localDay(s.kickoff) === day && new Date(s.kickoff).getTime() > now && settleable(s) && !isDrawPick(s));
 }
 
 const checkFails = (s: EvaluatedSelection, id: number) => s.checks.find((c) => c.id === id)?.pass === false;
@@ -91,15 +91,21 @@ export function dailyPicks(ds: Dataset, an: Analysis, day: string, now = Date.no
   const phaseOfLegs = (sels: EvaluatedSelection[]) => sels.map((s) => ds.fixtures.find((f) => f.id === s.fixtureId)).filter((f) => !!f).map((f) => phaseOf(f!, now)).sort()[0] ?? 'inicial';
   const base = (slot: string) => ({ id: `daily|${day}|${slot}`, key: `daily|${day}|${slot}`, createdAt, status: 'recomendada' as const, stake: slot === 'simple' ? DAILY_STAKE_SIMPLE : DAILY_STAKE_COMBO, demo: false, result: 'pendiente' as const });
 
+  // Veces que se usa cada selección en las apuestas del día: así las combinadas no repiten siempre las mismas
+  const uses = new Map<string, number>();
+  const mark = (sels: EvaluatedSelection[]) => { for (const s of sels) uses.set(useKey(s), (uses.get(useKey(s)) ?? 0) + 1); };
+
   const single = pickSingle(pool);
   if ('sel' in single) {
     const s = single.sel;
+    mark([s]);
     entries.push({ ...base('simple'), phase: phaseOfLegs([s]), kind: 'simple', legs: [legFromSelection(s)], totalOdds: s.odds as number, jointProb: s.estimated, daily: { day, slot: 'simple', note: single.note } });
   } else missing.simple = single.reason;
 
   for (const def of COMBO_DEFS) {
-    const c = buildCombo(pool, def, 'probabilidad', 0, now, day, forcedSlots(day).includes(def.key));
+    const c = buildCombo(pool, def, 'probabilidad', 0, now, day, forcedSlots(day).includes(def.key), uses);
     if (c.noProposalReason || !c.legs.length) { missing[def.key] = c.noProposalReason ?? 'Sin propuesta.'; continue; }
+    mark(c.legs);
     const note = c.tier === 'forzada' ? 'Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota.'
       : c.tier === 'sensata' ? 'Combinada «con sentido»: favoritos razonables (ninguna combinación superaba hoy todos los filtros de valor).' : 'Combinada de mayor probabilidad que supera todos los filtros de calidad.';
     entries.push({
