@@ -15,7 +15,8 @@ export function Today({ data }: { data: PublicData }) {
   const single = bets.find((b) => b.kind === 'simple');
   const combos = bets.filter((b) => b.kind === 'combinada');
   const yesterday = localDay(new Date(new Date(`${data.today}T12:00:00`).getTime() - 86400e3).toISOString());
-  const yBets = data.bets.filter((b) => b.day === yesterday && b.result !== 'pendiente');
+  // «Ayer» con lo mismo que cuenta el balance: la simple y las combinadas ≈2 y ≈5
+  const yBets = data.bets.filter((b) => b.day === yesterday && b.result !== 'pendiente' && b.counts !== false);
   const yWon = yBets.filter((b) => b.result === 'ganada').length;
   const yProfit = yBets.reduce((s, b) => s + b.profit, 0);
   const todayMatches = data.matches.filter((m) => localDay(m.kickoff) === data.today);

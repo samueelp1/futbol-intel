@@ -99,7 +99,7 @@ export function BetCard({ bet, big = false, showStake = true }: { bet: PubBet; b
             {settled ? <>
               <span className={`res res-${bet.result}`}>{bet.result === 'ganada' ? 'Acertada' : bet.result === 'perdida' ? 'Fallada' : 'Nula'}</span>
               <span className={bet.profit > 0 ? 'pos' : bet.profit < 0 ? 'neg' : ''}>{bet.profit > 0 ? '+' : ''}{bet.profit.toFixed(2).replace('.', ',')} €</span>
-            </> : <span className="muted">Seguimiento de la web: {bet.stake} € ficticios</span>}
+            </> : <span className="muted">{bet.counts === false ? 'Fuera del balance de la web (solo cuentan la simple, la ≈2 y la ≈5)' : `Seguimiento de la web: ${bet.stake} € ficticios`}</span>}
           </div>
         )}
         {est && !settled && <p className="est-note">≈ Cuota aproximada: compruébala en Winamax antes de apostar.</p>}

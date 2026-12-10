@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Card, CompBadge, Kpi, fmtDateTime } from '../components/ui';
-import { DAILY_LOCK_HOUR, DAILY_SLOTS, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, SIMPLE_ODDS, slotLabel } from '../lib/daily';
+import { DAILY_LOCK_HOUR, DAILY_SLOTS, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, SIMPLE_ODDS, slotLabel, inTracking, TRACKING_START, countsInBalance } from '../lib/daily';
 import { COMBO_DEFS } from '../lib/combos';
 import { fmtOdds, fmtPct } from '../lib/odds';
 import { profitOf } from '../lib/tracking';
@@ -119,20 +119,23 @@ export function DailyLedger() {
   const { history, ds } = useApp();
   const fixtures = ds?.fixtures ?? [];
   const log = ds?.dailyLog ?? {};
-  const daily = useMemo(() => history.filter((e) => e.daily && !e.demo), [history]);
-  const days = useMemo(() => [...new Set([...daily.map((e) => e.daily!.day), ...Object.keys(log)])].sort(), [daily, log]);
+  // Solo desde el reinicio del seguimiento (lo anterior sigue guardado, pero no cuenta)
+  const daily = useMemo(() => history.filter((e) => e.daily && !e.demo && inTracking(e.daily.day)), [history]);
+  const days = useMemo(() => [...new Set([...daily.map((e) => e.daily!.day), ...Object.keys(log).filter(inTracking)])].sort(), [daily, log]);
 
   // Saldo acumulado al cerrar cada día (solo apuestas ya liquidadas)
   let run = 0;
   const perDay = days.map((d) => {
     const es = daily.filter((e) => e.daily!.day === d).sort((a, b) => slotOrder(a.daily!.slot) - slotOrder(b.daily!.slot));
-    const t = tally(es);
+    const t = tally(es.filter((e) => countsInBalance(e.daily!.slot)));
     run += t.profit;
     return { day: d, es, t, balance: run };
   });
-  const all = tally(daily);
-  const simples = tally(daily.filter((e) => e.kind === 'simple'));
-  const combos = tally(daily.filter((e) => e.kind === 'combinada'));
+  // El saldo solo cuenta la simple y las combinadas ≈2 y ≈5 (las demás se siguen igual, pero fuera del saldo)
+  const inBal = daily.filter((e) => countsInBalance(e.daily!.slot));
+  const all = tally(inBal);
+  const simples = tally(inBal.filter((e) => e.kind === 'simple'));
+  const combos = tally(inBal.filter((e) => e.kind === 'combinada'));
   const bySlot = DAILY_SLOTS.map((s) => ({ ...s, t: tally(daily.filter((e) => e.daily!.slot === s.key)) }));
   const chart = perDay.filter((x) => x.t.n - x.t.pending > 0).map((x) => ({ d: x.day.slice(5).split('-').reverse().join('/'), saldo: +x.balance.toFixed(2) }));
   const rec = (t: ReturnType<typeof tally>) => `${t.won} ✓ · ${t.lost} ✗${t.voids ? ` · ${t.voids} nulas` : ''}${t.pending ? ` · ${t.pending} pendientes` : ''}`;
@@ -142,7 +145,9 @@ export function DailyLedger() {
       <div>
         <h1>Seguimiento</h1>
         <div className="muted small">
-          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple de {DAILY_STAKE_SIMPLE} €</b> (cuota {SIMPLE_ODDS[0].toFixed(2).replace('.', ',')}–{SIMPLE_ODDS[1].toFixed(2).replace('.', ',')}, la más segura del día; si ninguna pasa los filtros de seguridad se elige igualmente la más probable y se marca como «forzada») y <b>1 combinada de {DAILY_STAKE_COMBO} € por cada cuota</b> (≈2, 5, 10, 20 y 40). La simple y las combinadas ≈2, 5 y 10 se apuestan <b>siempre</b> (si ninguna pasa los filtros, se fuerzan con las selecciones más probables y se marcan como «forzada»); las de ≈20 y 40, solo si pasan los filtros.
+          Cartera diaria con <b>dinero ficticio</b>: cada día la app elige <b>1 apuesta simple de {DAILY_STAKE_SIMPLE} €</b> (cuota {SIMPLE_ODDS[0].toFixed(2).replace('.', ',')}–{SIMPLE_ODDS[1].toFixed(2).replace('.', ',')}, la más segura del día; si ninguna pasa los filtros de seguridad se elige igualmente la más probable y se marca como «forzada») y <b>1 combinada de {DAILY_STAKE_COMBO} € por cada cuota</b> (≈2, 5, 10, 20 y 40). Se apuestan <b>todas, siempre</b>: si ninguna pasa los filtros, se fuerzan con las selecciones más probables (cuota ≤ 2,50 y ≥ 45 % cada una; hasta 8 en la ≈20 y 10 en la ≈40) y se marcan como «forzada». Solo falta alguna si no hay partidos suficientes ese día.
+          En el saldo solo cuentan <b>la simple y las combinadas ≈2 y ≈5</b>; las de ≈10, 20 y 40 se siguen y se liquidan, pero aparte.
+          Seguimiento reiniciado el {new Date(`${TRACKING_START}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}: lo anterior sigue guardado pero no cuenta en el balance.
           Se eligen solas a partir de las {DAILY_LOCK_HOUR}:00 (en GitHub, cada 15 min), solo con partidos que aún no han empezado, y después no se cambian. Se liquidan solas con el resultado final.
         </div>
       </div>
@@ -160,8 +165,8 @@ export function DailyLedger() {
               <thead><tr><th>Tipo</th><th className="num">Apuestas</th><th className="num">✓</th><th className="num">✗</th><th className="num">Pend.</th><th className="num">Apostado</th><th className="num">Cobrado</th><th className="num">Beneficio</th></tr></thead>
               <tbody>
                 {bySlot.map((s) => (
-                  <tr key={s.key}>
-                    <td>{s.label}</td>
+                  <tr key={s.key} style={countsInBalance(s.key) ? undefined : { opacity: 0.6 }}>
+                    <td>{s.label}{!countsInBalance(s.key) && <span className="tiny muted"> · fuera del saldo</span>}</td>
                     <td className="num mono">{s.t.n}</td>
                     <td className="num mono pos">{s.t.won}</td>
                     <td className="num mono neg">{s.t.lost}</td>
@@ -172,7 +177,7 @@ export function DailyLedger() {
                   </tr>
                 ))}
                 <tr style={{ borderTop: '2px solid var(--line)' }}>
-                  <td><b>Total</b></td>
+                  <td><b>Total (simple, ≈2 y ≈5)</b></td>
                   <td className="num mono"><b>{all.n}</b></td>
                   <td className="num mono pos"><b>{all.won}</b></td>
                   <td className="num mono neg"><b>{all.lost}</b></td>

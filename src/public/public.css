@@ -294,6 +294,7 @@ b { font-weight: 700; }
 .dlegs li { display: flex; gap: 10px; align-items: flex-start; }
 
 .leg-odds.est { color: var(--mid); }
+.off-bal .dbet-profit, tr.off-bal td { opacity: .6; }
 .est-note { margin: 0; font-size: 12.5px; color: var(--mid); font-weight: 600; }
 
 /* ---------- Mis apuestas ---------- */

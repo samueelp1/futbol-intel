@@ -18,6 +18,9 @@ function ResultTabs({ mine }: { mine: boolean }) {
   );
 }
 
+/** ¿Cuenta en el balance? (las antiguas sin el campo, sí) */
+const counts = (b: PubBet) => b.counts !== false;
+
 function stats(bets: PubBet[]) {
   const settled = bets.filter((b) => b.result !== 'pendiente');
   const counted = settled.filter((b) => b.result !== 'nula');
@@ -67,8 +70,10 @@ export function Results({ data, mine = false }: { data: PublicData; mine?: boole
 
 function WebResults({ data }: { data: PublicData }) {
   const bets = data.bets;
-  if (!bets.length) return <Empty icon="📊">Todavía no hay apuestas publicadas. Vuelve mañana.</Empty>;
-  const s = stats(bets);
+  if (!bets.length) return <Empty icon="📊">{data.trackingSince ? `Seguimiento reiniciado el ${new Date(`${data.trackingSince}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })} con la nueva forma de hacer las combinadas. Las primeras apuestas salen a las ${data.pickHour}:00 del próximo día con partidos.` : 'Todavía no hay apuestas publicadas. Vuelve mañana.'}</Empty>;
+  // El balance solo cuenta la simple y las combinadas ≈2 y ≈5; el resto se enseña igual, pero aparte
+  const inBal = bets.filter(counts);
+  const s = stats(inBal);
   const days = [...new Set(bets.map((b) => b.day))].sort().reverse();
   const first = days[days.length - 1];
   const types = [...new Map(bets.map((b) => [b.slot, b.title])).entries()];
@@ -77,7 +82,7 @@ function WebResults({ data }: { data: PublicData }) {
 
   return (
     <>
-      <p className="sec-sub">Todas las apuestas que hemos publicado, acertadas y falladas, sin borrar ninguna. Las seguimos con <b>dinero ficticio</b>: {data.stakes.simple} € en la simple del día y {data.stakes.combo} € en cada combinada. Las cuotas con <b>≈</b> son aproximadas (ambos marcan, goles y córneres: Winamax no las publica en nuestras fuentes), así que en esas apuestas el balance también es aproximado. Para llevar la cuenta de las que tú hayas hecho, usa <a href="#/resultados/mias">Mis apuestas</a>.</p>
+      <p className="sec-sub">Todas las apuestas que hemos publicado{data.trackingSince ? ` desde el ${new Date(`${data.trackingSince}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}` : ''}, acertadas y falladas, sin borrar ninguna.{data.trackingSince ? ' Ese día reiniciamos el seguimiento al cambiar la forma de hacer las combinadas; las de antes no cuentan en este balance.' : ''} Las seguimos con <b>dinero ficticio</b>, y en el balance solo cuentan <b>la simple ({data.stakes.simple} €) y las combinadas ≈2 y ≈5 ({data.stakes.combo} € cada una)</b>. Las de ≈10, ≈20 y ≈40 se publican y se cierran igual, pero no suman ni restan. Las cuotas con <b>≈</b> son aproximadas (ambos marcan, goles y córneres: Winamax no las publica en nuestras fuentes), así que en esas apuestas el balance también es aproximado. Para llevar la cuenta de las que tú hayas hecho, usa <a href="#/resultados/mias">Mis apuestas</a>.</p>
       {days.length < 30 && <p className="note">Llevamos {days.length} {days.length === 1 ? 'día' : 'días'} de seguimiento (desde el {new Date(`${first}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}). Es poco tiempo: unos pocos días buenos o malos no demuestran nada.</p>}
 
       <div className="kpis">
@@ -87,7 +92,7 @@ function WebResults({ data }: { data: PublicData }) {
         <div className="kpi"><span>Pendientes</span><b>{s.n - s.settled}</b><small>se cierran solas al acabar los partidos</small></div>
       </div>
 
-      <BalanceChart bets={bets} />
+      <BalanceChart bets={inBal} />
 
       <Section title="Por tipo de apuesta">
         <div className="card table-card">
@@ -95,8 +100,9 @@ function WebResults({ data }: { data: PublicData }) {
             <thead><tr><th>Apuesta</th><th>Acertadas</th><th>Balance</th></tr></thead>
             <tbody>
               {types.map(([slot, title]) => {
-                const t = stats(bets.filter((b) => b.slot === slot));
-                return <tr key={slot}><td>{title}</td><td>{t.won} de {t.counted}</td><td className={t.profit > 0 ? 'pos' : t.profit < 0 ? 'neg' : ''}>{eur(t.profit, true)}</td></tr>;
+                const sb = bets.filter((b) => b.slot === slot);
+                const t = stats(sb);
+                return <tr key={slot} className={sb.some(counts) ? '' : 'off-bal'}><td>{title}{!sb.some(counts) && <span className="muted small"> · fuera del balance</span>}</td><td>{t.won} de {t.counted}</td><td className={t.profit > 0 ? 'pos' : t.profit < 0 ? 'neg' : ''}>{eur(t.profit, true)}</td></tr>;
               })}
             </tbody>
           </table>
@@ -107,7 +113,7 @@ function WebResults({ data }: { data: PublicData }) {
         <div className="days">
           {days.map((d) => {
             const dayBets = bets.filter((b) => b.day === d);
-            const ds = stats(dayBets);
+            const ds = stats(dayBets.filter(counts));
             return (
               <div key={d} className="day card">
                 <div className="day-head">
@@ -115,10 +121,10 @@ function WebResults({ data }: { data: PublicData }) {
                   <span>{ds.settled ? <>{ds.won}/{ds.counted} · <span className={ds.profit > 0 ? 'pos' : ds.profit < 0 ? 'neg' : ''}>{eur(ds.profit, true)}</span></> : 'En juego'}</span>
                 </div>
                 {dayBets.map((b) => (
-                  <details key={b.slot} className="dbet">
+                  <details key={b.slot} className={`dbet${counts(b) ? '' : ' off-bal'}`}>
                     <summary>
                       <ResultMark r={b.result} />
-                      <span className="dbet-title">{b.title}{b.tier !== 'normal' && <span className="muted small"> · {TIER[b.tier].text.toLowerCase()}</span>}</span>
+                      <span className="dbet-title">{b.title}{b.tier !== 'normal' && <span className="muted small"> · {TIER[b.tier].text.toLowerCase()}</span>}{!counts(b) && <span className="muted small"> · no cuenta</span>}</span>
                       <span className="dbet-odds">{b.legs.some((l) => l.est) ? '≈' : ''}{odds(b.odds)}</span>
                       <span className={`dbet-profit ${b.profit > 0 ? 'pos' : b.profit < 0 ? 'neg' : 'muted'}`}>{b.result === 'pendiente' ? `${b.stake} €` : eur(b.profit, true)}</span>
                     </summary>

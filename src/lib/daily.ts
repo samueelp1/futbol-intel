@@ -18,13 +18,25 @@ export const DAILY_SLOTS: { key: string; label: string }[] = [
   { key: 'simple', label: 'Simple del día' },
   ...COMBO_DEFS.map((d) => ({ key: d.key, label: `Combinada cuota ≈${d.target}` })),
 ];
-/** Huecos que se rellenan SIEMPRE (forzando si hace falta): la simple y las combinadas ≈2, 5 y 10. Las de ≈20 y 40 solo si pasan los filtros. */
-export const FORCED_SLOTS = ['simple', ...COMBO_DEFS.filter((d) => d.target <= 10).map((d) => d.key)];
-/** Días sueltos en los que también se fuerzan otras combinadas (a petición del usuario). */
-const EXTRA_FORCED: Record<string, string[]> = {
-  '2026-12-08': ['arriesgada', 'muy_arriesgada'], // jornada de Champions con muchos partidos: también ≈20 y ≈40
-};
-export const forcedSlots = (day: string) => [...FORCED_SLOTS, ...(EXTRA_FORCED[day] ?? [])];
+/**
+ * Huecos que se rellenan SIEMPRE (forzando si hace falta): la simple y TODAS las combinadas (decisión del usuario).
+ * Al forzar, la de ≈20 puede llevar hasta 8 patas y la de ≈40 hasta 10, siempre con cuota ≤ 2,50 y ≥ 45 % por pata.
+ */
+export const FORCED_SLOTS = ['simple', ...COMBO_DEFS.map((d) => d.key)];
+export const forcedSlots = (_day: string) => FORCED_SLOTS;
+
+/**
+ * Inicio del seguimiento: el usuario lo reinició el 10/12/2026 al cambiar el método de las combinadas. Las apuestas
+ * anteriores NO se borran (siguen en history.json), solo dejan de contar en el balance de la web y del panel.
+ */
+export const TRACKING_START = '2026-12-10';
+export const inTracking = (day: string) => day >= TRACKING_START;
+/**
+ * Apuestas que cuentan en el balance del seguimiento (decisión del usuario): la simple de 20 € y las combinadas ≈2 y ≈5
+ * de 5 €. Las de ≈10, ≈20 y ≈40 se siguen proponiendo y liquidando, pero quedan fuera del balance.
+ */
+export const COUNTED_SLOTS = ['simple', 'conservadora', 'equilibrada'];
+export const countsInBalance = (slot: string) => COUNTED_SLOTS.includes(slot);
 export const slotLabel =(k: string) => DAILY_SLOTS.find((s) => s.key === k)?.label ?? k;
 
 /**

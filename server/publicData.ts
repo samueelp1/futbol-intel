@@ -3,7 +3,7 @@
 // cuotas orientativas de varias casas, bajas y alineaciones, y la cartera diaria con sus resultados.
 import { analyze, ALLOWED_BOOKS, bookFor, type Analysis, type EvaluatedSelection } from '../src/lib/evaluate';
 import { localDay } from '../src/lib/combos';
-import { DAILY_LOCK_HOUR, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, slotLabel } from '../src/lib/daily';
+import { DAILY_LOCK_HOUR, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, slotLabel, inTracking, TRACKING_START, countsInBalance } from '../src/lib/daily';
 import { profitOf } from '../src/lib/tracking';
 import { COMPETITIONS, isSecondary, type Availability, type DailyDay, type Dataset, type Fixture, type HistoryEntry, type Lineup, type Team } from '../src/types';
 import type { Form, Outcome, PubAbsence, PubBet, PubLineup, PubMatch, PubTeam, PublicData, Tier } from '../src/public/data';
@@ -116,7 +116,7 @@ const tierOf = (e: HistoryEntry): Tier =>
 
 function pubBet(e: HistoryEntry): PubBet {
   return {
-    day: e.daily!.day, slot: e.daily!.slot, title: slotLabel(e.daily!.slot), kind: e.kind, tier: tierOf(e),
+    day: e.daily!.day, slot: e.daily!.slot, title: slotLabel(e.daily!.slot), kind: e.kind, tier: tierOf(e), counts: countsInBalance(e.daily!.slot),
     stake: e.stake, odds: r2(e.settledOdds ?? e.totalOdds), prob: r3(e.jointProb), result: e.result, profit: r2(profitOf(e)), why: e.daily?.note,
     // Decimales a la española en las líneas («Más de 2,5 goles»); cuota aproximada marcada
     legs: e.legs.map((l) => ({ match: l.fixtureLabel, comp: COMPETITIONS[l.competition]?.short ?? l.competition, kickoff: l.kickoff, market: l.marketLabel, pick: l.selectionLabel.replace(/(\d)\.5\b/g, '$1,5'), odds: l.odds, prob: r3(l.estimatedProb), result: l.result, score: l.score, ...(l.estOdds ? { est: true } : {}) })),
@@ -132,12 +132,12 @@ export function buildPublicData(ds: Dataset, history: HistoryEntry[], dailyLog: 
     .filter((f) => !isSecondary(f.competition) && f.status !== 'aplazado' && new Date(f.kickoff).getTime() >= start.getTime() && new Date(f.kickoff).getTime() <= end)
     .sort((a, b) => a.kickoff.localeCompare(b.kickoff))
     .map((f) => pubMatch(ds, an, f));
-  const bets = history.filter((e) => e.daily && !e.demo)
+  const bets = history.filter((e) => e.daily && !e.demo && inTracking(e.daily.day))
     .sort((a, b) => b.daily!.day.localeCompare(a.daily!.day) || order(a.daily!.slot) - order(b.daily!.slot))
     .map(pubBet);
   const missing = dailyLog[today]?.missing ?? {};
   return {
-    generatedAt: ds.generatedAt, today, pickHour: DAILY_LOCK_HOUR, stakes: { simple: DAILY_STAKE_SIMPLE, combo: DAILY_STAKE_COMBO },
+    generatedAt: ds.generatedAt, today, pickHour: DAILY_LOCK_HOUR, trackingSince: TRACKING_START, stakes: { simple: DAILY_STAKE_SIMPLE, combo: DAILY_STAKE_COMBO },
     matches, bets,
     missingToday: Object.entries(missing).map(([slot, why]) => ({ title: slotLabel(slot), why })),
   };

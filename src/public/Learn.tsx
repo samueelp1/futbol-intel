@@ -52,7 +52,8 @@ export function Learn({ data }: { data: PublicData }) {
         <p>Cada día, a partir de las {data.pickHour}:00, se eligen solo entre partidos que aún no han empezado, y <b>no se cambian después</b>:</p>
         <ul>
           <li><b>La apuesta del día:</b> una simple con cuota entre 1,50 y 1,90, la más probable que encontramos.</li>
-          <li><b>Las combinadas:</b> una para cada cuota objetivo (≈2, 5, 10, 20 y 40), buscando la combinación más probable. Cuanto más alta la cuota, más selecciones (de 2-3 en la de ≈2 a 6-8 en la de ≈40), cada una con cuota de 2,50 como mucho y al menos un 45 % de probabilidad. Sin empates, mezclando resultado, goles, ambos marcan y córneres, y sin repetir siempre las mismas selecciones.</li>
+          <li><b>Las combinadas:</b> una para cada cuota objetivo (≈2, 5, 10, 20 y 40), buscando la combinación más probable. Cuanto más alta la cuota, más selecciones (de 2-3 en la de ≈2 hasta 10 en la de ≈40), cada una con cuota de 2,50 como mucho y al menos un 45 % de probabilidad. Sin empates, mezclando resultado, goles, ambos marcan y córneres, y sin repetir siempre las mismas selecciones.</li>
+          <li><b>El balance de la web</b> solo cuenta la simple ({data.stakes.simple} €) y las combinadas ≈2 y ≈5 ({data.stakes.combo} € cada una). Las de ≈10, ≈20 y ≈40 se publican y se cierran igual, pero quedan fuera del balance: son apuestas de mucho riesgo.</li>
         </ul>
         <p>Cada apuesta lleva una etiqueta: <b>selección fuerte</b> (pasa todos los filtros), <b>razonable</b> (favoritos sensatos) o <b>confianza baja</b> (ese día no había nada mejor, la publicamos igualmente para que el seguimiento sea completo).</p>
       </Q>

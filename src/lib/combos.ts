@@ -20,6 +20,13 @@ export const COMBO_DEFS: ComboDef[] = [
   { key: 'muy_arriesgada', label: 'Muy arriesgada', target: 40, minLegs: 6, maxLegs: 8 },
 ];
 
+/**
+ * Patas máximas cuando la combinada se FUERZA (todas las de la cartera diaria se fuerzan): para llegar a ≈20 o ≈40 con
+ * selecciones lógicas (cuota ≤ 2,50 y ≥ 45 %) a veces hacen falta más patas que en una combinada normal.
+ */
+export const FORCED_MAX_LEGS: Record<string, number> = { arriesgada: 8, muy_arriesgada: 10 };
+export const maxLegsFor = (def: ComboDef, tier: ComboTier) => (tier === 'forzada' ? Math.max(def.maxLegs, FORCED_MAX_LEGS[def.key] ?? def.maxLegs) : def.maxLegs);
+
 /** Cuota máxima de una pata: nada de «cuotas sin sentido» para inflar la combinada. */
 export const LEG_MAX_ODDS = 2.5;
 /** Probabilidad mínima estimada de cada pata (también en las forzadas). */
@@ -120,7 +127,7 @@ const SECONDARY_PENALTY = 0.85;
 /** Límite de patas del mismo tipo de mercado. El 1X2 de partidos distintos no tiene esa concentración (y Winamax solo publica el 1X2). */
 const tooManyOfType = (legs: EvaluatedSelection[], s: EvaluatedSelection, tier: ComboTier = 'estricta') => {
   const t = familyType(s);
-  const cap = tier === 'forzada' && t === '1X2' ? 5 : TYPE_CAP[t] ?? 3;
+  const cap = tier === 'forzada' ? (t === '1X2' ? 6 : (TYPE_CAP[t] ?? 3) + 1) : TYPE_CAP[t] ?? 3;
   return legs.filter((l) => familyType(l) === t).length >= cap;
 };
 
@@ -161,7 +168,8 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   // Por partido, como máximo las 3 mejores selecciones candidatas
   const byFx = new Map<string, EvaluatedSelection[]>();
   // Rango de cuota por pata coherente con el objetivo (evita patas de 1.05 para llegar a 40)
-  const legLo = tier === 'forzada' ? 1.05 : Math.max(1.1, Math.pow(def.target, 1 / def.maxLegs) * 0.85);
+  const maxL = maxLegsFor(def, tier);
+  const legLo = tier === 'forzada' ? 1.1 : Math.max(1.1, Math.pow(def.target, 1 / maxL) * 0.85);
   const legHi = Math.min(LEG_MAX_ODDS, Math.pow(def.target, 1 / def.minLegs) * (tier === 'forzada' ? 1.45 : 1.3));
   const maxUses = MAX_USES[tier === 'forzada' ? 'forzada' : 'normal'];
   const used = (s: EvaluatedSelection) => uses?.get(useKey(s)) ?? 0;
@@ -183,7 +191,7 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   // Candidatos repartidos por tramos de cuota: si solo se cogen los más probables, todos tienen cuota 1,15-1,30 y no
   // se llega a las cuotas altas con un número razonable de patas
   const BANDS = [1.25, 1.45, 1.7, 2, Infinity];
-  const perBand = def.maxLegs >= 6 ? 7 : 6;
+  const perBand = maxL >= 8 ? 9 : maxL >= 6 ? 7 : 6;
   const banded: EvaluatedSelection[] = [];
   for (let bi = 0; bi < BANDS.length; bi++) {
     const lo = bi ? BANDS[bi - 1] : 0;
@@ -205,7 +213,7 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
     if (++nodes > 1500000) return;
     // Al menos una pata de una liga principal: las secundarias solo completan
     const nEst = legs.filter((l) => l.oddsEstimated).length;
-    if (nEst > maxEstimated(def.maxLegs)) return;
+    if (nEst > maxEstimated(maxL)) return;
     if (legs.length >= def.minLegs && odds >= lo && odds <= hi && nEst <= maxEstimated(legs.length) && (tier === 'forzada' || legs.some((l) => !isSecondaryLeg(l)))) {
       const ev = p * odds - 1;
       const nSec = legs.filter(isSecondaryLeg).length;
@@ -213,8 +221,8 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
       const obj = mode === 'valor' ? ev - 0.03 * nSec - 0.05 * nReused : p * Math.pow(SECONDARY_PENALTY, nSec) * Math.pow(REUSE_PENALTY, nReused) * Math.pow(EST_PENALTY, nEst);
       sols.push({ legs: [...legs], odds, p, obj });
     }
-    if (legs.length >= def.maxLegs || odds > hi) return;
-    if (odds * Math.pow(maxOdds, def.maxLegs - legs.length) < lo) return;
+    if (legs.length >= maxL || odds > hi) return;
+    if (odds * Math.pow(maxOdds, maxL - legs.length) < lo) return;
     for (let i = start; i < cands.length; i++) {
       const c = cands[i];
       if (usedFx.has(c.fixtureId)) continue; // nunca dos selecciones del mismo partido (correlación)

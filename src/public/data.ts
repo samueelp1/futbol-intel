@@ -58,6 +58,8 @@ export interface PubLeg {
 export interface PubBet {
   day: string;
   slot: string;
+  /** ¿Cuenta en el balance del seguimiento? (solo la simple y las combinadas ≈2 y ≈5) */
+  counts?: boolean;
   title: string;
   kind: 'simple' | 'combinada';
   tier: Tier;
@@ -75,6 +77,8 @@ export interface PublicData {
   today: string;
   /** Hora local a partir de la cual se eligen las apuestas del día */
   pickHour: number;
+  /** Día en que empezó (o se reinició) el seguimiento */
+  trackingSince?: string;
   stakes: { simple: number; combo: number };
   matches: PubMatch[];
   /** Todas las apuestas de la cartera diaria (las de hoy incluidas), de la más reciente a la más antigua */

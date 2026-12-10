@@ -1,13 +1,13 @@
 // Comprobaciones numéricas básicas de los modelos (npm test). Usa solo datos FICTICIOS.
 import { buildDemoDataset, buildDemoHistory } from '../data/demo';
 import { analyze, bookFor, BOOK_REFERENCE, PLAY_BOOK } from './evaluate';
-import { buildCombo, COMBO_DEFS, sensibleForCombos } from './combos';
+import { buildCombo, COMBO_DEFS, sensibleForCombos, maxLegsFor } from './combos';
 import { expectedValue, fairPower, fairProportional, impliedProb, overround } from './odds';
 import { poissonCdf, negBinCdf } from './stats';
 import { minutesIfPlays, settleSelection } from './model';
 import { calibration, perf } from './tracking';
 import { autoResult, payoutOdds } from './historyUtil';
-import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, FORCED_SLOTS, pickSingle, SIMPLE_ODDS, withEstimatedOdds } from './daily';
+import { dailyPicks, DAILY_STAKE_COMBO, DAILY_STAKE_SIMPLE, FORCED_SLOTS, pickSingle, SIMPLE_ODDS, withEstimatedOdds, COUNTED_SLOTS, inTracking } from './daily';
 import { profitOf } from './tracking';
 import type { HistoryEntry } from '../types';
 import { evaluateNbaProps, fitProps, pOver, projectGame } from './nbaProps';
@@ -205,10 +205,12 @@ import('./combos').then(() => undefined);
   const forcedCombo = buildCombo(weak, COMBO_DEFS[0], 'probabilidad', 0, now, day, true);
   const notForced = buildCombo(weak, COMBO_DEFS[4], 'probabilidad', 0, now, day, false);
   ok(!forcedCombo.noProposalReason && forcedCombo.tier === 'forzada' && !!notForced.noProposalReason, `combinada ≈2 forzada si nada pasa los filtros (@${forcedCombo.totalOdds.toFixed(2)}); la de ≈40 no se fuerza`);
-  ok(FORCED_SLOTS.join() === 'simple,conservadora,equilibrada,intermedia', 'huecos obligatorios: simple, ≈2, ≈5 y ≈10');
+  ok(FORCED_SLOTS.join() === 'simple,conservadora,equilibrada,intermedia,arriesgada,muy_arriesgada', 'huecos obligatorios: la simple y todas las combinadas');
+  ok(COUNTED_SLOTS.join() === 'simple,conservadora,equilibrada' && inTracking('2026-12-10') && !inTracking('2026-12-09'),
+    'balance del seguimiento: desde el 10/12 y solo la simple y las combinadas ≈2 y ≈5');
   // Reglas de la metodología: patas mínimas por cuota, sin empates, cuotas por pata ≤ 2,5 y poca repetición entre combinadas
   const combos = entries.filter((e) => e.kind === 'combinada');
-  ok(combos.every((e) => { const d = COMBO_DEFS.find((x) => x.key === e.daily!.slot)!; return e.legs.length >= d.minLegs && e.legs.length <= d.maxLegs; }), `patas acordes a la cuota (${combos.map((e) => `${e.daily!.slot}: ${e.legs.length}`).join(', ')})`);
+  ok(combos.every((e) => { const d = COMBO_DEFS.find((x) => x.key === e.daily!.slot)!; return e.legs.length >= d.minLegs && e.legs.length <= maxLegsFor(d, 'forzada'); }), `patas acordes a la cuota (${combos.map((e) => `${e.daily!.slot}: ${e.legs.length}`).join(', ')})`);
   ok(entries.every((e) => e.legs.every((l) => l.selectionId !== '1X2:D')), 'sin empates en la cartera diaria');
   ok(combos.every((e) => e.legs.every((l) => l.odds <= 2.5)), 'ninguna pata con cuota mayor que 2,5');
   const usesCount = new Map<string, number>();
