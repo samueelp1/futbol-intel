@@ -1,4 +1,5 @@
 // Comprobaciones numéricas básicas de los modelos (npm test). Usa solo datos FICTICIOS.
+import { expectedScore, eloLambdas, fitGoalsPerElo, marginMult, runElo } from './elo';
 import { buildDemoDataset, buildDemoHistory } from '../data/demo';
 import { analyze, bookFor, BOOK_REFERENCE, PLAY_BOOK } from './evaluate';
 import { buildCombo, COMBO_DEFS, sensibleForCombos, maxLegsFor } from './combos';
@@ -26,6 +27,16 @@ ok(overround(o) > 0, `margen 1X2 ejemplo = ${(overround(o) * 100).toFixed(2)} %`
 ok(near(poissonCdf(30, 2.5), 1, 1e-9), 'CDF Poisson converge a 1');
 ok(near(negBinCdf(80, 10, 20), 1, 1e-6), 'CDF binomial negativa converge a 1');
 ok(settleSelection('OU:2.5:O', 2, 1) === 'ganada' && settleSelection('DNB:H', 1, 1) === 'nula' && settleSelection('AH:-1.5:H', 2, 1) === 'perdida', 'liquidación automática de mercados');
+{
+  // Elo propio: partido igualado = 50 %; el que gana sube lo mismo que baja el otro; 3 goles de diferencia cuentan más
+  const r = runElo([{ date: '2026-09-01', home: 'a', away: 'b', hg: 2, ag: 0 }, { date: '2026-09-08', home: 'b', away: 'c', hg: 1, ag: 1 }], () => 'E0');
+  const sum = [...r.teams.values()].reduce((x, t) => x + t.elo, 0);
+  ok(Math.abs(expectedScore(0) - 0.5) < 1e-9 && marginMult(3) === 1.75 && r.teams.get('a')!.elo > 1780 && r.teams.get('b')!.elo < 1780 && Math.abs(sum - 3 * 1780) < 1e-6,
+    'Elo: 50 % a igualdad, sube el que gana y suma constante');
+  const e0 = eloLambdas(0, 2.6), e1 = eloLambdas(170, 2.6);
+  ok(Math.abs(e0.h - 1.3) < 1e-9 && e1.h > e1.a && Math.abs(e1.h + e1.a - 2.6) < 1e-9 && fitGoalsPerElo([{ dr: 100, gd: 1 }]) === undefined,
+    `Elo → goles: igualados 1,3/1,3; con 170 puntos de ventaja ${e1.h.toFixed(2)}/${e1.a.toFixed(2)}`);
+}
 ok(settleSelection('CRN:9.5:O', 1, 0, { home: 6, away: 5 }) === 'ganada' && settleSelection('CRN:9.5:U', 1, 0, { home: 6, away: 5 }) === 'perdida' && settleSelection('CRN:9.5:O', 1, 0) === undefined,
   'córneres: se liquidan con los córneres del partido y quedan pendientes mientras no llegan');
 

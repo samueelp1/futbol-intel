@@ -2,6 +2,7 @@
 // simulación Monte Carlo con incertidumbre de parámetros y derivación de todos los mercados.
 import { COMPETITIONS, COMPETITION_IDS, type Availability, type CompetitionId, type Dataset, type Fixture, type MatchRecord, type Player, type Team } from '../types';
 import { matchesPlayer } from './names';
+import { DEFAULT_GOALS_PER_ELO, ELO_HFA, eloLambdas } from './elo';
 import {
   clamp, decayedMean, hashString, linearRegression, mean, mulberry32, negBinCdf, negBinPmf, overProb,
   poissonCdf, poissonPmf, sampleGamma, samplePoisson, type Regression,
@@ -367,7 +368,13 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
   const comp = COMPETITIONS[fx.competition];
   const home = rateTeam(ht, reg, avgs[ht.leagueId]);
   const away = rateTeam(at, reg, avgs[at.leagueId]);
-  if (home.n < 3 || away.n < 3) return null; // sin partidos recientes de algún equipo: solo se muestra el mercado
+  // Elo propio: asentado (≥ 10 partidos procesados) en los dos equipos para poder usarlo
+  const eloOk = !!ht.elo && !ht.elo.provisional && !!at.elo && !at.elo.provisional;
+  const dr = eloOk ? ht.elo!.rating - at.elo!.rating + ELO_HFA : undefined;
+  const gpe = ds.elo?.goalsPerElo ?? DEFAULT_GOALS_PER_ELO;
+  // Sin partidos recientes de algún equipo: solo con Elo asentado de los dos; si no, solo se muestra el mercado
+  const eloOnly = home.n < 3 || away.n < 3;
+  if (eloOnly && dr === undefined) return null;
   const notes: string[] = [];
   const teamAvg = (avgs[fx.competition] ?? comp.avgGoals) / 2;
   const hf = comp.homeFactor;
@@ -378,8 +385,23 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
     notes.push(`Cruce europeo: ajuste por fuerza relativa de liga (${ht.leagueId} ${LEAGUE_STRENGTH[ht.leagueId]} vs ${at.leagueId} ${LEAGUE_STRENGTH[at.leagueId]}). Supuesto, no dato.`);
   }
   // λ base = media × ataque relativo × defensa relativa del rival × factor campo
-  const baseLambdaH = teamAvg * home.attackIdx * away.defenceIdx * hf * Math.sqrt(sH);
-  const baseLambdaA = teamAvg * away.attackIdx * home.defenceIdx * (2 - hf) * Math.sqrt(sA);
+  let baseLambdaH = teamAvg * home.attackIdx * away.defenceIdx * hf * Math.sqrt(sH);
+  let baseLambdaA = teamAvg * away.attackIdx * home.defenceIdx * (2 - hf) * Math.sqrt(sA);
+  const eloTxt = eloOk ? `Elo propio ${ht.short} ${ht.elo!.rating} / ${at.short} ${at.elo!.rating} (${Math.round(1 / gpe)} puntos ≈ 1 gol)` : '';
+  if (eloOnly) {
+    // Sin forma reciente: goles totales de la competición y diferencia según el Elo
+    const e = eloLambdas(dr!, 2 * teamAvg, gpe);
+    baseLambdaH = e.h; baseLambdaA = e.a;
+    notes.length = 0;
+    notes.push(`Sin forma reciente de ${home.n < 3 ? ht.name : at.name} en nuestras fuentes: modelo solo con el ${eloTxt}. Menos fiable que el modelo completo.`);
+  } else if (dr !== undefined) {
+    // Con forma: el Elo corrige la diferencia entre los equipos (más peso en cruces europeos, donde compara ligas)
+    const w = comp.europe ? 0.5 : 0.25;
+    const e = eloLambdas(dr, baseLambdaH + baseLambdaA, gpe);
+    baseLambdaH = Math.pow(baseLambdaH, 1 - w) * Math.pow(e.h, w);
+    baseLambdaA = Math.pow(baseLambdaA, 1 - w) * Math.pow(e.a, w);
+    notes.push(`${eloTxt}: pesa un ${Math.round(w * 100)} % en los goles esperados.`);
+  }
   const adjustments: Adjustment[] = [];
   const fx2 = ds.availability.filter((a) => a.teamId === fx.homeId || a.teamId === fx.awayId);
 
@@ -422,7 +444,8 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
   const pH = sumMatrix(matrix, (i, j) => i > j);
   const pD = sumMatrix(matrix, (i, j) => i === j);
   const pA = sumMatrix(matrix, (i, j) => i < j);
-  const sampleSize = Math.min(home.n, away.n);
+  // Solo Elo: incertidumbre como la de una muestra pequeña
+  const sampleSize = eloOnly ? 4 : Math.min(home.n, away.n);
   const mc = monteCarlo(lambdaH, lambdaA, sampleSize, hashString(fx.id));
   const usesXg = home.usesXg && away.usesXg;
   if (!usesXg) notes.push('xG no disponible en las fuentes conectadas: el modelo usa goles reales (más ruido, menor confianza).');
@@ -605,6 +628,8 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
     add({ id: `PC:${p.id}`, family: `PC:${p.id}`, exhaustive: false, group: 'jugadores', market: 'Jugador amonestado', label: `${nm} ve tarjeta`, prob: 1 - Math.exp(-y90 * (mins / 90) * rf), playerId: p.id, lineupDependent: true, dataGaps: gaps, basis: `Amarillas/90 ${y90.toFixed(2)}, árbitro ×${rf.toFixed(2)}, ${Math.round(mins)}' esperados` });
   }
 
+  // Solo Elo: todas las selecciones avisan de la laguna (no entran en combinadas estrictas ni «con sentido»)
+  if (eloOnly) for (const x of sel) x.dataGaps.push(`Sin forma reciente de ${home.n < 3 ? ht.short : at.short}: probabilidad solo con Elo propio`);
   return {
     fixture: fx, home, away, baseLambdaH, baseLambdaA, lambdaH, lambdaA, adjustments, matrix,
     probs: { H: pH, D: pD, A: pA }, mc, corners, cards, fouls, selections: sel, usesXg, sampleSize, notes,

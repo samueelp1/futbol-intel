@@ -185,3 +185,12 @@ src/tabs/          Las 10 pestañas
 ## Limitaciones
 
 La actualización automática solo funciona con el servidor encendido: con el ordenador apagado no se capturan alineaciones ni se registran predicciones. Las cuotas se renuevan poco por el límite de créditos; comprueba su antigüedad antes de apostar. La cuota de cierre automática es la última observada por la app antes del inicio. Diez partidos son una muestra pequeña; córneres, tarjetas y mercados de jugador son especialmente ruidosos.
+
+## Elo propio
+
+`server/elo.ts` + `src/lib/elo.ts`. Se recalcula en cada actualización (≈ 0,3 s con la caché):
+
+- **Historia:** 3 temporadas de los CSV de football-data.co.uk de 14 ligas (las 5 grandes, Portugal, Países Bajos, Bélgica, Turquía, Grecia, Escocia, Austria, Polonia y Noruega).
+- **Día a día:** la consulta por fecha de API-Football (ayer y hoy) trae todas las ligas; se guardan en `server/data/eloStore.json` los resultados de Champions, Europa y Conference League y de las primeras divisiones donde juegan sus equipos (Croacia, Chequia, Hungría…). El plan gratuito solo da ayer/hoy/mañana: lo que no se guarda a tiempo se pierde.
+- **Parámetros:** K 20 (liga) / 30 (Europa), ventaja de campo 65, multiplicador por diferencia de goles, regresión del 10 % a la media de la liga al empezar temporada. Nivel de partida de cada liga: supuesto (`LEAGUE_BASE`). Goles por punto Elo: calibrado con las dos últimas temporadas (≈ 180 puntos = 1 gol).
+- **Uso en el modelo:** con forma de los dos equipos, el Elo pesa un 25 % en liga y un 50 % en cruces europeos. Sin forma de alguno, modelo solo Elo si los dos lo tienen asentado (≥ 10 partidos), con una laguna de datos en todas sus selecciones (solo entran en combinadas forzadas).

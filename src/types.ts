@@ -116,6 +116,8 @@ export interface Team {
   coachChangeRecent?: boolean;
   context: string[];
   recent: MatchRecord[];
+  /** Elo propio (calculado con los resultados descargados); provisional si lleva pocos partidos procesados */
+  elo?: { rating: number; n: number; provisional: boolean };
   tactics?: TacticalProfile;
   source: SourceRef;
 }
@@ -268,6 +270,8 @@ export interface Dataset {
   refresh?: RefreshReport;
   /** Cartera diaria: días ya elegidos (y motivos de los huecos sin apuesta) */
   dailyLog?: Record<string, DailyDay>;
+  /** Elo propio: calibración (goles de diferencia por punto Elo) y alcance del cálculo */
+  elo?: { goalsPerElo: number; matches: number; teams: number; updatedAt: string };
 }
 
 // ---------- Actualización ----------

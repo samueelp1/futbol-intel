@@ -86,6 +86,12 @@ export async function coUkCsv(path: string, force: boolean) {
   return { rows: parseCsv(r.data), fetchedAt: r.fetchedAt };
 }
 
+/** Igual que coUkCsv pero con caché a medida (temporadas pasadas: no cambian, se guardan 30 días). */
+export async function coUkCsvLong(path: string, ttlMin: number) {
+  const r = await cachedJson<string>('football-data.co.uk', `${BASE}/${path}`, UA, ttlMin, false, undefined, true);
+  return { rows: parseCsv(r.data), fetchedAt: r.fetchedAt };
+}
+
 /**
  * Próximos partidos con cuotas de bet365 y bwin (y el árbitro en las ligas inglesas). Caché 3 h. El archivo se
  * actualiza ~2 veces por semana; `oddsAt` es la fecha de publicación (cabecera Last-Modified) si el servidor la da.

@@ -16,6 +16,7 @@ import { fixtureHasPlayers, footPropCost, footPropQuotes, readFootProps, writeFo
 import { matchesPlayer } from '../src/lib/names';
 import { PLAY_BOOK } from '../src/lib/evaluate';
 import { addSecondaryLeagues, secondaryTeamId } from './secondaryLeagues';
+import { buildElo } from './elo';
 import { bestTeam, matchFixtures, normName, readJsonFile, teamSimilarity, writeJsonFile } from './util';
 
 export interface Keys {
@@ -725,6 +726,15 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   writeJsonFile('fixtureLog.json', fxLog);
   writeJsonFile('cupFixtures.json', cupStore);
 
+  // ---------- 4c) Elo propio (resultados de los CSV y de API-Football; sin consultas nuevas salvo ayer/hoy) ----------
+  let elo: Awaited<ReturnType<typeof buildElo>>;
+  try {
+    elo = await buildElo(teams, keys.apiFootball, now, (m) => warnings.push({ level: 'info', source: 'Elo propio', message: m }));
+    if (elo) sources.push({ name: `Elo propio (${elo.matches} partidos, ${elo.teams} equipos; ${(1 / elo.goalsPerElo).toFixed(0)} puntos ≈ 1 gol)`, fetchedAt: elo.updatedAt, verification: 'verificado' });
+  } catch (e) {
+    warnings.push({ level: 'warn', source: 'Elo propio', message: `No se pudo calcular: ${(e as Error).message}` });
+  }
+
   // ---------- 4b) Cuotas de jugadores cargadas bajo demanda (se limpian los partidos ya jugados) ----------
   const pStore = readFootProps();
   for (const fid of Object.keys(pStore)) if (!fixtures.some((f) => f.id === fid && f.status === 'programado')) delete pStore[fid];
@@ -741,7 +751,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
 
   warnings.push({ level: 'info', source: 'Cobertura', message: 'xG solo para la Premier League (Fantasy Premier League). El resto de ligas y la Champions usan goles. Perfiles tácticos sin fuente conectada.' });
   return {
-    mode: 'live', generatedAt: nowIso, teams, fixtures, players, availability, odds, propsMeta, sources, warnings,
+    mode: 'live', generatedAt: nowIso, teams, fixtures, players, availability, odds, propsMeta, sources, warnings, ...(elo ? { elo } : {}),
     coverage: {
       fixtures: true, standings: rankOf.size > 0, results: finished.length > 0, xg: xgOf.size > 0, advancedStats: statsOf.size > 0, injuries: injuriesOk, lineups: lineupsOk,
       playerStats: playersOk, tactics: false, odds: oddsOk, referees: refereesOk || refTable.length > 0,

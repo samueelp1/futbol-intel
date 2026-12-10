@@ -57,6 +57,10 @@ export function Learn({ data }: { data: PublicData }) {
         </ul>
         <p>Cada apuesta lleva una etiqueta: <b>selección fuerte</b> (pasa todos los filtros), <b>razonable</b> (favoritos sensatos) o <b>confianza baja</b> (ese día no había nada mejor, la publicamos igualmente para que el seguimiento sea completo).</p>
       </Q>
+      <Q q="¿Qué es el «Elo propio»?">
+        <p>Una puntuación de la fuerza de cada club que calculamos nosotros con los resultados: ganar sube puntos y perder los baja, más cuanto más fuerte sea el rival y más amplia la diferencia de goles. Partimos de tres temporadas de resultados de 14 ligas europeas y lo actualizamos cada día con los resultados nuevos, también de ligas como la croata, la checa o la húngara.</p>
+        <p>Sirve sobre todo para comparar equipos de ligas distintas en Champions y Europa League. En los partidos de liga pesa poco (un 25 %), porque ahí manda la forma reciente; en los europeos, la mitad. Si de un equipo no tenemos forma reciente, el partido se calcula solo con el Elo y se marca como menos fiable: esas selecciones solo entran en combinadas forzadas. El nivel de partida de cada liga es un supuesto (orientado por el ranking UEFA) que se va corrigiendo con los partidos europeos.</p>
+      </Q>
       <Q q="¿Qué significa una cuota con «≈»?">
         <p>Que es <b>aproximada</b>. De Winamax solo recibimos las cuotas de resultado (1X2). Para ambos marcan, más/menos goles, goles de un equipo y córneres calculamos la cuota con nuestra probabilidad y el margen habitual de la casa en ese mercado.</p>
         <p>La cuota real puede ser algo distinta: <b>compruébala siempre en tu casa antes de apostar</b>. En «Mis apuestas» puedes apuntar la cuota que te hayan dado de verdad. En el seguimiento de la web, las apuestas con cuotas aproximadas tienen también un balance aproximado.</p>
