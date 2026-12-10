@@ -16,4 +16,8 @@ server/data/*
 !server/data/secondaryFixtures.json
 !server/data/fixtureLog.json
 !server/data/settings.json
+# Elo propio (resultados que API-Football ya no vuelve a dar), calendario de Europa League y prueba de OddsPapi
+!server/data/eloStore.json
+!server/data/cupFixtures.json
+!server/data/oddspapiProbe.json
 *.tmp
