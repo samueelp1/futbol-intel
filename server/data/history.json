@@ -2251,5 +2251,71 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-565887|1X2:D|inicial",
+  "key": "FD-565887|1X2:D|inicial",
+  "createdAt": "2026-12-10T07:31:11.405Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (76/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-565887",
+    "fixtureLabel": "Borussia Dortmund vs FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00Z",
+    "competition": "BL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.1,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.21494266464494424,
+    "modelProb": 0.26856969825676585,
+    "fairProb": 0.19084935968890843,
+    "ev": 0.09620758968921561,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.1,
+  "jointProb": 0.21494266464494424,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-565891|1X2:D|inicial",
+  "key": "FD-565891|1X2:D|inicial",
+  "createdAt": "2026-12-10T07:31:11.405Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (79/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-565891",
+    "fixtureLabel": "TSG 1899 Hoffenheim vs FC Bayern München",
+    "kickoff": "2026-12-13T16:30:00Z",
+    "competition": "BL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 4.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.21121487945316464,
+    "modelProb": 0.24480694283252052,
+    "fairProb": 0.19612279300736704,
+    "ev": 0.034952909320506764,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 4.9,
+  "jointProb": 0.21121487945316464,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
