@@ -3699,5 +3699,170 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-560683|1X2:H|previa",
+  "key": "FD-560683|1X2:H|previa",
+  "createdAt": "2026-12-11T19:02:57.174Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Crystal Palace",
+    "odds": 3,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3566455911190731,
+    "modelProb": 0.435544980953448,
+    "fairProb": 0.29209154489094824,
+    "ev": 0.06993677335721937,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 3,
+  "jointProb": 0.3566455911190731,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-560683|OU:2.5:O|previa",
+  "key": "FD-560683|OU:2.5:O|previa",
+  "createdAt": "2026-12-11T19:02:57.174Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "OU:2.5:O",
+    "group": "goles",
+    "marketLabel": "Goles totales 2.5",
+    "selectionLabel": "Más de 2.5 goles",
+    "odds": 1.43,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.7413449916610146,
+    "modelProb": 0.8771820080145323,
+    "fairProb": 0.6302056146445001,
+    "ev": 0.06012333807525083,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.43,
+  "jointProb": 0.7413449916610146,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-560683|OU:3.5:O|previa",
+  "key": "FD-560683|OU:3.5:O|previa",
+  "createdAt": "2026-12-11T19:02:57.174Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "OU:3.5:O",
+    "group": "goles",
+    "marketLabel": "Goles totales 3.5",
+    "selectionLabel": "Más de 3.5 goles",
+    "odds": 2,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5194205426299329,
+    "modelProb": 0.6624320096937992,
+    "fairProb": 0.40241116048676945,
+    "ev": 0.03884108525986574,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2,
+  "jointProb": 0.5194205426299329,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-560683|TT:H:1.5:O|previa",
+  "key": "FD-560683|TT:H:1.5:O|previa",
+  "createdAt": "2026-12-11T19:02:57.174Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "TT:H:1.5:O",
+    "group": "goles",
+    "marketLabel": "Goles Crystal Palace 1.5",
+    "selectionLabel": "Crystal Palace marca más de 1.5 goles",
+    "odds": 1.98,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5359619593506328,
+    "modelProb": 0.682676648842136,
+    "fairProb": 0.4159226679484939,
+    "ev": 0.061204679514253124,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.98,
+  "jointProb": 0.5359619593506328,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-560683|TT:H:2.5:O|previa",
+  "key": "FD-560683|TT:H:2.5:O|previa",
+  "createdAt": "2026-12-11T19:02:57.174Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560683",
+    "fixtureLabel": "Crystal Palace FC vs Manchester United FC",
+    "kickoff": "2026-12-13T19:00:00Z",
+    "competition": "PL",
+    "selectionId": "TT:H:2.5:O",
+    "group": "goles",
+    "marketLabel": "Goles Crystal Palace 2.5",
+    "selectionLabel": "Crystal Palace marca más de 2.5 goles",
+    "odds": 4.2,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2496778033519862,
+    "modelProb": 0.3894099479139163,
+    "fairProb": 0.13535150325586154,
+    "ev": 0.04864677407834206,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 4.2,
+  "jointProb": 0.2496778033519862,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
