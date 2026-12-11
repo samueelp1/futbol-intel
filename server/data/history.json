@@ -673,7 +673,10 @@
   "jointProb": 0.5105225897123431,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 2.1,
+  "settledAt": "2026-12-11T22:01:18.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-575416|1X2:A|previa",
@@ -2217,7 +2220,10 @@
   "jointProb": 0.5285605144698782,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 2.1,
+  "settledAt": "2026-12-11T22:01:18.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558490|1X2:D|inicial",
@@ -2861,7 +2867,7 @@
   "status": "recomendada",
   "stake": 20,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "simple",
   "legs": [
@@ -2880,7 +2886,9 @@
     "modelProb": 0.44641931913567195,
     "fairProb": 0.5193352880675258,
     "ev": -0.11581821889640098,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "perdida",
+    "score": "1-1"
    }
   ],
   "totalOdds": 1.78,
@@ -2889,7 +2897,10 @@
    "day": "2026-12-11",
    "slot": "simple",
    "note": "La más segura con cuota 1,50–1,90: 50 % estimado (mercado 52 %, modelo 45 %), VE -11.6 %. Elegida entre 1 candidata(s)."
-  }
+  },
+  "closingOdds": 1.78,
+  "settledAt": "2026-12-11T22:01:18.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-11|conservadora",
@@ -2898,7 +2909,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Conservadora (forzada)",
@@ -2918,7 +2929,9 @@
     "estimatedProb": 0.7815573388139434,
     "modelProb": 0.7815573388139434,
     "ev": -0.06994676681140743,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "1-1"
    },
    {
     "fixtureId": "FD-564783",
@@ -2935,7 +2948,9 @@
     "modelProb": 0.48929571401547767,
     "fairProb": 0.49267410072951295,
     "ev": -0.09540668643938188,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "perdida",
+    "score": "0-0"
    }
   ],
   "totalOdds": 2.19,
@@ -2944,7 +2959,9 @@
    "day": "2026-12-11",
    "slot": "conservadora",
    "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
-  }
+  },
+  "settledAt": "2026-12-11T22:01:18.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-11|equilibrada",
@@ -2973,7 +2990,9 @@
     "estimatedProb": 0.7677886623411059,
     "modelProb": 0.7677886623411059,
     "ev": -0.07097571856726193,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "1-1"
    },
    {
     "fixtureId": "FD-558491",
@@ -2990,7 +3009,9 @@
     "modelProb": 0.6367580246171202,
     "fairProb": 0.4258153723567587,
     "ev": 0.03153594857068853,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "2-3"
    },
    {
     "fixtureId": "FD-565888",
@@ -3029,7 +3050,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Intermedia (forzada)",
@@ -3066,7 +3087,9 @@
     "modelProb": 0.44641931913567195,
     "fairProb": 0.5193352880675258,
     "ev": -0.11581821889640098,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "perdida",
+    "score": "1-1"
    },
    {
     "fixtureId": "FD-564783",
@@ -3083,7 +3106,9 @@
     "modelProb": 0.48929571401547767,
     "fairProb": 0.49267410072951295,
     "ev": -0.09540668643938188,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "perdida",
+    "score": "0-0"
    },
    {
     "fixtureId": "FD-558491",
@@ -3100,7 +3125,9 @@
     "modelProb": 0.6367580246171202,
     "fairProb": 0.4258153723567587,
     "ev": 0.03153594857068853,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "2-3"
    }
   ],
   "totalOdds": 8.32,
@@ -3109,7 +3136,9 @@
    "day": "2026-12-11",
    "slot": "intermedia",
    "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
-  }
+  },
+  "settledAt": "2026-12-11T22:01:18.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-564787|1X2:D|previa",
