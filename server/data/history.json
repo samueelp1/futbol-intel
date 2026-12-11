@@ -2771,5 +2771,70 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-560688|1X2:A|inicial",
+  "key": "FD-560688|1X2:A|inicial",
+  "createdAt": "2026-12-11T07:08:37.993Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560688",
+    "fixtureLabel": "Arsenal FC vs AFC Bournemouth",
+    "kickoff": "2026-12-13T14:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Bournemouth",
+    "odds": 5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.22044145912052243,
+    "modelProb": 0.28892851957662763,
+    "fairProb": 0.16440659147461817,
+    "ev": 0.1022072956026121,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 5,
+  "jointProb": 0.22044145912052243,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558490|1X2:D|previa",
+  "key": "FD-558490|1X2:D|previa",
+  "createdAt": "2026-12-11T07:08:37.993Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-558490",
+    "fixtureLabel": "Como 1907 vs Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.85,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2715486020384483,
+    "modelProb": 0.3277183208584171,
+    "fairProb": 0.2463129312642594,
+    "ev": 0.045462117848025896,
+    "confidence": "Media"
+   }
+  ],
+  "totalOdds": 3.85,
+  "jointProb": 0.2715486020384483,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
