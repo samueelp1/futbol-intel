@@ -123,6 +123,11 @@ const saveQuota = (h: Headers) => {
   }
 };
 
+/** Resultados de los últimos 3 días (2 créditos por consulta). Se reutilizan 2 h. */
+export interface OaScore { id: string; completed: boolean; commence_time: string; home_team: string; away_team: string; scores: { name: string; score: string }[] | null }
+export const oaScores = (comp: string, key: string) =>
+  cachedJson<OaScore[]>('The Odds API', `${BASE}/sports/${ODDS_SPORTS[comp]}/scores?apiKey=${key}&daysFrom=3&dateFormat=iso`, {}, 120, false, (h) => saveQuota(h));
+
 /** Lista de eventos (gratis: no gasta créditos). */
 export const oaEvents = (comp: string, key: string) =>
   cachedJson<{ id: string; home_team: string; away_team: string; commence_time: string }[]>('The Odds API', `${BASE}/sports/${ODDS_SPORTS[comp]}/events?apiKey=${key}&dateFormat=iso`, {}, 60, false);

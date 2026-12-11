@@ -6,7 +6,7 @@ import {
 } from '../src/types';
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
 import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
-import { oaEvents, oaOdds, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
+import { oaEvents, oaOdds, oaScores, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
 import { OP_GROUPS, opFetchAll, opToSelections, type OpFixture } from './providers/oddsPapi';
 import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
@@ -267,6 +267,30 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     } catch (e) {
       warnings.push({ level: 'warn', source: 'The Odds API', message: `Europa League (calendario): ${(e as Error).message}` });
     }
+    // Resultados: si hay partidos terminados (inicio hace más de 2 h 15 min y menos de 3 días) sin resultado, se piden a
+    // The Odds API (2 créditos; API-Football, la otra fuente, puede fallar). Fase de liga: sin prórroga, el resultado
+    // final es el de los 90 minutos.
+    const ended = Object.values(cupStore).filter((c) => {
+      const t = new Date(c.kickoff).getTime();
+      return c.comp === 'EL' && !c.score && now.getTime() - t > 2.25 * 3600e3 && now.getTime() - t < 3 * 86400e3;
+    });
+    if (ended.length && (oddsQuota.remaining ?? 100) >= 20) {
+      try {
+        const sc = await oaScores('EL', keys.odds);
+        let n = 0;
+        for (const g of sc.data) {
+          const c = cupStore[`OA-${g.id}`];
+          if (!c || c.score || !g.completed || !g.scores) continue;
+          const h = Number(g.scores.find((x) => x.name === g.home_team)?.score), a = Number(g.scores.find((x) => x.name === g.away_team)?.score);
+          if (!Number.isInteger(h) || !Number.isInteger(a)) continue;
+          c.score = { home: h, away: a };
+          n++;
+        }
+        sources.push({ name: `The Odds API — resultados de la Europa League${n ? ` (${n} nuevos)` : ''}`, url: 'https://the-odds-api.com', fetchedAt: sc.fetchedAt, verification: 'verificado' });
+      } catch (e) {
+        warnings.push({ level: 'warn', source: 'The Odds API', message: `Europa League (resultados): ${(e as Error).message}` });
+      }
+    }
     // Partidos guardados: próximos, en juego o terminados hace < 10 días (para liquidar el histórico)
     for (const [id, c] of Object.entries(cupStore)) {
       if (c.comp !== 'EL') continue;
@@ -284,7 +308,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         id, competition: 'EL', kickoff: c.kickoff, homeId, awayId, stage: 'Europa League', status: c.score ? 'finalizado' : t > now.getTime() ? 'programado' : 'en_juego',
         score: c.score,
         updates: log, lineups: { home: { teamId: homeId, status: 'sin_datos', starters: [] }, away: { teamId: awayId, status: 'sin_datos', starters: [] } },
-        sources: [{ name: 'The Odds API (calendario de la Europa League)', fetchedAt: nowIso, verification: 'no_verificado', note: 'football-data.org no incluye la Europa League en el plan gratuito; resultado de API-Football' }],
+        sources: [{ name: 'The Odds API (calendario de la Europa League)', fetchedAt: nowIso, verification: 'no_verificado', note: 'football-data.org no incluye la Europa League en el plan gratuito; resultado de API-Football o The Odds API' }],
       });
     }
   }
