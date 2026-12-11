@@ -3666,5 +3666,38 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-558493|DNB:H|previa",
+  "key": "FD-558493|DNB:H|previa",
+  "createdAt": "2026-12-11T17:01:22.912Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558493",
+    "fixtureLabel": "Parma Calcio 1913 vs ACF Fiorentina",
+    "kickoff": "2026-12-13T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "DNB:H",
+    "group": "resultado",
+    "marketLabel": "Draw No Bet",
+    "selectionLabel": "Parma (empate devuelve)",
+    "odds": 3.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.304264170808632,
+    "modelProb": 0.3871564836369585,
+    "fairProb": 0.26702269692923897,
+    "ev": 0.06492459783021198,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 3.5,
+  "jointProb": 0.304264170808632,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
