@@ -53,6 +53,11 @@ if (!getLatest() || getLatest()!.mode !== 'live') {
 }
 const tick = await schedulerTick(k);
 if (tick) did.push(tick);
+// Lanzada a mano desde GitHub: se regeneran los datos aunque la instantánea sea reciente (sin gastar créditos de cuotas)
+else if (process.env.FORCE_REFRESH === 'true') {
+  await runRefresh(k, 'manual', { force: [], oddsRefresh: [] });
+  did.push('actualización manual');
+}
 const { NBA_ENABLED } = await import('../src/features');
 if (NBA_ENABLED) try {
   await nbaTick({ bdl: process.env.BALLDONTLIE_KEY?.trim() || undefined, odds: k.odds, oddsRegions: k.oddsRegions }, oddsBudget(k).reserve);
