@@ -3089,5 +3089,104 @@
    "slot": "intermedia",
    "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
   }
+ },
+ {
+  "id": "FD-564787|1X2:D|previa",
+  "key": "FD-564787|1X2:D|previa",
+  "createdAt": "2026-12-11T13:16:34.688Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (78/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-564787",
+    "fixtureLabel": "Club Atlético de Madrid vs Valencia CF",
+    "kickoff": "2026-12-13T13:00:00Z",
+    "competition": "PD",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.6,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.1916738458912637,
+    "modelProb": 0.23317719506182638,
+    "fairProb": 0.17302741365521382,
+    "ev": 0.07337353699107663,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.6,
+  "jointProb": 0.1916738458912637,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-564787|1X2:A|previa",
+  "key": "FD-564787|1X2:A|previa",
+  "createdAt": "2026-12-11T13:16:34.688Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-564787",
+    "fixtureLabel": "Club Atlético de Madrid vs Valencia CF",
+    "kickoff": "2026-12-13T13:00:00Z",
+    "competition": "PD",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Valencia",
+    "odds": 8.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.13398923286739647,
+    "modelProb": 0.22416828225275764,
+    "fairProb": 0.09347400778121971,
+    "ev": 0.1389084793728701,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 8.5,
+  "jointProb": 0.13398923286739647,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-565886|1X2:D|previa",
+  "key": "FD-565886|1X2:D|previa",
+  "createdAt": "2026-12-11T13:16:34.688Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (78/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-565886",
+    "fixtureLabel": "VfB Stuttgart vs 1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00Z",
+    "competition": "BL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.4,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.19080103291835737,
+    "modelProb": 0.2133214385106134,
+    "fairProb": 0.18068316953632932,
+    "ev": 0.030325577759129807,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 5.4,
+  "jointProb": 0.19080103291835737,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
