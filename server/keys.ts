@@ -7,4 +7,5 @@ export const readKeys = (): Keys => ({
   apiFootballSeason: Number(process.env.API_FOOTBALL_SEASON || new Date().getFullYear() - (new Date().getMonth() < 6 ? 1 : 0)),
   odds: process.env.ODDS_API_KEY?.trim() || undefined,
   oddsRegions: process.env.ODDS_API_REGIONS || 'eu',
+  oddsPapi: process.env.ODDSPAPI_KEY?.trim() || undefined,
 });

@@ -7,6 +7,7 @@ import {
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
 import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
 import { oaEvents, oaOdds, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
+import { OP_GROUPS, opFetchAll, opToSelections, type OpFixture } from './providers/oddsPapi';
 import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
 import { plPlayerSeason, plSeason } from './providers/premierLeague';
@@ -25,6 +26,8 @@ export interface Keys {
   apiFootballSeason: number;
   odds?: string;
   oddsRegions: string;
+  /** OddsPapi (cuotas de Winamax de goles, ambos marcan, córneres…) */
+  oddsPapi?: string;
 }
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
@@ -692,6 +695,46 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     writeJsonFile('oddsLog.json', oLog);
   } else {
     warnings.push({ level: 'warn', source: 'The Odds API', message: 'Sin ODDS_API_KEY: no hay cuotas, por lo que no se calcula valor esperado.' });
+  }
+  // ---------- 4b) OddsPapi: Winamax de ambos marcan, goles, goles por equipo, doble oportunidad y córneres ----------
+  // Solo rellena lo que The Odds API no trae de Winamax (allí el fútbol gratis es solo 1X2).
+  if (keys.oddsPapi) {
+    try {
+      const op = await opFetchAll(keys.oddsPapi, now, (m) => warnings.push({ level: 'info', source: 'OddsPapi', message: m }));
+      if (op.markets && op.fixtures.length) {
+        const have = new Set(odds.filter((q) => q.bookmaker === PLAY_BOOK).map((q) => `${q.fixtureId}|${q.selectionId}`));
+        const oLog = readJsonFile<OddsLog>('oddsLog.json', {});
+        const at = op.fetchedAt ?? nowIso;
+        const byComp = new Map<CompetitionId, OpFixture[]>();
+        for (const e of op.fixtures) {
+          const c = OP_GROUPS.map((g) => g.tournaments[e.tournamentId]).find(Boolean);
+          if (c) byComp.set(c, [...(byComp.get(c) ?? []), e]);
+        }
+        let nFx = 0, nQ = 0, unmatched = 0;
+        for (const [c, evs] of byComp) {
+          const soon = evs.filter((e) => new Date(e.startTime).getTime() < now.getTime() + opts.days * 86400e3 && new Date(e.startTime).getTime() > now.getTime());
+          const pairs = matchFixtures(soon, fixtures.filter((f) => f.competition === c && f.status === 'programado'), (e) => ({ home: e.participant1Name, away: e.participant2Name, at: e.startTime }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
+          unmatched += soon.length - pairs.size;
+          for (const [ev, fx] of pairs) {
+            let added = 0;
+            for (const s of opToSelections(ev, op.markets)) {
+              if (have.has(`${fx.id}|${s.selectionId}`)) continue;
+              const k = `${fx.id}|${s.selectionId}|${PLAY_BOOK}`;
+              const prev = oLog[k];
+              oLog[k] = { first: prev?.first ?? s.price, firstAt: prev?.firstAt ?? at, last: s.price, lastAt: at };
+              odds.push({ fixtureId: fx.id, selectionId: s.selectionId, price: s.price, bookmaker: PLAY_BOOK, fetchedAt: at, openingPrice: oLog[k].first, openingAt: oLog[k].firstAt, verification: 'verificado', reference: false });
+              added++;
+            }
+            if (added) { nFx++; nQ += added; }
+          }
+        }
+        writeJsonFile('oddsLog.json', oLog);
+        if (nFx) sources.push({ name: `OddsPapi — Winamax: ${nQ} cuotas de goles, ambos marcan, córneres… en ${nFx} partidos`, url: 'https://oddspapi.io', fetchedAt: at, verification: 'verificado' });
+        if (unmatched) warnings.push({ level: 'info', source: 'OddsPapi', message: `${unmatched} partido(s) de OddsPapi sin emparejar con seguridad con nuestro calendario (no se usan).` });
+      }
+    } catch (e) {
+      warnings.push({ level: 'warn', source: 'OddsPapi', message: String((e as Error).message).replaceAll(keys.oddsPapi, 'REDACTED') });
+    }
   }
   // ---------- 4c) bet365 y bwin de football-data.co.uk (gratis; el archivo se publica ~2 veces por semana) ----------
   if (coUkUp) {

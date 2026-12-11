@@ -53,14 +53,6 @@ if (!getLatest() || getLatest()!.mode !== 'live') {
 }
 const tick = await schedulerTick(k);
 if (tick) did.push(tick);
-// OddsPapi: prueba única de acceso a Winamax (deja server/data/oddspapiProbe.json; después no hace nada)
-const opKey = process.env.ODDSPAPI_KEY?.trim();
-if (opKey) try {
-  const r = await (await import('./oddspapiProbe')).oddsPapiProbe(opKey);
-  if (r) did.push(r);
-} catch (e) {
-  did.push(`OddsPapi: error (${String((e as Error).message).replaceAll(opKey, 'REDACTED')})`);
-}
 const { NBA_ENABLED } = await import('../src/features');
 if (NBA_ENABLED) try {
   await nbaTick({ bdl: process.env.BALLDONTLIE_KEY?.trim() || undefined, odds: k.odds, oddsRegions: k.oddsRegions }, oddsBudget(k).reserve);

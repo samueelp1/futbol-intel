@@ -194,3 +194,11 @@ La actualización automática solo funciona con el servidor encendido: con el or
 - **Día a día:** la consulta por fecha de API-Football (ayer y hoy) trae todas las ligas; se guardan en `server/data/eloStore.json` los resultados de Champions, Europa y Conference League y de las primeras divisiones donde juegan sus equipos (Croacia, Chequia, Hungría…). El plan gratuito solo da ayer/hoy/mañana: lo que no se guarda a tiempo se pierde.
 - **Parámetros:** K 20 (liga) / 30 (Europa), ventaja de campo 65, multiplicador por diferencia de goles, regresión del 10 % a la media de la liga al empezar temporada. Nivel de partida de cada liga: supuesto (`LEAGUE_BASE`). Goles por punto Elo: calibrado con las dos últimas temporadas (≈ 180 puntos = 1 gol).
 - **Uso en el modelo:** con forma de los dos equipos, el Elo pesa un 25 % en liga y un 50 % en cruces europeos. Sin forma de alguno, modelo solo Elo si los dos lo tienen asentado (≥ 10 partidos), con una laguna de datos en todas sus selecciones (solo entran en combinadas forzadas).
+
+## OddsPapi (cuotas de Winamax de goles, ambos marcan y córneres)
+
+`server/providers/oddsPapi.ts`, secreto `ODDSPAPI_KEY`. Plan gratuito: 250 consultas al mes.
+
+- Cada descarga son 2 consultas (5 grandes ligas; Champions y Europa League), solo de `winamax.fr`. Se reparten las consultas que quedan entre las horas que quedan de mes (nunca más de una cada 4 h) y hay una descarga extra entre las 8 y las 9 para la cartera del día. El contador lo da `/v4/account`, que no gasta.
+- Los códigos de mercado se traducen con el catálogo oficial `/v4/markets` (1 consulta, guardado 30 días): 1X2, ambos marcan, goles (todas las líneas), goles por equipo, doble oportunidad, empate no válido, córneres totales y por equipo. Solo partido completo. El hándicap asiático no se usa (el catálogo no aclara el signo).
+- Solo rellena lo que The Odds API no da de Winamax; con estas cuotas esas selecciones dejan de ser «≈».

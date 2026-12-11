@@ -2,6 +2,7 @@
 import { footPropQuotes } from './footProps';
 import { leaguePlayers, updateLeagueLogs } from './leagueLogs';
 import type { Fixture, Player, Team } from '../src/types';
+import { opShouldRefresh, opToSelections, type OpFixture, type OpMarket } from './providers/oddsPapi';
 
 let fails = 0;
 const ok = (c: boolean, m: string) => { if (!c) { fails++; console.error('✗', m); } else console.log('✓', m); };
@@ -66,5 +67,29 @@ ok(footPropQuotes(store, [{ ...fx, status: 'finalizado' } as Fixture], teams, pl
   // 5) Titularidad: X titular en la jornada registrada y en las anteriores → alta; Z suplente → baja
   const ps = leaguePlayers('LL', u.st, u.rows, u.gp, { A: T }, { name: 'ficticio', fetchedAt: '', verification: 'ficticio' });
   ok((ps.find((p) => p.id === 'LL-X')?.startProb ?? 0) > 0.9, 'titular fijo → titularidad prevista alta');
+}
+{
+  // OddsPapi: traducción con el catálogo oficial (ejemplos de la documentación) y cuotas reales de la prueba del 10/12
+  const cat = new Map<number, OpMarket>([
+    [101, { marketId: 101, marketName: 'Full Time Result', marketType: '1x2', period: 'fulltime', handicap: 0, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 101, outcomeName: '1' }, { outcomeId: 102, outcomeName: 'X' }, { outcomeId: 103, outcomeName: '2' }] }],
+    [104, { marketId: 104, marketName: 'Both Teams To Score', marketType: 'totals', period: 'fulltime', handicap: 0, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 104, outcomeName: 'Yes' }, { outcomeId: 105, outcomeName: 'No' }] }],
+    [106, { marketId: 106, marketName: 'Over Under Full Time', marketType: 'totals', period: 'fulltime', handicap: 0.5, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 106, outcomeName: 'Over' }, { outcomeId: 107, outcomeName: 'Under' }] }],
+    [999, { marketId: 999, marketName: 'Over Under 1st Half', marketType: 'totals', period: 'p1', handicap: 0.5, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 998, outcomeName: 'Over' }] }],
+  ]);
+  const pr = (price: number, active = true) => ({ players: { '0': { price, active } } });
+  const fx: OpFixture = { fixtureId: 'x', tournamentId: 35, startTime: '2026-12-11T19:30:00Z', participant1Name: 'Hamburger SV', participant2Name: 'Schalke 04', bookmakerOdds: { 'winamax.fr': { markets: {
+    101: { outcomes: { 101: pr(2.2), 102: pr(3.4), 103: pr(2.8) } }, 104: { outcomes: { 104: pr(1.5), 105: pr(2) } },
+    106: { outcomes: { 106: pr(1.01), 107: pr(10, false) } }, 999: { outcomes: { 998: pr(1.3) } }, 12345: { outcomes: { 1: pr(1.9) } },
+  } } } };
+  const got = Object.fromEntries(opToSelections(fx, cat).map((s) => [s.selectionId, s.price]));
+  ok(JSON.stringify(got) === JSON.stringify({ '1X2:H': 2.2, '1X2:D': 3.4, '1X2:A': 2.8, 'BTTS:Y': 1.5, 'BTTS:N': 2, 'OU:0.5:O': 1.01 }),
+    `OddsPapi: 1X2, ambos marcan y goles; fuera opciones inactivas, primera parte y códigos sin catálogo (${JSON.stringify(got)})`);
+  // Presupuesto: 250/mes, 2 consultas por descarga
+  const st = (n: number) => ({ requestCount: n, requestLimit: 250 });
+  const d1 = opShouldRefresh(new Date('2026-12-11T14:00:00Z'), st(10), '2026-12-11T09:00:00Z');
+  const d2 = opShouldRefresh(new Date('2026-12-11T14:00:00Z'), st(10), '2026-12-11T12:30:00Z');
+  const d3 = opShouldRefresh(new Date('2026-12-11T14:00:00Z'), st(245), undefined);
+  const d4 = opShouldRefresh(new Date('2026-12-11T07:30:00Z'), st(10), '2026-12-11T05:00:00Z');
+  ok(d1.refresh && !d2.refresh && !d3.refresh && d4.refresh, `OddsPapi: reparto del presupuesto (${d1.why} / ${d2.why} / ${d3.why} / ${d4.why})`);
 }
 if (fails) { console.error(`${fails} fallos`); process.exit(1); } else console.log('Cuotas de jugadores y registro por jornadas: todas las comprobaciones OK');

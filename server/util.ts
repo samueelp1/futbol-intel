@@ -69,6 +69,9 @@ export function cacheFetchedAt(url: string): string | undefined {
   }
 }
 
+/** ¿Hay una respuesta guardada de esta URL (sin descargar nada)? */
+export const isCached = (url: string, suffix = '') => fs.existsSync(cacheFile(url, suffix));
+
 export async function cachedJson<T>(
   source: string, url: string, headers: Record<string, string>, ttlMin: number, force = false,
   onHeaders?: (h: Headers) => void,
