@@ -2953,7 +2953,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Equilibrada (forzada)",
@@ -3007,7 +3007,9 @@
     "modelProb": 0.5516943829242916,
     "fairProb": 0.4258849572291561,
     "ev": -0.0004953597315067171,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "1-3"
    }
   ],
   "totalOdds": 5.46,
@@ -3016,7 +3018,9 @@
    "day": "2026-12-11",
    "slot": "equilibrada",
    "note": "Forzada: ninguna combinación pasaba los filtros de calidad ni los «con sentido»; son las selecciones más probables del día con cuota."
-  }
+  },
+  "settledAt": "2026-12-11T21:31:12.451Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-11|intermedia",
