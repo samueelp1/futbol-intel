@@ -3188,5 +3188,70 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-560688|1X2:A|previa",
+  "key": "FD-560688|1X2:A|previa",
+  "createdAt": "2026-12-11T14:01:19.771Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-560688",
+    "fixtureLabel": "Arsenal FC vs AFC Bournemouth",
+    "kickoff": "2026-12-13T14:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:A",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Bournemouth",
+    "odds": 5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.22587929918457716,
+    "modelProb": 0.30101260860786033,
+    "fairProb": 0.16440659147461817,
+    "ev": 0.1293964959228857,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 5,
+  "jointProb": 0.22587929918457716,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-559601|1X2:D|previa",
+  "key": "FD-559601|1X2:D|previa",
+  "createdAt": "2026-12-11T14:01:19.771Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-559601",
+    "fixtureLabel": "FC Lorient vs Lille OSC",
+    "kickoff": "2026-12-13T14:00:00Z",
+    "competition": "FL1",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.05,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.3350631954153369,
+    "modelProb": 0.3989845743563869,
+    "fairProb": 0.3063448947316768,
+    "ev": 0.021942746016777592,
+    "confidence": "Media"
+   }
+  ],
+  "totalOdds": 3.05,
+  "jointProb": 0.3350631954153369,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
