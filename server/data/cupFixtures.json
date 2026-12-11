@@ -3,108 +3,180 @@
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "AZ Alkmaar",
-  "away": "SK Sturm Graz"
+  "away": "SK Sturm Graz",
+  "score": {
+   "home": 1,
+   "away": 0
+  }
  },
  "OA-62756acb4634f1b47e135cca1ca7f96e": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "Anderlecht",
-  "away": "TSG Hoffenheim"
+  "away": "TSG Hoffenheim",
+  "score": {
+   "home": 1,
+   "away": 4
+  }
  },
  "OA-b6223a8630a2bb549b8b0b92db3a673d": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "Omonoia FC",
-  "away": "Celtic"
+  "away": "Celtic",
+  "score": {
+   "home": 2,
+   "away": 3
+  }
  },
  "OA-7a3ee787c3b9e721e3198a75f1c73f6c": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "Jagiellonia Białystok",
-  "away": "Crystal Palace"
+  "away": "Crystal Palace",
+  "score": {
+   "home": 2,
+   "away": 2
+  }
  },
  "OA-edbdd61fe8779811320eb3fccbaa7c04": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "FC Ararat-Armenia",
-  "away": "NEC Nijmegen"
+  "away": "NEC Nijmegen",
+  "score": {
+   "home": 2,
+   "away": 3
+  }
  },
  "OA-d53edd76832cb10e01dc73412241d3f4": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:45:00Z",
   "home": "NK Celje",
-  "away": "Olympiakos Piraeus"
+  "away": "Olympiakos Piraeus",
+  "score": {
+   "home": 1,
+   "away": 1
+  }
  },
  "OA-2e5ea90c709ce99730ba75eede871274": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:46:00Z",
   "home": "Marseille",
-  "away": "Celta Vigo"
+  "away": "Celta Vigo",
+  "score": {
+   "home": 1,
+   "away": 1
+  }
  },
  "OA-8db8757f07e81f9737b3023f4f23a6c7": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:46:00Z",
   "home": "Rennes",
-  "away": "Dinamo Zagreb"
+  "away": "Dinamo Zagreb",
+  "score": {
+   "home": 2,
+   "away": 1
+  }
  },
  "OA-0a39ca511dc2a00eddcfdbdef9235655": {
   "comp": "EL",
   "kickoff": "2026-12-10T17:47:00Z",
   "home": "Hapoel Be'er Sheva",
-  "away": "Juventus"
+  "away": "Juventus",
+  "score": {
+   "home": 1,
+   "away": 5
+  }
  },
  "OA-53e8fe5cddc0274fa5b093aa1c31b239": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:02:00Z",
   "home": "AC Milan",
-  "away": "Sunderland"
+  "away": "Sunderland",
+  "score": {
+   "home": 3,
+   "away": 0
+  }
  },
  "OA-125a811d4892638eccd0ef01051664c9": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:15:00Z",
   "home": "Bayer Leverkusen",
-  "away": "Besiktas JK"
+  "away": "Besiktas JK",
+  "score": {
+   "home": 4,
+   "away": 0
+  }
  },
  "OA-1d860010d70f018a5ea87b50f00d44de": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Benfica",
-  "away": "OFI Crete"
+  "away": "OFI Crete",
+  "score": {
+   "home": 6,
+   "away": 1
+  }
  },
  "OA-d62405187df08a62c8248b1e99618f92": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Bournemouth",
-  "away": "Viktoria Plzeň"
+  "away": "Viktoria Plzeň",
+  "score": {
+   "home": 2,
+   "away": 3
+  }
  },
  "OA-6c9201a6b009c1ef18018ccbaf9c8e58": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Lech Poznań",
-  "away": "Ferencváros TC"
+  "away": "Ferencváros TC",
+  "score": {
+   "home": 2,
+   "away": 1
+  }
  },
  "OA-6e75fd0183488ce2a880e4f6d750f38a": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "PFC Levski Sofia",
-  "away": "Lillestrom"
+  "away": "Lillestrom",
+  "score": {
+   "home": 3,
+   "away": 3
+  }
  },
  "OA-41c7087b2fc732932a7f4fb1fbe9c949": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Lyon",
-  "away": "Union Saint-Gilloise"
+  "away": "Union Saint-Gilloise",
+  "score": {
+   "home": 2,
+   "away": 2
+  }
  },
  "OA-e0e928315b7daa85f25d40219a120598": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Real Sociedad",
-  "away": "Torreense"
+  "away": "Torreense",
+  "score": {
+   "home": 3,
+   "away": 2
+  }
  },
  "OA-ab3c975c1f43f7ba6b479dc06b2d2394": {
   "comp": "EL",
   "kickoff": "2026-12-10T20:00:00Z",
   "home": "Salzburg",
-  "away": "Sparta Prague"
+  "away": "Sparta Prague",
+  "score": {
+   "home": 1,
+   "away": 0
+  }
  }
 }

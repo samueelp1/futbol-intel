@@ -2580,7 +2580,10 @@
   "jointProb": 0.5980251580147241,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.74,
+  "settledAt": "2026-12-11T15:37:36.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "OA-125a811d4892638eccd0ef01051664c9|1X2:A|previa",
@@ -2613,7 +2616,10 @@
   "jointProb": 0.22682921137676085,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 4.5,
+  "settledAt": "2026-12-11T15:37:36.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-10|simple",
@@ -2622,7 +2628,7 @@
   "status": "recomendada",
   "stake": 20,
   "demo": false,
-  "result": "pendiente",
+  "result": "ganada",
   "phase": "previa",
   "kind": "simple",
   "legs": [
@@ -2641,7 +2647,9 @@
     "modelProb": 0.7689604915092823,
     "fairProb": 0.5212281241258647,
     "ev": 0.040563774945620024,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "3-0"
    }
   ],
   "totalOdds": 1.74,
@@ -2650,7 +2658,10 @@
    "day": "2026-12-10",
    "slot": "simple",
    "note": "La más segura con cuota 1,50–1,90: 60 % estimado (mercado 52 %, modelo 77 %), VE +4.1 %. Elegida entre 1 candidata(s)."
-  }
+  },
+  "closingOdds": 1.74,
+  "settledAt": "2026-12-11T15:37:36.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-10|conservadora",
@@ -2659,7 +2670,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Conservadora (con sentido)",
@@ -2679,7 +2690,9 @@
     "estimatedProb": 0.7937841990976737,
     "modelProb": 0.7937841990976737,
     "ev": -0.07127248705572176,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "perdida",
+    "score": "4-0"
    },
    {
     "fixtureId": "OA-53e8fe5cddc0274fa5b093aa1c31b239",
@@ -2696,7 +2709,9 @@
     "modelProb": 0.7689604915092823,
     "fairProb": 0.5212281241258647,
     "ev": 0.040563774945620024,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "3-0"
    }
   ],
   "totalOdds": 2.04,
@@ -2705,7 +2720,9 @@
    "day": "2026-12-10",
    "slot": "conservadora",
    "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "settledAt": "2026-12-11T15:37:36.913Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560684|1X2:H|inicial",
