@@ -22,13 +22,13 @@ const css = fs.readFileSync(path.join(dist, cssHref), 'utf8');
 const js = fs.readFileSync(path.join(dist, jsSrc), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Web pública (VITE_AUTO=1): título, descripción e icono propios
 const publicSite = process.env.VITE_AUTO === '1';
-const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d63"/><stop offset="1" stop-color="#2f6fec"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><text x="32" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">FI</text></svg>')}`;
+const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0b111a"/><g transform="translate(18.72 16) scale(.68)"><path fill="#fff" d="M0 0H30L46 25.8A26.64 26.64 0 0 0 63.87 45.37L61 50L92 100H62L46 74.2L30 100H0L31 50Z"/><circle cx="72" cy="19.5" r="19.5" fill="#2ee59d"/></g></svg>')}`;
 const head = publicSite
-  ? `<title>Football Intel · Pronósticos de fútbol explicados</title>
+  ? `<title>EquisDos · Pronósticos de fútbol explicados</title>
 <meta name="description" content="Pronósticos de fútbol con probabilidades reales y explicados en lenguaje sencillo: la apuesta del día, combinadas, partidos y tu propio seguimiento. +18, juega con responsabilidad.">
 <meta name="theme-color" content="#0f9d63">
 <link rel="icon" href="${icon}">`
-  : '<title>Football Betting Intelligence</title>';
+  : '<title>EquisDos</title>';
 const page = `<!DOCTYPE html>
 <html lang="es">
 <head>

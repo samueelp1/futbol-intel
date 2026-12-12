@@ -1,4 +1,4 @@
-# Football Betting Intelligence
+# EquisDos
 
 Plataforma de análisis futbolístico y detección de oportunidades estadísticas para Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Champions League y Europa League.
 

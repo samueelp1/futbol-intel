@@ -1,5 +1,6 @@
 // Web pública: Hoy · Partidos · Mi seguimiento · Aprende (y Administrador, solo con su clave). Lee public.json (ya calculado en GitHub) y se refresca sola.
 import { useCallback, useEffect, useState } from 'react';
+import { BrandMark } from '../Brand';
 import type { PublicData } from './data';
 import { ago } from './format';
 import { Account } from './Account';
@@ -82,9 +83,9 @@ export function PublicApp() {
     <div className="site">
       <header className="top">
         <div className="top-in">
-          <a className="logo" href="#/" aria-label="Football Intel, inicio">
-            <span className="logo-mark" aria-hidden="true">FI</span>
-            <span className="logo-txt"><b>Football Intel</b><small>Pronósticos de fútbol explicados</small></span>
+          <a className="logo" href="#/" aria-label="EquisDos, inicio">
+            <BrandMark size={34} />
+            <span className="logo-txt"><b>Equis<i>Dos</i></b><small>Pronósticos de fútbol explicados</small></span>
           </a>
           <nav className="nav-top" aria-label="Secciones">
             {nav.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}</a>)}

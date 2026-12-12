@@ -66,9 +66,9 @@ b { font-weight: 700; }
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 10px 16px; }
 .logo { display: flex; align-items: center; gap: 10px; color: var(--text); }
-.logo-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-weight: 900; font-size: 14px; color: var(--brand-ink); background: linear-gradient(135deg, var(--brand), var(--blue)); box-shadow: var(--shadow); }
 .logo-txt { display: flex; flex-direction: column; line-height: 1.15; }
-.logo-txt b { font-size: 16px; letter-spacing: -.02em; }
+.logo-txt b { font-size: 19px; font-weight: 800; letter-spacing: -.045em; }
+.logo-txt b i { font-style: normal; color: var(--brand); }
 .logo-txt small { font-size: 11.5px; color: var(--muted); }
 .nav-top { display: none; margin-left: auto; gap: 4px; }
 .nav-top a { color: var(--muted); font-weight: 600; padding: 8px 14px; border-radius: 999px; }

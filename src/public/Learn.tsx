@@ -81,7 +81,7 @@ export function Learn({ data }: { data: PublicData }) {
 
       <h2 className="lh">Aviso</h2>
       <div className="card">
-        <p className="small">Football Intel es un proyecto de información y estadística. No es una casa de apuestas, no acepta apuestas, no tiene acuerdos comerciales con ninguna casa ni cobra por sus pronósticos. Las cuotas mostradas son orientativas y pueden no coincidir con las actuales. Ningún pronóstico garantiza resultados: apostar implica riesgo de perder dinero.</p>
+        <p className="small">EquisDos es un proyecto de información y estadística. No es una casa de apuestas, no acepta apuestas, no tiene acuerdos comerciales con ninguna casa ni cobra por sus pronósticos. Las cuotas mostradas son orientativas y pueden no coincidir con las actuales. Ningún pronóstico garantiza resultados: apostar implica riesgo de perder dinero.</p>
       </div>
     </>
   );

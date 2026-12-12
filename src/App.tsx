@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BrandMark } from './Brand';
 import { Ago, Toasts } from './components/refresh';
 import { BasketballIcon, FootballIcon } from './components/SportIcons';
 import { NbaHome } from './tabs/NbaHome';
@@ -66,8 +67,8 @@ export default function App() {
     <div className="app">
       <aside className="side">
         <div className="brand">
-          <div className="brand-logo">FB</div>
-          <div><b>Football Betting Intelligence</b><span>Análisis estadístico · v0.1</span></div>
+          <BrandMark size={32} ball="var(--accent)" />
+          <div><b>EquisDos</b><span>Análisis estadístico · v0.1</span></div>
         </div>
         {NBA_ENABLED && (
           <div className="sport-switch" role="tablist" aria-label="Deporte">
