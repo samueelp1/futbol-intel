@@ -222,7 +222,7 @@ export async function fb() {
 // Programa de Google que envía los correos con el diseño de EquisDos (scripts/correo). Si falla, los envía Firebase.
 const CORREO_URL = 'https://script.google.com/macros/s/AKfycbxqwA6lQL1nJV4_7ylWeQkgzl3Q_e4TEU2uZRegAlJF1m0Dm28JHMF0-HAEQRhRGenUgg/exec';
 /** true si ha salido el correo con nuestro diseño; si no, hay que usar el de Firebase. */
-async function correoPropio(datos: { tipo: string; token?: string; correo?: string }): Promise<boolean> {
+async function correoPropio(datos: { tipo: string; token?: string; correo?: string; uid?: string }): Promise<boolean> {
   if (!CORREO_URL) return false;
   let r: { ok?: boolean; espera?: boolean };
   try {
@@ -232,6 +232,15 @@ async function correoPropio(datos: { tipo: string; token?: string; correo?: stri
   }
   if (r.espera) throw { code: 'auth/too-many-requests' };
   return !!r.ok;
+}
+/** Correo a un cliente cuando el administrador le contesta o le da acceso. Devuelve false si no ha salido. */
+export async function avisarCliente(uid: string, tipo: 'RESPUESTA' | 'ACCESO'): Promise<boolean> {
+  try {
+    const u = (await fb()).auth.currentUser;
+    return !!u && await correoPropio({ tipo, uid, token: await u.getIdToken() });
+  } catch (e) {
+    return (e as { code?: string }).code === 'auth/too-many-requests'; // ya se le avisó hace un momento
+  }
 }
 async function verificar(f: FB, u: any) {
   if (!(await correoPropio({ tipo: 'VERIFY_EMAIL', token: await u.getIdToken() }))) await f.au.sendEmailVerification(u);

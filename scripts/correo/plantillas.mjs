@@ -17,4 +17,11 @@ export const PLANTILLAS = {
   PASSWORD_RESET: { subject: 'Cambia tu contraseña de EquisDos', body: correo({
     titulo: 'Cambia tu contraseña', texto: 'Has pedido una contraseña nueva para tu cuenta <b>%EMAIL%</b>. Pulsa el botón para elegirla.',
     boton: 'Cambiar contraseña', nota: 'Si no lo has pedido tú, ignora este mensaje: tu contraseña sigue siendo la misma.' }) },
+  // Avisos al cliente: los lanza el administrador al contestar o dar acceso
+  RESPUESTA: { subject: 'Te hemos contestado en EquisDos', body: correo({
+    titulo: 'Tienes una respuesta', texto: 'Hemos contestado a tu mensaje. Entra en tu cuenta para leerlo y seguir la conversación.',
+    boton: 'Ver la respuesta', nota: 'Contesta desde la web, no a este correo.' }) },
+  ACCESO: { subject: 'Ya tienes acceso a EquisDos', body: correo({
+    titulo: 'Ya puedes entrar', texto: 'Hemos activado el acceso de tu cuenta. Entra con tu correo y tu contraseña para ver los pronósticos.',
+    boton: 'Entrar en EquisDos', nota: 'Si tienes alguna duda, escríbenos desde tu cuenta en la web.' }) },
 };

@@ -1,6 +1,7 @@
 // Programa de Google (script.google.com) que envía los correos de EquisDos con su diseño.
-// Solo escribe a direcciones que ya tienen cuenta en la web, y solo estos dos correos.
+// Solo escribe a direcciones que ya tienen cuenta en la web, y solo los correos de PLANTILLAS.
 var PROYECTO = 'football-intel-c1245';
+var ADMIN = '9i9OUrh7GFXQS3Btkt7tegYiE472'; // la misma cuenta que en firestore.rules
 var CLAVE_WEB = '__CLAVE_WEB__'; // la de la página: es pública, solo identifica el proyecto
 var PLANTILLAS = __PLANTILLAS__;
 
@@ -14,16 +15,23 @@ function google_(url, cuerpo, conPermiso) {
   return d;
 }
 
+/** De quién es la sesión: Google comprueba que el token es auténtico. */
+function cuenta_(token) { return google_('accounts:lookup?key=' + CLAVE_WEB, { idToken: String(token) }, false).users[0]; }
+
 function enviar_(tipo, correo) {
   var link = google_('projects/' + PROYECTO + '/accounts:sendOobCode', { requestType: tipo, email: correo, returnOobLink: true }, true).oobLink;
   if (!link) return; // no hay ninguna cuenta con ese correo: no se envía nada ni se dice
   if (!/[?&]lang=/.test(link)) link += '&lang=es';
+  mandar_(tipo, correo, link);
+}
+
+function mandar_(tipo, correo, link) {
   var seguro = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var p = PLANTILLAS[tipo];
   MailApp.sendEmail({
     to: correo, name: 'EquisDos', subject: p.subject,
     htmlBody: p.body.split('%LINK%').join(seguro(link)).split('%EMAIL%').join(seguro(correo)),
-    body: p.subject + ':\n\n' + link + '\n\nSi no lo has pedido tú, ignora este mensaje.\n\nEquisDos'
+    body: p.subject + ':\n\n' + link + '\n\nEquisDos'
   });
 }
 
@@ -33,18 +41,24 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents), tipo = d.tipo, correo;
     if (tipo === 'VERIFY_EMAIL') {
-      var u = google_('accounts:lookup?key=' + CLAVE_WEB, { idToken: String(d.token) }, false).users[0]; // demuestra que la cuenta es suya
+      var u = cuenta_(d.token); // demuestra que la cuenta es suya
       if (u.emailVerified) return salida_({ ok: true });
       correo = u.email;
     } else if (tipo === 'PASSWORD_RESET') correo = String(d.correo || '').trim().toLowerCase();
-    else throw new Error('tipo');
+    else if (tipo === 'RESPUESTA' || tipo === 'ACCESO') {
+      if (cuenta_(d.token).localId !== ADMIN) throw new Error('solo el administrador');
+      var c0 = google_('projects/' + PROYECTO + '/accounts:lookup', { localId: [String(d.uid)] }, true).users;
+      if (!c0) throw new Error('cuenta borrada');
+      correo = c0[0].email; // la dirección sale de su cuenta, no de lo que mande la web
+    } else throw new Error('tipo');
     if (!/^[^\s@,;<>]{1,64}@[^\s@,;<>]{1,190}$/.test(correo)) throw new Error('correo');
     var c = CacheService.getScriptCache(), k = tipo + correo;
-    if (c.get('r' + k)) return salida_({ ok: false, espera: true }); // uno por minuto
+    if (c.get('r' + k)) return salida_({ ok: false, espera: true }); // uno por minuto; avisos de respuesta, uno cada 10
     var n = Number(c.get('n' + k) || 0);
-    if (n >= 5) throw new Error('demasiados');
-    c.put('r' + k, '1', 60); c.put('n' + k, String(n + 1), 21600);
-    enviar_(tipo, correo);
+    if (n >= (tipo === 'RESPUESTA' ? 20 : 5)) throw new Error('demasiados');
+    c.put('r' + k, '1', tipo === 'RESPUESTA' ? 600 : 60); c.put('n' + k, String(n + 1), 21600);
+    if (tipo === 'RESPUESTA' || tipo === 'ACCESO') mandar_(tipo, correo, 'https://equisdos.web.app/#/' + (tipo === 'ACCESO' ? '' : 'cuenta'));
+    else enviar_(tipo, correo);
     r = { ok: true };
   } catch (err) {
     console.error(String(err));

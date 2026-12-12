@@ -1,5 +1,6 @@
 // Conversación entre un cliente y el administrador. Se usa en los dos lados: cambia quién escribe (`yo`).
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { avisarCliente } from './cloud';
 import { enviarMensaje, leerFicha, leerMensajes, MAX_TEXTO, type Mensaje, type Quien } from './clientes';
 
 const cuando = (d: Date) => d.toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -9,6 +10,7 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
   const [texto, setTexto] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [aviso, setAviso] = useState('');
   const visto = useRef(-1);
   const caja = useRef<HTMLDivElement>(null);
 
@@ -40,6 +42,10 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
     try {
       await enviarMensaje(uid, correo, texto, yo);
       setTexto('');
+      if (yo === 'admin') {
+        setAviso('Avisándole por correo…');
+        avisarCliente(uid, 'RESPUESTA').then((ok) => setAviso(ok ? '✓ Le hemos avisado por correo.' : 'Mensaje enviado, pero el aviso por correo no ha salido.'));
+      }
       await mirar();
       onEnviado?.();
     } catch {
@@ -63,6 +69,7 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
         ))}
       </div>
       {err && <p className="mine-err" role="alert">{err}</p>}
+      {aviso && <p className="small muted" role="status">{aviso}</p>}
       {sugerencia && list?.length === 0 && !texto && <button type="button" className="btn-s chat-sug" onClick={() => setTexto(sugerencia)}>Quiero el acceso</button>}
       <form onSubmit={enviar} className="chat-form">
         <textarea rows={2} maxLength={MAX_TEXTO} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escribe un mensaje…" aria-label="Mensaje" />

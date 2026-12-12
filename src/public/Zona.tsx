@@ -6,7 +6,7 @@ import { clavePrivada } from './admin';
 import { Admin } from './AdminPage';
 import { Chat } from './Chat';
 import { crearClave, darAcceso, enVigor, esAdmin, leerClave, listarClientes, nuevaFecha, PLANES, quitarAcceso, type Acceso, type Ficha } from './clientes';
-import { errText, useAccount } from './cloud';
+import { avisarCliente, errText, useAccount } from './cloud';
 import { dataUrl } from './origen';
 import { Empty } from './ui';
 
@@ -105,7 +105,7 @@ function DarAcceso({ f, a, onCambio }: { f: Ficha; a?: Acceso; onCambio: () => P
   const hasta = plan && nuevaFecha(plan, a);
   const hacer = async (x: () => Promise<void>, ok: string) => {
     setBusy(true);
-    try { await x(); await onCambio(); setMsg(ok); setId(''); } catch (e) { setMsg(errText(e)); } finally { setBusy(false); }
+    try { await x(); await onCambio(); setMsg(ok); setId(''); return true; } catch (e) { setMsg(errText(e)); return false; } finally { setBusy(false); }
   };
   return (
     <div className="dar">
@@ -114,7 +114,7 @@ function DarAcceso({ f, a, onCambio }: { f: Ficha; a?: Acceso; onCambio: () => P
           <option value="">Elige la duración…</option>
           {PLANES.map((p) => <option key={p.id} value={p.id}>{p.texto}</option>)}
         </select>
-        <button type="button" className="btn-s primary" disabled={!plan || busy} onClick={() => plan && hacer(() => darAcceso(f, plan, hasta ?? null), 'Acceso activado.')}>{enVigor(a) ? 'Cambiar' : 'Dar acceso'}</button>
+        <button type="button" className="btn-s primary" disabled={!plan || busy} onClick={() => plan && hacer(() => darAcceso(f, plan, hasta ?? null), 'Acceso activado. Avisándole por correo…').then((ok) => { if (ok) avisarCliente(f.uid, 'ACCESO').then((c) => setMsg(c ? 'Acceso activado. ✓ Le hemos avisado por correo.' : 'Acceso activado, pero el aviso por correo no ha salido.')); })}>{enVigor(a) ? 'Cambiar' : 'Dar acceso'}</button>
         {a && <button type="button" className="btn-s danger" disabled={busy} onClick={() => { if (confirm(`¿Quitar el acceso a ${f.correo}? Dejará de ver los pronósticos.`)) hacer(() => quitarAcceso(f.uid), 'Acceso quitado.'); }}>Quitar acceso</button>}
       </div>
       {plan && <p className="small muted">{hasta ? <>Tendrá acceso hasta el <b>{dia(hasta)}</b>{a?.hasta && enVigor(a) ? ', sumado a lo que le queda' : ''}.</> : 'Tendrá acceso para siempre, hasta que se lo quites.'}</p>}

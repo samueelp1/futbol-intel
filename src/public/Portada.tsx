@@ -63,7 +63,7 @@ export function Portada({ comprobar }: { comprobar: () => Promise<unknown> }) {
           <h2>Escríbenos</h2>
           <p className="small muted">
             {antes?.hasta && <><b>Tu acceso terminó el {antes.hasta.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.</b> Escríbenos para renovarlo. </>}
-            Te contestamos aquí mismo, así que vuelve a entrar para ver la respuesta. No escribas contraseñas ni datos de tu tarjeta.
+            Te contestamos aquí mismo y te avisamos por correo (mira también en spam). No escribas contraseñas ni datos de tu tarjeta.
           </p>
           <Chat uid={acc.uid} correo={acc.email} yo="cliente" sugerencia="Hola, quiero el acceso a EquisDos. ¿Cómo hago el pago?" />
         </div>
