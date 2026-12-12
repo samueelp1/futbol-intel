@@ -2289,7 +2289,10 @@
   "jointProb": 0.21494266464494424,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 4.4,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-565891|1X2:D|inicial",
@@ -2388,7 +2391,10 @@
   "jointProb": 0.20066352701222598,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 4.4,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-565887|1X2:D|previa",
@@ -2421,7 +2427,10 @@
   "jointProb": 0.21723532276747862,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 4.4,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-565887|1X2:A|previa",
@@ -2454,7 +2463,10 @@
   "jointProb": 0.20066352701222598,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 4.4,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560690|1X2:A|previa",
@@ -3239,7 +3251,10 @@
   "jointProb": 0.19080103291835737,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 5.2,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560688|1X2:A|previa",
@@ -4219,7 +4234,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Arriesgada (con sentido)",
@@ -4257,7 +4272,9 @@
     "modelProb": 0.7926275134080379,
     "fairProb": 0.5919477155089775,
     "ev": -0.018762320713470615,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "4-2"
    },
    {
     "fixtureId": "FD-559596",
@@ -4291,7 +4308,9 @@
     "modelProb": 0.6837045566730521,
     "fairProb": 0.5841121495327103,
     "ev": -0.01602272680605399,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "perdida",
+    "score": "1-4"
    },
    {
     "fixtureId": "FD-560690",
@@ -4336,7 +4355,10 @@
    "day": "2026-12-12",
    "slot": "arriesgada",
    "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "closingOdds": 20.62,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "daily|2026-12-12|muy_arriesgada",
@@ -4345,7 +4367,7 @@
   "status": "recomendada",
   "stake": 5,
   "demo": false,
-  "result": "pendiente",
+  "result": "perdida",
   "phase": "previa",
   "kind": "combinada",
   "comboType": "Muy arriesgada (con sentido)",
@@ -4383,7 +4405,9 @@
     "modelProb": 0.7541436438252754,
     "fairProb": 0.6582470234109208,
     "ev": -0.06435403299445575,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "perdida",
+    "score": "1-4"
    },
    {
     "fixtureId": "FD-560686",
@@ -4468,7 +4492,9 @@
     "modelProb": 0.6309660059704777,
     "fairProb": 0.4963448965219084,
     "ev": -0.06374525361532124,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "perdida",
+    "score": "4-1"
    },
    {
     "fixtureId": "FD-558490",
@@ -4494,7 +4520,10 @@
    "day": "2026-12-12",
    "slot": "muy_arriesgada",
    "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
-  }
+  },
+  "closingOdds": 44.85,
+  "settledAt": "2026-12-12T16:46:52.734Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|DNB:H|previa",
