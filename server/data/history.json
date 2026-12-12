@@ -4518,5 +4518,202 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-560684|1X2:D|inicial",
+  "key": "FD-560684|1X2:D|inicial",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "inicial",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-560684",
+    "fixtureLabel": "Hull City AFC vs Tottenham Hotspur FC",
+    "kickoff": "2026-12-14T20:00:00Z",
+    "competition": "PL",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 3.6,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2842130922711281,
+    "modelProb": 0.32488409975123933,
+    "fairProb": 0.25093681342376434,
+    "ev": 0.023167132176061367,
+    "confidence": "Media"
+   }
+  ],
+  "totalOdds": 3.6,
+  "jointProb": 0.2842130922711281,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558492|1X2:H|previa",
+  "key": "FD-558492|1X2:H|previa",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558492",
+    "fixtureLabel": "US Lecce vs US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Lecce",
+    "odds": 2.5,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.4291626398095285,
+    "modelProb": 0.533748277110201,
+    "fairProb": 0.34359257292716006,
+    "ev": 0.07290659952382139,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 2.5,
+  "jointProb": 0.4291626398095285,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558495|1X2:D|previa",
+  "key": "FD-558495|1X2:D|previa",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (83/100): titularidad probable conocida; explicación futbolística",
+  "legs": [
+   {
+    "fixtureId": "FD-558495",
+    "fixtureLabel": "FC Internazionale Milano vs Torino FC",
+    "kickoff": "2026-12-13T14:00:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 7,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.1457721501415347,
+    "modelProb": 0.16742445146980825,
+    "fairProb": 0.12805663087294722,
+    "ev": 0.020405050990742746,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 7,
+  "jointProb": 0.1457721501415347,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558493|1X2:H|previa",
+  "key": "FD-558493|1X2:H|previa",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Confianza baja (78/100): titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558493",
+    "fixtureLabel": "Parma Calcio 1913 vs ACF Fiorentina",
+    "kickoff": "2026-12-13T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Parma",
+    "odds": 4.9,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.2150742790045239,
+    "modelProb": 0.27861493326540776,
+    "fairProb": 0.16308647097289158,
+    "ev": 0.05386396712216723,
+    "confidence": "Baja"
+   }
+  ],
+  "totalOdds": 4.9,
+  "jointProb": 0.2150742790045239,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-559596|OU:3.5:U|previa",
+  "key": "FD-559596|OU:3.5:U|previa",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-559596",
+    "fixtureLabel": "Paris Saint-Germain FC vs Paris FC",
+    "kickoff": "2026-12-12T16:15:00Z",
+    "competition": "FL1",
+    "selectionId": "OU:3.5:U",
+    "group": "goles",
+    "marketLabel": "Goles totales 3.5",
+    "selectionLabel": "Menos de 3.5 goles",
+    "odds": 1.56,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.6624946964440956,
+    "modelProb": 0.780379802433666,
+    "fairProb": 0.5660432460889926,
+    "ev": 0.033491726452789194,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.56,
+  "jointProb": 0.6624946964440956,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-559596|OU:4.5:U|previa",
+  "key": "FD-559596|OU:4.5:U|previa",
+  "createdAt": "2026-12-12T14:31:10.676Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-559596",
+    "fixtureLabel": "Paris Saint-Germain FC vs Paris FC",
+    "kickoff": "2026-12-12T16:15:00Z",
+    "competition": "FL1",
+    "selectionId": "OU:4.5:U",
+    "group": "goles",
+    "marketLabel": "Goles totales 4.5",
+    "selectionLabel": "Menos de 4.5 goles",
+    "odds": 1.21,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.8483611636375363,
+    "modelProb": 0.9403537478407447,
+    "fairProb": 0.7730945038349112,
+    "ev": 0.026517008001418985,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.21,
+  "jointProb": 0.8483611636375363,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
