@@ -48,6 +48,16 @@ ${head}
 fs.rmSync(path.join(out, 'football-intel.html'), { force: true });
 fs.writeFileSync(path.join(out, 'index.html'), page);
 
+// Cifrado AES-256-GCM con clave derivada por PBKDF2: los parámetros tienen que coincidir con src/public/cifrado.ts
+async function cifrar(datos, clave, sal) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(clave), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(sal), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(datos))));
+  return { v: 1, iv: Buffer.from(iv).toString('base64'), data: Buffer.from(data).toString('base64') };
+}
+
 // ---------- 2) Datos ----------
 async function api(p) {
   try {
@@ -85,23 +95,23 @@ if (!nba) fs.rmSync(path.join(out, 'nba.json'), { force: true }); // no dejar un
 // publicando porque el ordenador la baja con «Abrir Football Intel.bat».
 const pub = readFile('public.json', null);
 if (publicSite && !pub) throw new Error('Falta server/data/public.json: ejecuta «npm.cmd run public:data» antes de publicar la web pública.');
+// Acceso de pago: con CLIENTES_KEY, los pronósticos se publican cifrados (los abre src/public/acceso.ts) y no se publica
+// nada más que permita verlos sin pagar. Sin CLIENTES_KEY, la web es abierta.
+const clientesKey = publicSite ? (process.env.CLIENTES_KEY ?? '').trim() : '';
+if (clientesKey && clientesKey.length < 24) throw new Error('CLIENTES_KEY tiene menos de 24 caracteres: no se publica nada.');
 // El historial con importes y balance NO va en la web pública (decisión del usuario): solo en la copia privada
-const files = { 'snapshot.json': snapshot, 'changes.json': changes, ...(publicSite ? {} : { 'history.json': history }), 'status.json': status, ...(pub ? { 'public.json': pub } : {}), ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
+const files = clientesKey ? { 'public.json': await cifrar(pub, clientesKey, 'equisdos/web/v1') } : { 'snapshot.json': snapshot, 'changes.json': changes, ...(publicSite ? {} : { 'history.json': history }), 'status.json': status, ...(pub ? { 'public.json': pub } : {}), ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
 if (publicSite) fs.rmSync(path.join(out, 'history.json'), { force: true });
+if (clientesKey) for (const n of ['snapshot.json', 'changes.json', 'status.json', 'nba.json']) fs.rmSync(path.join(out, n), { force: true });
+if (publicSite) console.log(clientesKey ? 'Pronósticos: cifrados (web de pago).' : 'Pronósticos: abiertos.');
 for (const [n, d] of Object.entries(files)) fs.writeFileSync(path.join(out, n), JSON.stringify(d));
 
-// Zona de administrador: seguimiento de la web cifrado (AES-256-GCM; clave derivada de ADMIN_KEY con PBKDF2).
-// Los parámetros tienen que coincidir con src/public/admin.ts, que lo descifra en el navegador.
+// Zona de administrador: seguimiento de la web cifrado con ADMIN_KEY (lo abre src/public/admin.ts en el navegador)
 fs.rmSync(path.join(out, 'admin.json'), { force: true });
 const adminKey = (process.env.ADMIN_KEY ?? '').trim();
 const admin = publicSite ? readFile('admin.json', null) : null;
 if (admin && adminKey.length >= 14) {
-  const enc = new TextEncoder();
-  const base = await crypto.subtle.importKey('raw', enc.encode(adminKey), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('football-intel/admin/v1'), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(admin))));
-  fs.writeFileSync(path.join(out, 'admin.json'), JSON.stringify({ v: 1, iv: Buffer.from(iv).toString('base64'), data: Buffer.from(data).toString('base64') }));
+  fs.writeFileSync(path.join(out, 'admin.json'), JSON.stringify(await cifrar(admin, adminKey, 'football-intel/admin/v1')));
   console.log('Zona de administrador: cifrada.');
 } else if (publicSite) {
   console.log(adminKey ? 'Zona de administrador: ADMIN_KEY tiene menos de 14 caracteres, no se publica.' : 'Zona de administrador: sin ADMIN_KEY, no se publica.');

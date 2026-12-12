@@ -169,7 +169,7 @@ export function Sources() {
           <li>La actualización automática solo funciona <b>mientras el servidor esté encendido</b> (<code>npm.cmd run dev</code>). Con el ordenador apagado no se descargan alineaciones ni se registran predicciones. Las cuotas se renuevan poco por el límite de 500 créditos/mes: comprueba su antigüedad antes de apostar.</li>
           <li>La cuota de cierre automática es la última observada por la app antes del inicio, no necesariamente la de cierre real.</li>
           <li>Un buen historial requiere cientos de apuestas para distinguir habilidad de suerte. La confianza alta no garantiza el acierto.</li>
-          <li><b>Juego responsable:</b> apuesta solo lo que puedas permitirte perder; mayores de 18. Si el juego deja de ser un entretenimiento, busca ayuda en <a href="https://www.jugarbien.es" target="_blank" rel="noreferrer">jugarbien.es</a>.</li>
+          <li><b>Juego responsable:</b> apuesta solo lo que puedas permitirte perder; mayores de 18. Si el juego deja de ser un entretenimiento, busca ayuda en <a href="https://www.juegoseguro.es" target="_blank" rel="noreferrer">juegoseguro.es</a>.</li>
         </ul>
       </Card>
     </div>

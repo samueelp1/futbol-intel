@@ -1,7 +1,7 @@
 // «Mi seguimiento»: cada usuario lleva la cuenta de las apuestas que hace él, con su dinero, sus importes y su cuota.
 import { useRef, useState, type FormEvent } from 'react';
 import type { PubBet, PublicData } from './data';
-import { dayTitle, eur, odds, pct } from './format';
+import { dayTitle, eur, limpio, odds, pct } from './format';
 import { cloudEnabled, useAccount } from './cloud';
 import { autoTrack, betKey, clearMyBets, exportMyBets, importMyBets, myProfit, parseNum, useMyBets, usePrefs, writePrefs, type MyBet, type Prefs } from './mine';
 import { BalanceChart, GroupTable, roiText, sign, slotIdx, SLOTS, summary } from './stats';
@@ -116,7 +116,7 @@ export function Tracking({ data }: { data: PublicData }) {
       </div>
       {cloudEnabled && acc.status !== 'in' && (
         <div className="cloud-banner">
-          <span><b>Crea una cuenta gratis</b> para no perder tu seguimiento y verlo en el móvil y en el ordenador.</span>
+          <span><b>Crea una cuenta</b> para no perder tu seguimiento y verlo en el móvil y en el ordenador.</span>
           <a className="btn-s primary" href="#/cuenta">Entrar o crear cuenta</a>
         </div>
       )}
@@ -150,7 +150,7 @@ export function Tracking({ data }: { data: PublicData }) {
           <div className="card add-today">
             {toAdd.map((b) => (
               <div key={betKey(b)} className="add-row">
-                <div className="add-info"><b>{b.title} <span className="dbet-odds">· {odds(b.odds)}</span>{b.day !== data.today && <span className="muted small"> · ayer</span>}</b><span className="muted small">{b.legs.map((l) => l.pick).join(' + ')}</span></div>
+                <div className="add-info"><b>{limpio(b.title)} <span className="dbet-odds">· {odds(b.odds)}</span>{b.day !== data.today && <span className="muted small"> · ayer</span>}</b><span className="muted small">{b.legs.map((l) => l.pick).join(' + ')}</span></div>
                 <MineControl bet={b} compact />
               </div>
             ))}
@@ -179,7 +179,7 @@ export function Tracking({ data }: { data: PublicData }) {
                       <div key={m.key} className="my-row">
                         <ResultMark r={m.result} />
                         <div className="my-main">
-                          <div className="my-title">{m.title}{m.auto && <span className="muted small"> · apuntada sola</span>}</div>
+                          <div className="my-title">{limpio(m.title)}{m.auto && <span className="muted small"> · apuntada sola</span>}</div>
                           {m.picks && <div className="muted small">{m.picks}</div>}
                           <MineControl bet={pub} compact />
                         </div>

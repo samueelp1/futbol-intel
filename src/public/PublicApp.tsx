@@ -1,24 +1,27 @@
-// Web pública: Hoy · Partidos · Mi seguimiento · Aprende (y Administrador, solo con su clave). Lee public.json (ya calculado en GitHub) y se refresca sola.
+// Web pública: Hoy · Partidos · Mi seguimiento · Información (y Administrador, solo con su clave). Lee public.json (ya calculado en GitHub) y se refresca sola.
 import { useCallback, useEffect, useState } from 'react';
 import { BrandLogo } from '../Brand';
 import type { PublicData } from './data';
 import { dataUrl } from './origen';
 import { ago } from './format';
+import { abrirDatos } from './acceso';
 import { Account } from './Account';
 import { Admin, useAdminOpen } from './AdminPage';
 import { cloudEnabled, cloudPending, initCloud, useAccount } from './cloud';
-import { Learn } from './Learn';
+import { Info, JuegoSeguro } from './Info';
 import { MatchDetail, Matches } from './Matches';
 import { autoTrack, syncMyBets } from './mine';
+import { Portada } from './Portada';
 import { Today } from './Today';
 import { Tracking } from './Tracking';
 
-type Route = { page: 'hoy' | 'partidos' | 'partido' | 'seguimiento' | 'aprende' | 'cuenta' | 'admin'; id?: string };
+type Route = { page: 'hoy' | 'partidos' | 'partido' | 'seguimiento' | 'informacion' | 'cuenta' | 'admin'; id?: string };
 function parse(): Route {
   const [p, id] = window.location.hash.replace(/^#\/?/, '').split('/');
   if (p === 'partido' && id) return { page: 'partido', id: decodeURIComponent(id) };
   if (p === 'resultados') return { page: 'seguimiento' }; // enlaces antiguos
-  if (p === 'partidos' || p === 'aprende' || p === 'seguimiento' || p === 'admin') return { page: p };
+  if (p === 'aprende') return { page: 'informacion' }; // enlaces antiguos
+  if (p === 'partidos' || p === 'informacion' || p === 'seguimiento' || p === 'admin') return { page: p };
   if (p === 'cuenta' && cloudEnabled) return { page: p };
   return { page: 'hoy' };
 }
@@ -27,7 +30,7 @@ const NAV: { page: Route['page']; label: string; icon: JSX.Element }[] = [
   { page: 'hoy', label: 'Hoy', icon: <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z" /></svg> },
   { page: 'partidos', label: 'Partidos', icon: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7l4 3-1.5 4.5h-5L8 10z" /></svg> },
   { page: 'seguimiento', label: 'Mi seguimiento', icon: <svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8" /></svg> },
-  { page: 'aprende', label: 'Aprende', icon: <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5" /></svg> },
+  { page: 'informacion', label: 'Información', icon: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.5v.2" /></svg> },
 ];
 
 const ADMIN_NAV: (typeof NAV)[number] = { page: 'admin', label: 'Admin', icon: <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z" /></svg> };
@@ -47,26 +50,33 @@ function AccountButton({ on }: { on: boolean }) {
 export function PublicApp() {
   const [route, setRoute] = useState<Route>(parse);
   const [data, setData] = useState<PublicData | null>(null);
+  const [cerrada, setCerrada] = useState(false); // web de pago y sin acceso
   const [error, setError] = useState(false);
   const [, tick] = useState(0);
   const acc = useAccount();
-  const nav = useAdminOpen() ? [...NAV, ADMIN_NAV] : NAV;
+  const admin = useAdminOpen();
+  const base = cerrada ? NAV.filter((n) => n.page === 'informacion') : NAV;
+  const nav = admin ? [...base, ADMIN_NAV] : base;
+  const dentro = acc.status === 'in' ? `${acc.uid}${acc.verified ? ' ok' : ''}` : '';
 
   const load = useCallback(async () => {
     try {
       const r = await fetch(dataUrl('public.json'), { cache: 'no-store' });
       if (!r.ok) throw new Error(String(r.status));
-      const d: PublicData = await r.json();
+      const d = await abrirDatos(await r.json(), !!dentro);
+      setCerrada(!d);
       setData(d);
-      syncMyBets(d); // los resultados de «Mi seguimiento» se ponen solos
       setError(false);
+      if (!d) return;
+      syncMyBets(d); // los resultados de «Mi seguimiento» se ponen solos
     } catch {
       setError(true);
     }
-  }, []);
+  }, [dentro]);
 
+  useEffect(() => { initCloud(); }, []);
+  // Se vuelve a cargar al entrar o salir de la cuenta: el acceso puede haber cambiado
   useEffect(() => {
-    initCloud();
     load();
     const reload = setInterval(load, 5 * 60e3); // los datos cambian cada ~15 min
     const clock = setInterval(() => tick((x) => x + 1), 60e3);
@@ -97,15 +107,16 @@ export function PublicApp() {
       </header>
 
       <main className="wrap">
-        {!data && !error && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando los partidos…</div>}
-        {!data && error && <div className="empty"><span className="empty-ico">⚠️</span><div>No se han podido cargar los datos. Vuelve a intentarlo en unos minutos.<br /><button className="btn" onClick={load}>Reintentar</button></div></div>}
+        {!data && !error && !cerrada && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando los partidos…</div>}
+        {!data && error && !cerrada && <div className="empty"><span className="empty-ico">⚠️</span><div>No se han podido cargar los datos. Vuelve a intentarlo en unos minutos.<br /><button className="btn" onClick={load}>Reintentar</button></div></div>}
+        {cerrada && (route.page === 'cuenta' ? <Account /> : route.page === 'admin' ? <Admin version={''} /> : <Portada comprobar={load} />)}
         {data && <>
           {route.page === 'hoy' && <Today data={data} />}
           {route.page === 'partidos' && <Matches data={data} />}
           {route.page === 'partido' && <MatchDetail data={data} id={route.id!} />}
           {route.page === 'seguimiento' && <Tracking data={data} />}
           {route.page === 'admin' && <Admin version={data.generatedAt} />}
-          {route.page === 'aprende' && <Learn data={data} />}
+          {route.page === 'informacion' && <Info pickHour={data.pickHour} />}
           {route.page === 'cuenta' && <Account />}
           <p className="updated">Datos actualizados {ago(data.generatedAt)} · se renuevan cada 15 minutos.</p>
         </>}
@@ -113,8 +124,8 @@ export function PublicApp() {
 
       <footer className="foot">
         <div className="foot-in">
-          <p><b>+18 · Juega con responsabilidad.</b> Esta web solo ofrece información y estadística: no es una casa de apuestas, no acepta apuestas y no tiene relación comercial con ninguna. Ningún pronóstico es seguro. Si el juego deja de ser un entretenimiento, busca ayuda en <a href="https://www.jugarbien.es" target="_blank" rel="noreferrer">jugarbien.es</a>.</p>
-          <p className="muted">Las cuotas son orientativas y pueden haber cambiado: compruébalas siempre antes de apostar.</p>
+          <p><b>+18 · Juega con responsabilidad.</b> Esta web solo ofrece información y estadística: no es una casa de apuestas y no acepta apuestas. Ningún pronóstico es seguro. Si el juego deja de ser un entretenimiento, busca ayuda en <JuegoSeguro />.</p>
+          <p className="muted">EquisDos está en fase beta. <a href="#/informacion">Cómo funciona la web y de dónde salen las cuotas</a>.</p>
         </div>
       </footer>
 

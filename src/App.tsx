@@ -82,7 +82,7 @@ export default function App() {
           ))}
         </nav>
         <div className="side-foot tiny muted" style={{ padding: '16px 10px' }}>
-          Herramienta de análisis: no garantiza resultados. Juega con responsabilidad (+18). Ayuda: <a href="https://www.jugarbien.es" target="_blank" rel="noreferrer">jugarbien.es</a>
+          Herramienta de análisis: no garantiza resultados. Juega con responsabilidad (+18). Ayuda: <a href="https://www.juegoseguro.es" target="_blank" rel="noreferrer">juegoseguro.es</a>
         </div>
       </aside>
       <div className="main">

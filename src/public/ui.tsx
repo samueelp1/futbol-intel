@@ -1,7 +1,7 @@
 // Piezas visuales de la web pública.
 import { useState, type ReactNode } from 'react';
 import type { Form, Outcome, PubBet, PubTeam, Result, Tier } from './data';
-import { eur, initials, odds, oneIn, pct, time } from './format';
+import { eur, initials, limpio, odds, oneIn, pct, time } from './format';
 import { betKey, myProfit, parseNum, readPrefs, removeMyBet, saveMyBet, useMyBets } from './mine';
 
 export function Crest({ team, size = 28 }: { team: PubTeam; size?: number }) {
@@ -58,32 +58,29 @@ export function ProbMeter({ p }: { p: number }) {
 }
 
 /** Tarjeta de una apuesta del día (simple o combinada). */
-/** ¿La apuesta lleva alguna cuota aproximada? */
-export const hasEst = (b: PubBet) => b.legs.some((l) => l.est);
-const EST_HELP = 'Cuota aproximada: Winamax no la publica en nuestras fuentes; la calculamos con nuestra probabilidad y el margen habitual de la casa. Compruébala antes de apostar.';
 
 export function BetCard({ bet, big = false }: { bet: PubBet; big?: boolean }) {
   const t = TIER[bet.tier];
   const settled = bet.result !== 'pendiente';
-  const est = hasEst(bet);
   return (
     <article className={`bet${big ? ' bet-big' : ''}${settled ? ` bet-${bet.result}` : ''}`}>
       <header className="bet-head">
         <div>
-          <div className="bet-title">{bet.title}</div>
+          <div className="bet-title">{limpio(bet.title)}</div>
           <span className={`chip ${t.cls}`} title={t.help}>{t.text}</span>
         </div>
         <div className="bet-odds">
-          <span className="lbl">{est ? 'Cuota aprox.' : 'Cuota'}</span>
-          <b title={est ? EST_HELP : undefined}>{est ? '≈' : ''}{odds(bet.odds)}</b>
+          <span className="lbl">Cuota</span>
+          <b>{odds(bet.odds)}</b>
         </div>
       </header>
       <ul className="legs">
         {bet.legs.map((l, i) => (
           <li key={i}>
-            <ResultMark r={bet.legs.length > 1 || settled ? l.result ?? (settled ? bet.result : 'pendiente') : undefined} />
+            {/* En una combinada ya fallada, los partidos sin acabar siguen pendientes: no heredan el resultado de la apuesta */}
+            <ResultMark r={l.result ?? (bet.legs.length === 1 ? bet.result : undefined)} />
             <div className="leg-main">
-              <div className="leg-pick">{l.pick}{bet.legs.length > 1 && <span className={`leg-odds${l.est ? ' est' : ''}`} title={l.est ? EST_HELP : undefined}>{l.est ? '≈' : ''}{odds(l.odds)}</span>}</div>
+              <div className="leg-pick">{l.pick}{bet.legs.length > 1 && <span className="leg-odds">{odds(l.odds)}</span>}</div>
               <div className="leg-meta">{l.match} · {l.comp} · {time(l.kickoff)}{l.score ? ` · ${l.score}` : ''}</div>
             </div>
           </li>
@@ -97,7 +94,6 @@ export function BetCard({ bet, big = false }: { bet: PubBet; big?: boolean }) {
         {settled && (
           <div className="bet-stake"><span className={`res res-${bet.result}`}>{bet.result === 'ganada' ? 'Acertada' : bet.result === 'perdida' ? 'Fallada' : 'Nula'}</span></div>
         )}
-        {est && !settled && <p className="est-note">≈ Cuota aproximada: compruébala en Winamax antes de apostar.</p>}
         <MineControl bet={bet} />
       </footer>
     </article>
@@ -157,7 +153,7 @@ export function MineControl({ bet, compact = false }: { bet: PubBet; compact?: b
           <button type="submit" className="btn-s primary">Guardar</button>
           <button type="button" className="btn-s" onClick={() => setOpen(false)}>Cancelar</button>
         </div>
-        {err ? <p className="mine-err">{err}</p> : <p className="mine-hint">{hasEst(bet) ? 'Esta apuesta lleva cuotas aproximadas: pon la cuota total que te haya dado tu casa.' : 'Si tu casa te dio otra cuota, cámbiala.'}</p>}
+        {err ? <p className="mine-err">{err}</p> : <p className="mine-hint">Si tu casa te dio otra cuota, cámbiala.</p>}
       </form>
     );
   }
@@ -168,7 +164,7 @@ export function MineControl({ bet, compact = false }: { bet: PubBet; compact?: b
         <span className="mine-tick" aria-hidden="true">✓</span>
         <span className="mine-txt">Apostaste <b>{eur(mine.stake)}</b> a {odds(mine.odds)}{mine.result === 'pendiente' ? <> · cobrarías <b>{eur(mine.stake * mine.odds)}</b></> : <> · <b className={p > 0 ? 'pos' : p < 0 ? 'neg' : ''}>{eur(p, true)}</b></>}</span>
         <button type="button" className="link" onClick={start}>Editar</button>
-        <button type="button" className="link danger" onClick={() => { if (confirm(`¿Quitar «${bet.title}» de tus apuestas?`)) removeMyBet(mine.key); }}>Quitar</button>
+        <button type="button" className="link danger" onClick={() => { if (confirm(`¿Quitar «${limpio(bet.title)}» de tus apuestas?`)) removeMyBet(mine.key); }}>Quitar</button>
       </div>
     );
   }

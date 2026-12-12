@@ -1,6 +1,6 @@
 // Portada: las apuestas del día y los favoritos más claros.
 import type { PubMatch, PublicData } from './data';
-import { dayTitle, localDay, pct, time } from './format';
+import { dayTitle, limpio, localDay, pct, time } from './format';
 import { BetCard, Crest, Empty, Section } from './ui';
 
 function favOf(m: PubMatch) {
@@ -56,7 +56,7 @@ export function Today({ data }: { data: PublicData }) {
             </Section>
           )}
           {data.missingToday.length > 0 && (
-            <p className="note">Hoy no publicamos: {data.missingToday.map((m) => m.title.replace('Combinada cuota ', 'la combinada ')).join(', ')}. No había suficientes partidos con garantías y preferimos no forzarlo.</p>
+            <p className="note">Hoy no publicamos: {data.missingToday.map((m) => limpio(m.title).replace('Combinada cuota ', 'la combinada ')).join(', ')}. No había suficientes partidos con garantías y preferimos no forzarlo.</p>
           )}
         </>
       )}
@@ -75,10 +75,10 @@ export function Today({ data }: { data: PublicData }) {
         </Section>
       )}
 
-      <a className="learn-cta" href="#/aprende">
-        <span className="learn-ico" aria-hidden="true">🎓</span>
-        <span><b>¿Empiezas en esto de las apuestas?</b><br />Qué es una cuota, por qué las combinadas son más difíciles y cuánto apostar sin complicarte.</span>
-        <span className="more">Aprende →</span>
+      <a className="learn-cta" href="#/informacion">
+        <span className="learn-ico" aria-hidden="true">💡</span>
+        <span><b>¿Primera vez en EquisDos?</b><br />Cómo se hacen los pronósticos, de dónde salen las cuotas y lo básico para apostar con cabeza.</span>
+        <span className="more">Información →</span>
       </a>
     </>
   );

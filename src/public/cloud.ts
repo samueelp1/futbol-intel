@@ -243,12 +243,29 @@ export async function refreshUser() {
   setIn({ verified: !!u.emailVerified });
 }
 
+/** Clave de los pronósticos de pago (Firestore, acceso/web). null = esta cuenta no tiene acceso. */
+export async function accessKey(): Promise<string | null> {
+  const f = await fb();
+  const u = f.auth.currentUser;
+  if (!u) return null;
+  try {
+    if (u.emailVerified) await u.getIdToken(true); // las reglas miran en el token que el correo esté confirmado
+    const s = await f.fs.getDoc(f.fs.doc(f.db, 'acceso', 'web'));
+    const clave = s.exists() ? s.data().clave : null;
+    return typeof clave === 'string' && clave ? clave : null;
+  } catch (e) {
+    if ((e as { code?: string }).code === 'permission-denied') return null;
+    throw e;
+  }
+}
+
 /** Cerrar sesión: las apuestas siguen en la cuenta y se quitan de este dispositivo (puede ser compartido). */
 export async function signOut() {
   const f = await fb();
   clearTimeout(timer);
   if (localStorage.getItem(DIRTY) === '1') await push(f, readMyBets());
   setCloudHook(null);
+  localStorage.removeItem('fi.acceso'); // antes de salir: al cambiar la cuenta se vuelven a abrir los datos
   await f.au.signOut(f.auth);
   localStorage.removeItem(FLAG);
   localStorage.removeItem(DIRTY);
@@ -266,6 +283,7 @@ export async function deleteAccount(password: string) {
   setCloudHook(null);
   const backup = readMyBets();
   await f.fs.deleteDoc(docRef(f, u.uid));
+  localStorage.removeItem('fi.acceso');
   try {
     await f.au.deleteUser(u);
   } catch (e) {

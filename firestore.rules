@@ -14,6 +14,14 @@ service cloud.firestore {
         && request.resource.data.apuestas.size() <= 5000
         && request.resource.data.actualizado is string;
     }
+    // Acceso de pago: la clave de los pronósticos solo la pueden leer las cuentas con el correo confirmado que estén en
+    // «clientes» (un documento por cliente, con su correo en minúsculas como nombre). Las dos colecciones se
+    // rellenan desde la consola de Firebase: nadie puede escribir en ellas desde la web.
+    match /acceso/web {
+      allow get: if request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/clientes/$(request.auth.token.email));
+    }
     // Todo lo demás, cerrado
     match /{document=**} {
       allow read, write: if false;

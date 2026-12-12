@@ -3,8 +3,8 @@ import type { Result } from './data';
 import { dayTitle, eur, pct } from './format';
 
 export const SLOTS: [string, string][] = [
-  ['simple', 'Simple del día'], ['conservadora', 'Combinada cuota ≈2'], ['equilibrada', 'Combinada cuota ≈5'],
-  ['intermedia', 'Combinada cuota ≈10'], ['arriesgada', 'Combinada cuota ≈20'], ['muy_arriesgada', 'Combinada cuota ≈40'],
+  ['simple', 'Simple del día'], ['conservadora', 'Combinada cuota 2'], ['equilibrada', 'Combinada cuota 5'],
+  ['intermedia', 'Combinada cuota 10'], ['arriesgada', 'Combinada cuota 20'], ['muy_arriesgada', 'Combinada cuota 40'],
 ];
 export const slotIdx = (s: string) => { const i = SLOTS.findIndex(([k]) => k === s); return i < 0 ? 99 : i; };
 export const sign = (x: number) => (x > 0 ? 'pos' : x < 0 ? 'neg' : '');

@@ -115,11 +115,11 @@ export function MatchDetail({ data, id }: { data: PublicData; id: string }) {
 
       <div className="grid-2">
         {m.books.length > 0 && (
-          <Section title="Cuotas orientativas" sub="Lo que pagan algunas casas por cada euro apostado. Pueden haber cambiado.">
+          <Section title="Cuotas" sub="Lo que se paga por cada euro apostado.">
             <table className="otable">
-              <thead><tr><th>Casa</th><th>1</th><th>X</th><th>2</th></tr></thead>
+              <thead><tr><th>1</th><th>X</th><th>2</th></tr></thead>
               <tbody>
-                {m.books.map((b) => <tr key={b.name}><td>{b.name}</td><td>{b.H ? odds(b.H) : '—'}</td><td>{b.D ? odds(b.D) : '—'}</td><td>{b.A ? odds(b.A) : '—'}</td></tr>)}
+                {[m.books.find((b) => b.name === 'Winamax') ?? m.books[0]].map((b) => <tr key={b.name}><td>{b.H ? odds(b.H) : '—'}</td><td>{b.D ? odds(b.D) : '—'}</td><td>{b.A ? odds(b.A) : '—'}</td></tr>)}
               </tbody>
             </table>
           </Section>

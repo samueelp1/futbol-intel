@@ -17,7 +17,7 @@ export function Account() {
     <>
       <div className="page-head">
         <h1>Mi cuenta</h1>
-        <p className="sec-sub">Con una cuenta gratuita, tus apuestas apuntadas en <a href="#/seguimiento">Mi seguimiento</a> se guardan en la nube: no se pierden si borras el navegador y las ves en el móvil y en el ordenador.</p>
+        <p className="sec-sub">Con una cuenta, tus apuestas apuntadas en <a href="#/seguimiento">Mi seguimiento</a> se guardan en la nube: no se pierden si borras el navegador y las ves en el móvil y en el ordenador.</p>
       </div>
       {(acc.status === 'off' || acc.status === 'loading') && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div>}
       {acc.status === 'out' && <SignForms />}

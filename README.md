@@ -4,7 +4,7 @@ Plataforma de análisis futbolístico y detección de oportunidades estadística
 
 React + TypeScript (Vite) en el frontend, Express en el backend. Las claves de API **solo** viven en el servidor (`.env`); el navegador nunca las ve.
 
-> ⚠️ Herramienta de análisis. Las probabilidades son estimaciones, no certezas. Juega con responsabilidad (+18) — [jugarbien.es](https://www.jugarbien.es).
+> ⚠️ Herramienta de análisis. Las probabilidades son estimaciones, no certezas. Juega con responsabilidad (+18) — [juegoseguro.es](https://www.juegoseguro.es).
 
 ## Arranque
 

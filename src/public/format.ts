@@ -1,5 +1,7 @@
 // Formatos en español para la web pública.
 export const odds = (x: number) => x.toFixed(2).replace('.', ',');
+/** Título de una apuesta sin el «≈» con el que se guarda («Combinada cuota ≈5» → «Combinada cuota 5»). */
+export const limpio = (t: string) => t.replace(/≈/g, '');
 export const pct = (p: number) => `${Math.round(p * 100)} %`;
 export const eur = (x: number, sign = false) => `${sign && x > 0 ? '+' : ''}${x.toFixed(2).replace('.', ',').replace(/,00$/, '')} €`;
 
