@@ -168,6 +168,8 @@ export async function buildElo(teams: Record<string, Team>, afKey: string | unde
     const pool = div ? coByDiv.get(div) ?? [] : keyNames;
     const k = match(t.name, pool, div ? 0.7 : 0.8) ?? (t.short !== t.name ? match(t.short, pool, div ? 0.7 : 0.8) : undefined);
     if (k) teamKey.set(t.id, k);
+    // Equipo de una liga sin CSV (Chequia, Ucrania, Croacia…): su Elo sale solo de sus partidos europeos
+    else if (!div && t.recent.some((r) => COMPETITIONS[r.competition]?.europe)) { teamKey.set(t.id, `app:${t.id}`); names.set(`app:${t.id}`, t.name); }
   }
   // Partidos europeos de esta temporada que ya están en la forma reciente (football-data.org): cubren lo anterior al
   // registro diario. Sin duplicar: mismo día y mismos equipos cuentan una vez.
