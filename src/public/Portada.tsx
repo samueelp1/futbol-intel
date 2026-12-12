@@ -38,7 +38,7 @@ export function Portada({ comprobar }: { comprobar: () => Promise<unknown> }) {
         </div>
         <div className="plan-buy">
           <div className="plan-price"><b>{PRECIO} €</b><span>pago único</span></div>
-          <p className="small muted">Acceso completo mientras dure la fase beta. No es una suscripción: no se te volverá a cobrar.</p>
+          <p className="small muted">Precio especial por estar en fase beta. <b>Pagas una sola vez y tu acceso es para siempre</b>: no se te volverá a cobrar, tampoco cuando salga la versión final.</p>
           <ol className="plan-steps">
             <li className={dentro ? 'ok' : ''}>Crea tu cuenta</li>
             <li>Escríbenos desde aquí y te decimos cómo pagar</li>

@@ -6,7 +6,7 @@ import { derivar, descifrar, esCaja } from './cifrado';
 import { enVigor, leerAcceso, leerClave } from './clientes';
 import type { PublicData } from './data';
 
-/** Precio del acceso durante la beta, en euros (pago único). */
+/** Precio durante la beta, en euros: un solo pago y acceso para siempre (en Clientes: «Ilimitado»). */
 export const PRECIO = 5;
 const SAL = 'equisdos/web/v1';
 
