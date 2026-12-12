@@ -7,7 +7,7 @@ import {
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
 import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
 import { oaEvents, oaOdds, oaScores, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
-import { OP_GROUPS, opFetchAll, opToSelections, type OpFixture } from './providers/oddsPapi';
+import { OP_GROUPS, opFetchAll, opMarketReport, opToSelections, type OpFixture } from './providers/oddsPapi';
 import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
 import { plPlayerSeason, plSeason } from './providers/premierLeague';
@@ -870,6 +870,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   if (keys.oddsPapi) {
     try {
       const op = await opFetchAll(keys.oddsPapi, now, (m) => warnings.push({ level: 'info', source: 'OddsPapi', message: m }));
+      try { await opMarketReport(keys.oddsPapi, op.fixtures); } catch { /* solo informativo */ }
       if (op.markets && op.fixtures.length) {
         const have = new Set(odds.filter((q) => q.bookmaker === PLAY_BOOK).map((q) => `${q.fixtureId}|${q.selectionId}`));
         const oLog = readJsonFile<OddsLog>('oddsLog.json', {});

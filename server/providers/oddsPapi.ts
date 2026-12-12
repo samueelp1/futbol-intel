@@ -66,6 +66,27 @@ export async function opMarkets(key: string): Promise<Map<number, OpMarket>> {
   return new Map(r.data.filter((m) => m.sportId === 10 && !m.playerProp).map((m) => [m.marketId, m]));
 }
 
+/**
+ * Listado de TODOS los mercados que llegan de Winamax, también los que no usamos (para decidir cuáles añadir).
+ * No gasta consultas: sale del catálogo y de las cuotas ya guardados. Se escribe en server/data/winamaxMercados.json.
+ */
+export async function opMarketReport(key: string, fixtures: OpFixture[]) {
+  const url = `${BASE}/markets?apiKey=${encodeURIComponent(key)}`;
+  if (!isCached(url) || !fixtures.length) return;
+  const cat = new Map((await cachedJson<OpMarket[]>('OddsPapi', url, { Accept: 'application/json' }, 60 * 24 * 365)).data.filter((m) => m.sportId === 10).map((m) => [m.marketId, m]));
+  const rows = new Map<number, { n: number; sample: unknown }>();
+  for (const f of fixtures) for (const [id, m] of Object.entries(f.bookmakerOdds?.[OP_BOOKMAKER]?.markets ?? {})) {
+    const r = rows.get(Number(id));
+    if (r) { r.n++; continue; }
+    const d = cat.get(Number(id));
+    rows.set(Number(id), { n: 1, sample: Object.entries(m.outcomes ?? {}).slice(0, 6).map(([o, v]) => [d?.outcomes.find((x) => x.outcomeId === Number(o))?.outcomeName ?? o, ...Object.entries(v.players ?? {}).slice(0, 3).map(([p, x]) => `${p === '0' ? '' : p + ' '}${(x as { playerName?: string }).playerName ?? ''}@${x.price}`)]) });
+  }
+  writeJsonFile('winamaxMercados.json', {
+    at: new Date().toISOString(), partidos: fixtures.length,
+    mercados: [...rows].sort((a, b) => b[1].n - a[1].n).map(([id, r]) => { const d = cat.get(id); return [id, r.n, d?.marketName, d?.marketType, d?.period, d?.handicap, !!d?.playerProp, r.sample]; }),
+  });
+}
+
 /** Cuotas de Winamax de un grupo de torneos. Con refresh = false solo lee la última descarga guardada. */
 export async function opOdds(key: string, group: (typeof OP_GROUPS)[number], refresh: boolean) {
   const ids = Object.keys(group.tournaments).join(',');
