@@ -4485,5 +4485,38 @@
    "slot": "muy_arriesgada",
    "note": "Combinada «con sentido»: favoritos razonables y, en parte, goles, ambos marcan o córneres probables (ninguna combinación superaba hoy todos los filtros de valor)."
   }
+ },
+ {
+  "id": "FD-558492|DNB:H|previa",
+  "key": "FD-558492|DNB:H|previa",
+  "createdAt": "2026-12-12T11:45:59.228Z",
+  "phase": "previa",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; titularidad probable conocida; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558492",
+    "fixtureLabel": "US Lecce vs US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "DNB:H",
+    "group": "resultado",
+    "marketLabel": "Draw No Bet",
+    "selectionLabel": "Lecce (empate devuelve)",
+    "odds": 1.86,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5536605739771179,
+    "modelProb": 0.6676185475430579,
+    "fairProb": 0.5024620641141593,
+    "ev": 0.029808667597439387,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 1.86,
+  "jointProb": 0.5536605739771179,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
