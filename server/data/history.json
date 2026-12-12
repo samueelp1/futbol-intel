@@ -66,7 +66,10 @@
   "jointProb": 0.2947703407278892,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 3.4,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-559608|1X2:A|alineaciones",
@@ -2499,7 +2502,10 @@
   "jointProb": 0.29787318286876796,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 3.4,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-559596|1X2:D|previa",
@@ -3352,7 +3358,10 @@
   "jointProb": 0.5551372339072878,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.78,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560690|TT:H:2.5:U|previa",
@@ -3385,7 +3394,10 @@
   "jointProb": 0.8275268563517816,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.21,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560683|OU:2.5:O|inicial",
@@ -4146,7 +4158,9 @@
     "modelProb": 0.8127775363520224,
     "fairProb": 0.670578709417437,
     "ev": -0.0009872731083192532,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-0"
    },
    {
     "fixtureId": "FD-558494",
@@ -4327,7 +4341,9 @@
     "modelProb": 0.681220355147705,
     "fairProb": 0.4816970739248298,
     "ev": 0.017238939845720003,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-0"
    },
    {
     "fixtureId": "FD-558494",
@@ -4424,7 +4440,9 @@
     "modelProb": 0.6537804890203052,
     "fairProb": 0.670578709417437,
     "ev": -0.09829346607533018,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "ganada",
+    "score": "0-3"
    },
    {
     "fixtureId": "FD-559597",
@@ -4786,7 +4804,10 @@
   "jointProb": 0.5756143646927118,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.78,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560683|DNB:H|previa",
@@ -7743,7 +7764,10 @@
   "jointProb": 0.623641124532159,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.64,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-564784|BTTS:N|alineaciones",
@@ -7775,7 +7799,10 @@
   "jointProb": 0.4377071460911379,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 2.4,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-564784|TT:A:1.5:U|alineaciones",
@@ -7807,7 +7834,10 @@
   "jointProb": 0.7291536872121531,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.41,
+  "settledAt": "2026-12-12T17:31:51.276Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-564784|PG:LL-9782|alineaciones",
