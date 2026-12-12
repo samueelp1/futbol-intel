@@ -68,6 +68,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           FORCE_REFRESH: ${{ github.event_name == 'workflow_dispatch' && inputs.origen != 'cron' }}
           API_FOOTBALL_SEASON: '2026'
           ODDS_API_REGIONS: eu
@@ -106,6 +107,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
 
       - name: Subir página
         if: steps.run.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.origen != 'cron')

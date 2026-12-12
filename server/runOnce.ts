@@ -65,6 +65,10 @@ if (NBA_ENABLED) try {
   did.push(`NBA: error (${(e as Error).message})`);
 }
 
+// Prueba única de BSD (se retira cuando se haya revisado el resultado)
+const bsdKey = process.env.BSD_API_KEY?.trim();
+if (bsdKey) try { const m = await (await import('./bsdProbe')).bsdProbe(bsdKey); if (m) did.push(m); } catch (e) { did.push(`BSD: error (${(e as Error).message})`); }
+
 // Estado para la página (sin el registro de URLs consultadas)
 writeJsonFile('status.json', { ...buildStatus(k), running: null, fetchLog: [] });
 // Datos ya calculados para la página pública (public.json)
