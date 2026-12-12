@@ -167,10 +167,10 @@ function Profile() {
       <p className="mine-hint">Al cerrar sesión, tus apuestas se quitan de este dispositivo y siguen guardadas en tu cuenta.</p>
 
       {!esAdmin(acc) && (
-        <details className="faq">
+        <details className="faq" open>
           <summary>Escríbenos</summary>
           <div className="faq-body">
-            <p>Dudas, fallos o tu acceso: te contestamos aquí mismo. No escribas contraseñas ni datos de tu tarjeta.</p>
+            <p>Dudas, fallos o tu acceso: te contestamos aquí mismo y te avisamos por correo. No escribas contraseñas ni datos de tu tarjeta.</p>
             <Chat uid={acc.uid} correo={acc.email} yo="cliente" />
           </div>
         </details>

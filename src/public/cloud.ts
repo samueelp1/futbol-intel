@@ -246,6 +246,14 @@ async function verificar(f: FB, u: any) {
   if (!(await correoPropio({ tipo: 'VERIFY_EMAIL', token: await u.getIdToken() }))) await f.au.sendEmailVerification(u);
 }
 
+let vivoP: Promise<{ fs: any; db: any }> | null = null;
+/** Firestore completo, con escucha en directo. Pesa más que el normal: solo se descarga al abrir un chat. */
+export function fbVivo() {
+  vivoP ??= Promise.all([fb(), import(/* @vite-ignore */ `${CDN}/firebase-firestore.js`)]).then(([f, fs]) => ({ fs, db: fs.getFirestore(f.auth.app) }));
+  vivoP.catch(() => { vivoP = null; });
+  return vivoP;
+}
+
 export async function signUp(email: string, password: string) {
   const f = await fb();
   const cred = await f.au.createUserWithEmailAndPassword(f.auth, email.trim(), password);

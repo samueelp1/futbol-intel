@@ -1,6 +1,6 @@
 // Clientes de la web de pago (Cloud Firestore): altas, chat y accesos. Quién puede leer o escribir cada cosa lo
 // deciden las reglas (firestore.rules), no este archivo.
-import { fb, type Account } from './cloud';
+import { fb, fbVivo, type Account } from './cloud';
 
 /** Cuenta del administrador: la misma que en firestore.rules. Es un identificador, no una clave. */
 const ADMIN_UID = '9i9OUrh7GFXQS3Btkt7tegYiE472';
@@ -15,6 +15,7 @@ export const MAX_TEXTO = 1000;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const fecha = (x: any): Date | undefined => (x?.toDate ? x.toDate() : undefined);
 const ficha = (s: any): Ficha => { const d = s.data(); return { uid: s.id, correo: d.correo ?? '', alta: fecha(d.alta), ultimo: fecha(d.ultimo), resumen: d.resumen, de: d.de }; };
+const mensajes = (r: any): Mensaje[] => r.docs.map((s: any) => { const d = s.data(); return { id: s.id, de: d.de, texto: d.texto, fecha: fecha(d.fecha) ?? new Date() }; }).reverse();
 const acceso = (d: any): Acceso => ({ plan: String(d.plan ?? ''), desde: fecha(d.desde), hasta: d.hasta === null ? null : fecha(d.hasta) ?? new Date(0) });
 const sinPermiso = (e: unknown) => (e as { code?: string }).code === 'permission-denied';
 
@@ -54,8 +55,22 @@ export async function leerFicha(uid: string): Promise<Ficha | null> {
 export async function leerMensajes(uid: string): Promise<Mensaje[]> {
   const { fs, db } = await fb();
   const r = await fs.getDocs(fs.query(fs.collection(db, 'cuentas', uid, 'mensajes'), fs.orderBy('fecha', 'desc'), fs.limit(100)));
-  return r.docs.map((s: any) => { const d = s.data(); return { id: s.id, de: d.de, texto: d.texto, fecha: fecha(d.fecha) ?? new Date() }; }).reverse();
+  return mensajes(r);
 }
+/** Escucha en directo. `abrir` recibe Firestore y devuelve cómo dejar de escuchar; `falla` avisa de que hay que mirar cada rato. */
+function escuchar(abrir: (v: { fs: any; db: any }, error: () => void) => () => void, falla: () => void): () => void {
+  let fuera = false;
+  let parar = () => {};
+  const error = () => { if (!fuera) falla(); };
+  fbVivo().then((v) => { if (!fuera) parar = abrir(v, error); }).catch(error);
+  return () => { fuera = true; parar(); };
+}
+/** Los mensajes de una conversación, y otra vez cada vez que llega uno. */
+export const escucharMensajes = (uid: string, llega: (m: Mensaje[]) => void, falla: () => void) =>
+  escuchar(({ fs, db }, error) => fs.onSnapshot(fs.query(fs.collection(db, 'cuentas', uid, 'mensajes'), fs.orderBy('fecha', 'desc'), fs.limit(100)), (r: any) => llega(mensajes(r)), error), falla);
+/** Avisa cuando se registra o escribe alguien (solo administrador). */
+export const escucharCuentas = (cambio: () => void) =>
+  escuchar(({ fs, db }, error) => fs.onSnapshot(fs.query(fs.collection(db, 'cuentas'), fs.orderBy('ultimo', 'desc'), fs.limit(1)), cambio, error), () => {});
 export async function enviarMensaje(uid: string, correo: string, texto: string, de: Quien) {
   const t = texto.trim().slice(0, MAX_TEXTO);
   if (!t) return;

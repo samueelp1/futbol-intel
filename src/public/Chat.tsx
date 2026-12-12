@@ -1,7 +1,7 @@
 // Conversación entre un cliente y el administrador. Se usa en los dos lados: cambia quién escribe (`yo`).
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { avisarCliente } from './cloud';
-import { enviarMensaje, leerFicha, leerMensajes, MAX_TEXTO, type Mensaje, type Quien } from './clientes';
+import { enviarMensaje, escucharMensajes, leerFicha, leerMensajes, MAX_TEXTO, type Mensaje, type Quien } from './clientes';
 
 const cuando = (d: Date) => d.toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -12,9 +12,10 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
   const [err, setErr] = useState('');
   const [aviso, setAviso] = useState('');
   const visto = useRef(-1);
+  const enVivo = useRef(true);
   const caja = useRef<HTMLDivElement>(null);
 
-  // Se mira la ficha (una lectura) y solo se bajan los mensajes si hay alguno nuevo
+  // Solo si no se puede escuchar en directo: se mira la ficha (una lectura) y solo se bajan los mensajes si hay alguno nuevo
   const mirar = useCallback(async () => {
     try {
       const u = (await leerFicha(uid))?.ultimo?.getTime() ?? 0;
@@ -29,10 +30,15 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
   }, [uid]);
   useEffect(() => {
     visto.current = -1;
-    mirar();
-    const t = setInterval(() => { if (document.visibilityState === 'visible') mirar(); }, 20e3);
-    return () => clearInterval(t);
-  }, [mirar]);
+    let t = 0;
+    const parar = escucharMensajes(uid, (m) => { setList(m); setErr(''); }, () => {
+      enVivo.current = false;
+      mirar();
+      t = window.setInterval(() => { if (document.visibilityState === 'visible') mirar(); }, 10e3);
+    });
+    enVivo.current = true;
+    return () => { parar(); clearInterval(t); };
+  }, [uid, mirar]);
   useEffect(() => { if (caja.current) caja.current.scrollTop = caja.current.scrollHeight; }, [list]);
 
   const enviar = async (e: FormEvent) => {
@@ -46,7 +52,7 @@ export function Chat({ uid, correo, yo, sugerencia, onEnviado }: { uid: string; 
         setAviso('Avisándole por correo…');
         avisarCliente(uid, 'RESPUESTA').then((ok) => setAviso(ok ? '✓ Le hemos avisado por correo.' : 'Mensaje enviado, pero el aviso por correo no ha salido.'));
       }
-      await mirar();
+      if (!enVivo.current) await mirar();
       onEnviado?.();
     } catch {
       setErr('No se ha podido enviar. Vuelve a probar en un momento.');

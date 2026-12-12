@@ -5,7 +5,7 @@ import { avisoDePrueba, canalAvisos } from './avisos';
 import { clavePrivada } from './admin';
 import { Admin } from './AdminPage';
 import { Chat } from './Chat';
-import { crearClave, darAcceso, enVigor, esAdmin, leerClave, listarClientes, nuevaFecha, PLANES, quitarAcceso, type Acceso, type Ficha } from './clientes';
+import { crearClave, darAcceso, enVigor, esAdmin, escucharCuentas, leerClave, listarClientes, nuevaFecha, PLANES, quitarAcceso, type Acceso, type Ficha } from './clientes';
 import { avisarCliente, errText, useAccount } from './cloud';
 import { dataUrl } from './origen';
 import { Empty } from './ui';
@@ -46,7 +46,8 @@ function Clientes() {
   useEffect(() => {
     cargar();
     const t = setInterval(() => { if (document.visibilityState === 'visible') cargar(); }, 60e3);
-    return () => clearInterval(t);
+    const parar = escucharCuentas(cargar); // al momento cuando escribe alguien
+    return () => { clearInterval(t); parar(); };
   }, [cargar]);
 
   const pend = (f: Ficha) => f.de === 'cliente';
