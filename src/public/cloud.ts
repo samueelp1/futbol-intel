@@ -219,10 +219,28 @@ export async function fb() {
   return p;
 }
 
+// Programa de Google que envía los correos con el diseño de EquisDos (scripts/correo). Si falla, los envía Firebase.
+const CORREO_URL = 'https://script.google.com/macros/s/AKfycbxqwA6lQL1nJV4_7ylWeQkgzl3Q_e4TEU2uZRegAlJF1m0Dm28JHMF0-HAEQRhRGenUgg/exec';
+/** true si ha salido el correo con nuestro diseño; si no, hay que usar el de Firebase. */
+async function correoPropio(datos: { tipo: string; token?: string; correo?: string }): Promise<boolean> {
+  if (!CORREO_URL) return false;
+  let r: { ok?: boolean; espera?: boolean };
+  try {
+    r = await (await fetch(CORREO_URL, { method: 'POST', body: JSON.stringify(datos), signal: AbortSignal.timeout(20000) })).json();
+  } catch {
+    return false;
+  }
+  if (r.espera) throw { code: 'auth/too-many-requests' };
+  return !!r.ok;
+}
+async function verificar(f: FB, u: any) {
+  if (!(await correoPropio({ tipo: 'VERIFY_EMAIL', token: await u.getIdToken() }))) await f.au.sendEmailVerification(u);
+}
+
 export async function signUp(email: string, password: string) {
   const f = await fb();
   const cred = await f.au.createUserWithEmailAndPassword(f.auth, email.trim(), password);
-  f.au.sendEmailVerification(cred.user).catch(() => {});
+  verificar(f, cred.user).catch(() => {});
 }
 export async function signIn(email: string, password: string) {
   const f = await fb();
@@ -230,11 +248,11 @@ export async function signIn(email: string, password: string) {
 }
 export async function resetPassword(email: string) {
   const f = await fb();
-  await f.au.sendPasswordResetEmail(f.auth, email.trim());
+  if (!(await correoPropio({ tipo: 'PASSWORD_RESET', correo: email.trim() }))) await f.au.sendPasswordResetEmail(f.auth, email.trim());
 }
 export async function resendVerification() {
   const f = await fb();
-  if (f.auth.currentUser) await f.au.sendEmailVerification(f.auth.currentUser);
+  if (f.auth.currentUser) await verificar(f, f.auth.currentUser);
 }
 /** Recarga el usuario (p. ej. tras verificar el correo en otra pestaña). */
 export async function refreshUser() {
