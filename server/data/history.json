@@ -13836,5 +13836,38 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-564779|PG:LL-15190|alineaciones",
+  "key": "FD-564779|PG:LL-15190|alineaciones",
+  "createdAt": "2026-12-12T16:16:42.094Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente; Probabilidad razonable; explicación futbolística; argumentos importantes en contra; sigue teniendo sentido con la información disponible",
+  "legs": [
+   {
+    "fixtureId": "FD-564779",
+    "fixtureLabel": "Málaga CF vs FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00Z",
+    "competition": "PD",
+    "selectionId": "PG:LL-15190",
+    "group": "jugadores",
+    "marketLabel": "Goleador (en cualquier momento)",
+    "selectionLabel": "Cajuste marca",
+    "odds": 15,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.07082201665709903,
+    "modelProb": 0.20483961065670106,
+    "fairProb": 0.057971014492753624,
+    "ev": 0.0623302498564855,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 15,
+  "jointProb": 0.07082201665709903,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
