@@ -4088,7 +4088,9 @@
     "estimatedProb": 0.6211168159289621,
     "modelProb": 0.6211168159289621,
     "ev": -0.08695828058442578,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "3-3"
    }
   ],
   "totalOdds": 4.01,
