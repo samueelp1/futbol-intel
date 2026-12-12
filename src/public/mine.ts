@@ -1,4 +1,4 @@
-// «Mis apuestas»: las apuestas de la web que cada visitante marca como hechas, con su dinero y su cuota.
+// «Mi seguimiento»: las apuestas de la web que cada visitante marca como hechas, con su dinero y su cuota.
 // Se guardan en el navegador (localStorage) y, si el usuario tiene cuenta y ha entrado, también en su cuenta (cloud.ts).
 import { useEffect, useState } from 'react';
 import type { PubBet, PublicData, Result } from './data';
@@ -23,9 +23,27 @@ export interface MyBet {
   addedAt: string;
   /** Última vez que el usuario la cambió (para unir copias de varios dispositivos) */
   editedAt?: string;
+  /** Apuntada sola por el modo automático */
+  auto?: boolean;
+}
+
+/** Ajustes de «Mi seguimiento», distintos para cada usuario. */
+export interface Prefs {
+  /** Dinero con el que empieza (€) */
+  bank?: number;
+  /** Solo cuentan las apuestas desde este día (AAAA-MM-DD); las anteriores se guardan, pero no suman */
+  from?: string;
+  /** Importe habitual por tipo de apuesta (€) */
+  stakes: Record<string, number>;
+  /** Tipos que se apuntan solos y desde cuándo (fecha y hora): nunca se apuntan partidos ya empezados en ese momento */
+  follow: Record<string, string>;
+  /** Apuestas quitadas por el usuario: no se vuelven a apuntar solas ni al unir dispositivos */
+  skip: string[];
+  editedAt?: string;
 }
 
 const KEY = 'fi.misApuestas.v1';
+const PREFS = 'fi.seguimiento.v1';
 const EVT = 'fi-mis-apuestas';
 
 export const betKey = (b: { day: string; slot: string }) => `${b.day}|${b.slot}`;
@@ -48,6 +66,53 @@ export function setCloudHook(fn: ((list: MyBet[]) => void) | null) {
   cloudHook = fn;
 }
 export const readMyBets = read;
+
+// ---------- Ajustes ----------
+const dayAgo = (n: number) => new Date(Date.now() - n * 86400e3).toLocaleDateString('sv-SE');
+/** Limpia unos ajustes leídos del navegador o de la cuenta (nunca se confía en su forma). */
+export function cleanPrefs(v: unknown): Prefs {
+  const x = (v && typeof v === 'object' ? v : {}) as Partial<Prefs>;
+  const rec = <T,>(o: unknown, ok: (y: unknown) => boolean) => Object.fromEntries(Object.entries((o && typeof o === 'object' ? o : {}) as Record<string, T>).filter(([, y]) => ok(y)));
+  return {
+    ...(Number.isFinite(x.bank) && x.bank! > 0 ? { bank: x.bank } : {}),
+    ...(typeof x.from === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.from) ? { from: x.from } : {}),
+    stakes: rec<number>(x.stakes, (y) => Number.isFinite(y) && (y as number) > 0),
+    follow: rec<string>(x.follow, (y) => typeof y === 'string' && !Number.isNaN(Date.parse(y))),
+    // Las quitadas hace más de 4 meses ya no están en los datos publicados: no hace falta recordarlas
+    skip: Array.isArray(x.skip) ? x.skip.filter((k) => typeof k === 'string' && k.slice(0, 10) >= dayAgo(120)) : [],
+    ...(typeof x.editedAt === 'string' ? { editedAt: x.editedAt } : {}),
+  };
+}
+export function readPrefs(): Prefs {
+  try {
+    return cleanPrefs(JSON.parse(localStorage.getItem(PREFS) ?? '{}'));
+  } catch {
+    return cleanPrefs({});
+  }
+}
+/** Guarda los ajustes. fromCloud = true: vienen de la cuenta, no se vuelven a subir. */
+export function writePrefs(p: Prefs, fromCloud = false) {
+  try {
+    localStorage.setItem(PREFS, JSON.stringify(p));
+  } catch { /* almacenamiento bloqueado */ }
+  if (!fromCloud) cloudHook?.(read());
+  window.dispatchEvent(new Event(EVT));
+}
+/** Une los ajustes de dos dispositivos: mandan los últimos guardados; las apuestas quitadas se suman. */
+export function mergePrefs(a: Prefs, b: Prefs): Prefs {
+  const last = (b.editedAt ?? '') > (a.editedAt ?? '') ? b : a;
+  return { ...last, skip: [...new Set([...a.skip, ...b.skip])] };
+}
+export function usePrefs(): Prefs {
+  const [p, setP] = useState<Prefs>(readPrefs);
+  useEffect(() => {
+    const on = () => setP(readPrefs());
+    window.addEventListener(EVT, on);
+    window.addEventListener('storage', on);
+    return () => { window.removeEventListener(EVT, on); window.removeEventListener('storage', on); };
+  }, []);
+  return p;
+}
 /** Sustituye la lista local por la de la cuenta (sin volver a subirla). */
 export function replaceMyBets(list: MyBet[]) {
   write(list.filter(valid), true);
@@ -75,25 +140,48 @@ export function useMyBets(): MyBet[] {
   return list;
 }
 
-export function saveMyBet(bet: PubBet, stake: number, odds: number) {
-  const list = read();
+function makeMyBet(bet: PubBet, stake: number, odds: number, prev?: MyBet): MyBet {
   const key = betKey(bet);
-  const prev = list.find((m) => m.key === key);
-  const item: MyBet = {
+  return {
     key, day: bet.day, slot: bet.slot, title: bet.title,
     picks: bet.legs.length ? bet.legs.map((l) => `${l.pick} (${l.match})`).join(' + ') : prev?.picks ?? '',
     stake: Math.round(stake * 100) / 100, odds: Math.round(odds * 100) / 100,
     pubOdds: prev?.pubOdds ?? bet.odds, result: bet.result, finalOdds: bet.result === 'pendiente' ? undefined : bet.odds,
     addedAt: prev?.addedAt ?? new Date().toISOString(), editedAt: new Date().toISOString(),
   };
-  write([...list.filter((m) => m.key !== key), item]);
 }
 
-export function removeMyBet(key: string) {
-  write(read().filter((m) => m.key !== key));
+export function saveMyBet(bet: PubBet, stake: number, odds: number) {
+  const list = read();
+  const key = betKey(bet);
+  const p = readPrefs();
+  if (p.skip.includes(key)) writePrefs({ ...p, skip: p.skip.filter((k) => k !== key) }, true);
+  write([...list.filter((m) => m.key !== key), makeMyBet(bet, stake, odds, list.find((m) => m.key === key))]);
 }
-export function clearMyBets() {
-  write([]);
+
+/** Quita apuestas y lo recuerda, para que el modo automático u otro dispositivo no las vuelvan a poner. */
+function forget(keys: string[]) {
+  const p = readPrefs();
+  writePrefs({ ...p, skip: [...new Set([...p.skip, ...keys])] }, true);
+  write(read().filter((m) => !keys.includes(m.key)));
+}
+export const removeMyBet = (key: string) => forget([key]);
+export const clearMyBets = () => forget(read().map((m) => m.key));
+
+/**
+ * Modo automático: apunta las apuestas de los tipos que sigue el usuario, con su importe habitual y la cuota publicada.
+ * Solo las que aún no habían empezado cuando lo activó (nada de apuntar a toro pasado).
+ */
+export function autoTrack(data: PublicData) {
+  const p = readPrefs();
+  const list = read();
+  const add = data.bets.filter((b) => {
+    const since = p.follow[b.slot];
+    if (!since || !p.stakes[b.slot] || !b.legs.length) return false;
+    const first = Math.min(...b.legs.map((l) => new Date(l.kickoff).getTime()));
+    return first > new Date(since).getTime() && !p.skip.includes(betKey(b)) && !list.some((m) => m.key === betKey(b));
+  }).map((b) => ({ ...makeMyBet(b, p.stakes[b.slot], b.odds), auto: true }));
+  if (add.length) write([...list, ...add]);
 }
 
 /** Copia los resultados publicados a mis apuestas (así se conservan aunque la apuesta salga de los datos). */

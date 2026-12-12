@@ -1,6 +1,6 @@
-// Portada: las apuestas del día, los favoritos más claros y el resumen de ayer.
+// Portada: las apuestas del día y los favoritos más claros.
 import type { PubMatch, PublicData } from './data';
-import { dayTitle, eur, localDay, pct, time } from './format';
+import { dayTitle, localDay, pct, time } from './format';
 import { BetCard, Crest, Empty, Section } from './ui';
 
 function favOf(m: PubMatch) {
@@ -14,11 +14,6 @@ export function Today({ data }: { data: PublicData }) {
   const bets = data.bets.filter((b) => b.day === data.today);
   const single = bets.find((b) => b.kind === 'simple');
   const combos = bets.filter((b) => b.kind === 'combinada');
-  const yesterday = localDay(new Date(new Date(`${data.today}T12:00:00`).getTime() - 86400e3).toISOString());
-  // «Ayer» con lo mismo que cuenta el balance: la simple y las combinadas ≈2 y ≈5
-  const yBets = data.bets.filter((b) => b.day === yesterday && b.result !== 'pendiente' && b.counts !== false);
-  const yWon = yBets.filter((b) => b.result === 'ganada').length;
-  const yProfit = yBets.reduce((s, b) => s + b.profit, 0);
   const todayMatches = data.matches.filter((m) => localDay(m.kickoff) === data.today);
   const upcoming = data.matches.filter((m) => m.status === 'programado' && new Date(m.kickoff).getTime() > now);
   const clear = upcoming.map((m) => ({ m, f: favOf(m) })).filter((x) => x.f && x.f.p >= 0.5).sort((a, b) => b.f!.p - a.f!.p).slice(0, 4);
@@ -35,14 +30,13 @@ export function Today({ data }: { data: PublicData }) {
         <div className="hero-stats">
           <div><b>{todayMatches.length}</b><span>partidos hoy</span></div>
           <div><b>{bets.length}</b><span>apuestas del día</span></div>
-          {yBets.length > 0 && <div><b>{yWon}/{yBets.length}</b><span>acertadas ayer</span></div>}
         </div>
       </div>
 
       {bets.length === 0 ? (
         <Empty icon="⏰">
           {hour < data.pickHour
-            ? <>Las apuestas de hoy se publican a partir de las <b>{data.pickHour}:00</b>. Mientras tanto, mira los <a href="#/partidos">partidos</a> o cómo nos fue <a href="#/resultados">en días anteriores</a>.</>
+            ? <>Las apuestas de hoy se publican a partir de las <b>{data.pickHour}:00</b>. Mientras tanto, mira los <a href="#/partidos">partidos</a>.</>
             : todayMatches.length
               ? <>Estamos eligiendo las apuestas de hoy: aparecerán en la próxima actualización (en menos de 15 minutos).</>
               : <>Hoy no hay partidos de las competiciones que seguimos. Vuelve mañana.</>}
@@ -79,13 +73,6 @@ export function Today({ data }: { data: PublicData }) {
             ))}
           </div>
         </Section>
-      )}
-
-      {yBets.length > 0 && (
-        <a className="yesterday" href="#/resultados">
-          <span>Ayer acertamos <b>{yWon} de {yBets.length}</b> apuestas · balance <b className={yProfit >= 0 ? 'pos' : 'neg'}>{eur(yProfit, true)}</b> (dinero ficticio)</span>
-          <span className="more">Ver resultados →</span>
-        </a>
       )}
 
       <a className="learn-cta" href="#/aprende">

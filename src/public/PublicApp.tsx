@@ -1,21 +1,22 @@
-// Web pública: Hoy · Partidos · Resultados · Aprende. Lee public.json (ya calculado en GitHub) y se refresca sola.
+// Web pública: Hoy · Partidos · Mi seguimiento · Aprende (y Administrador, solo con su clave). Lee public.json (ya calculado en GitHub) y se refresca sola.
 import { useCallback, useEffect, useState } from 'react';
 import type { PublicData } from './data';
 import { ago } from './format';
 import { Account } from './Account';
-import { cloudEnabled, initCloud, useAccount } from './cloud';
+import { Admin, useAdminOpen } from './AdminPage';
+import { cloudEnabled, cloudPending, initCloud, useAccount } from './cloud';
 import { Learn } from './Learn';
 import { MatchDetail, Matches } from './Matches';
-import { syncMyBets } from './mine';
-import { Results } from './Results';
+import { autoTrack, syncMyBets } from './mine';
 import { Today } from './Today';
+import { Tracking } from './Tracking';
 
-type Route = { page: 'hoy' | 'partidos' | 'partido' | 'resultados' | 'aprende' | 'cuenta'; id?: string };
+type Route = { page: 'hoy' | 'partidos' | 'partido' | 'seguimiento' | 'aprende' | 'cuenta' | 'admin'; id?: string };
 function parse(): Route {
   const [p, id] = window.location.hash.replace(/^#\/?/, '').split('/');
   if (p === 'partido' && id) return { page: 'partido', id: decodeURIComponent(id) };
-  if (p === 'resultados') return { page: p, id: id === 'mias' ? 'mias' : undefined };
-  if (p === 'partidos' || p === 'aprende') return { page: p };
+  if (p === 'resultados') return { page: 'seguimiento' }; // enlaces antiguos
+  if (p === 'partidos' || p === 'aprende' || p === 'seguimiento' || p === 'admin') return { page: p };
   if (p === 'cuenta' && cloudEnabled) return { page: p };
   return { page: 'hoy' };
 }
@@ -23,9 +24,11 @@ function parse(): Route {
 const NAV: { page: Route['page']; label: string; icon: JSX.Element }[] = [
   { page: 'hoy', label: 'Hoy', icon: <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z" /></svg> },
   { page: 'partidos', label: 'Partidos', icon: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7l4 3-1.5 4.5h-5L8 10z" /></svg> },
-  { page: 'resultados', label: 'Resultados', icon: <svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8" /></svg> },
+  { page: 'seguimiento', label: 'Mi seguimiento', icon: <svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8" /></svg> },
   { page: 'aprende', label: 'Aprende', icon: <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5" /></svg> },
 ];
+
+const ADMIN_NAV: (typeof NAV)[number] = { page: 'admin', label: 'Admin', icon: <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z" /></svg> };
 
 /** Botón de cuenta en la barra superior (solo si las cuentas están activadas). */
 function AccountButton({ on }: { on: boolean }) {
@@ -44,6 +47,8 @@ export function PublicApp() {
   const [data, setData] = useState<PublicData | null>(null);
   const [error, setError] = useState(false);
   const [, tick] = useState(0);
+  const acc = useAccount();
+  const nav = useAdminOpen() ? [...NAV, ADMIN_NAV] : NAV;
 
   const load = useCallback(async () => {
     try {
@@ -51,7 +56,7 @@ export function PublicApp() {
       if (!r.ok) throw new Error(String(r.status));
       const d: PublicData = await r.json();
       setData(d);
-      syncMyBets(d); // los resultados de «Mis apuestas» se ponen solos
+      syncMyBets(d); // los resultados de «Mi seguimiento» se ponen solos
       setError(false);
     } catch {
       setError(true);
@@ -68,6 +73,10 @@ export function PublicApp() {
     return () => { clearInterval(reload); clearInterval(clock); window.removeEventListener('hashchange', onHash); };
   }, [load]);
 
+  // Modo automático: después de traer los datos de la cuenta (para no volver a poner lo quitado en otro dispositivo)
+  const pending = cloudPending(acc);
+  useEffect(() => { if (data && !pending) autoTrack(data); }, [data, pending]);
+
   const active = route.page === 'partido' ? 'partidos' : route.page;
   return (
     <div className="site">
@@ -78,7 +87,7 @@ export function PublicApp() {
             <span className="logo-txt"><b>Football Intel</b><small>Pronósticos de fútbol explicados</small></span>
           </a>
           <nav className="nav-top" aria-label="Secciones">
-            {NAV.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}</a>)}
+            {nav.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}</a>)}
           </nav>
           {cloudEnabled && <AccountButton on={route.page === 'cuenta'} />}
           <span className="age-badge" title="Solo para mayores de 18 años">+18</span>
@@ -92,7 +101,8 @@ export function PublicApp() {
           {route.page === 'hoy' && <Today data={data} />}
           {route.page === 'partidos' && <Matches data={data} />}
           {route.page === 'partido' && <MatchDetail data={data} id={route.id!} />}
-          {route.page === 'resultados' && <Results data={data} mine={route.id === 'mias'} />}
+          {route.page === 'seguimiento' && <Tracking data={data} />}
+          {route.page === 'admin' && <Admin version={data.generatedAt} />}
           {route.page === 'aprende' && <Learn data={data} />}
           {route.page === 'cuenta' && <Account />}
           <p className="updated">Datos actualizados {ago(data.generatedAt)} · se renuevan cada 15 minutos.</p>
@@ -106,10 +116,10 @@ export function PublicApp() {
         </div>
       </footer>
 
-      <nav className="nav-bottom" aria-label="Secciones">
-        {NAV.map((n) => (
+      <nav className="nav-bottom" aria-label="Secciones" style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}>
+        {nav.map((n) => (
           <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>
-            {n.icon}<span>{n.label}</span>
+            {n.icon}<span>{n.page === 'seguimiento' ? 'Seguimiento' : n.label}</span>
           </a>
         ))}
       </nav>

@@ -58,18 +58,32 @@ export interface PubLeg {
 export interface PubBet {
   day: string;
   slot: string;
-  /** ¿Cuenta en el balance del seguimiento? (solo la simple y las combinadas ≈2 y ≈5) */
-  counts?: boolean;
   title: string;
   kind: 'simple' | 'combinada';
   tier: Tier;
-  stake: number;
   odds: number;
   prob: number;
   result: Result;
-  profit: number;
   why?: string;
   legs: PubLeg[];
+}
+
+/** Apuesta con el dinero del seguimiento de la web: solo va en admin.json, cifrado. */
+export interface AdminBet extends PubBet {
+  stake: number;
+  profit: number;
+  /** ¿Cuenta en el balance por defecto? (la simple y las combinadas ≈2 y ≈5) */
+  counts: boolean;
+}
+
+/** Seguimiento de la web, solo para el administrador (admin.json va cifrado; ver admin.ts). */
+export interface AdminData {
+  generatedAt: string;
+  today: string;
+  /** Día en que empezó (o se reinició) el seguimiento */
+  trackingSince: string;
+  stakes: { simple: number; combo: number };
+  bets: AdminBet[];
 }
 
 export interface PublicData {
@@ -77,11 +91,8 @@ export interface PublicData {
   today: string;
   /** Hora local a partir de la cual se eligen las apuestas del día */
   pickHour: number;
-  /** Día en que empezó (o se reinició) el seguimiento */
-  trackingSince?: string;
-  stakes: { simple: number; combo: number };
   matches: PubMatch[];
-  /** Todas las apuestas de la cartera diaria (las de hoy incluidas), de la más reciente a la más antigua */
+  /** Apuestas de hoy y de los últimos días con su resultado (para cerrar las que cada usuario ha apuntado), sin dinero ni balance */
   bets: PubBet[];
   /** Huecos de hoy sin apuesta y por qué */
   missingToday: { title: string; why: string }[];

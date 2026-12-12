@@ -1,4 +1,4 @@
-// Cuentas con correo y contraseña (Firebase Authentication) y copia de «Mis apuestas» en la cuenta (Cloud Firestore).
+// Cuentas con correo y contraseña (Firebase Authentication) y copia de «Mi seguimiento» en la cuenta (Cloud Firestore).
 // - Firebase se descarga del CDN oficial de Google SOLO cuando hace falta (al abrir «Mi cuenta» o si ya se había
 //   entrado en este dispositivo): quien solo mira los pronósticos no descarga nada extra.
 // - La configuración web de Firebase llega al compilar (VITE_FIREBASE_CONFIG, secreto FIREBASE_WEB_CONFIG en GitHub).
@@ -6,7 +6,7 @@
 //   reglas de seguridad (firestore.rules): cada usuario solo puede leer y escribir su propio documento.
 // - Si no hay configuración, la web funciona igual que antes (solo en el navegador) y no se muestra nada de cuentas.
 import { useEffect, useState } from 'react';
-import { readMyBets, replaceMyBets, setCloudHook, type MyBet } from './mine';
+import { cleanPrefs, mergePrefs, readMyBets, readPrefs, replaceMyBets, setCloudHook, writePrefs, type MyBet, type Prefs } from './mine';
 
 const VERSION = '13.4.0';
 const CDN = `https://www.gstatic.com/firebasejs/${VERSION}`;
@@ -24,6 +24,14 @@ function parseCfg(raw: string | undefined): Cfg | null {
 }
 const cfg = parseCfg(import.meta.env.VITE_FIREBASE_CONFIG as string | undefined);
 export const cloudEnabled = !!cfg;
+/** ¿Este dispositivo tiene una sesión iniciada que aún no ha terminado de traer los datos de la cuenta? */
+export const cloudPending = (a: Account) => {
+  try {
+    return cloudEnabled && !!localStorage.getItem(FLAG) && !(a.status === 'in' && !a.syncing && !a.error);
+  } catch {
+    return false;
+  }
+};
 
 export type Account =
   | { status: 'off' } // sin cuentas (no configurado) o aún sin cargar
@@ -111,10 +119,18 @@ function merge(a: MyBet[], b: MyBet[]): MyBet[] {
   return [...m.values()];
 }
 
-async function fetchRemote(fb: FB, uid: string): Promise<MyBet[]> {
+async function fetchRemote(fb: FB, uid: string): Promise<{ list: MyBet[]; prefs?: Prefs }> {
   const snap = await fb.fs.getDoc(docRef(fb, uid));
   const v = snap.exists() ? snap.data() : null;
-  return Array.isArray(v?.apuestas) ? (v.apuestas as MyBet[]) : [];
+  return { list: Array.isArray(v?.apuestas) ? (v.apuestas as MyBet[]) : [], prefs: v?.ajustes ? cleanPrefs(v.ajustes) : undefined };
+}
+/** Ajustes de este dispositivo y de la cuenta, unidos; y la lista sin las apuestas que el usuario quitó. */
+function applyPrefs(remote: Prefs | undefined, list: MyBet[]): MyBet[] {
+  const p = remote ? mergePrefs(readPrefs(), remote) : readPrefs();
+  // Con cambios locales sin subir, lo que hay en este dispositivo manda sobre las «quitadas» de la cuenta
+  if (localStorage.getItem(DIRTY) === '1') { const mine = new Set(readMyBets().map((m) => m.key)); p.skip = p.skip.filter((k) => !mine.has(k)); }
+  if (remote) writePrefs(p, true);
+  return list.filter((m) => !p.skip.includes(m.key));
 }
 
 async function push(fb: FB, list: MyBet[]) {
@@ -123,7 +139,14 @@ async function push(fb: FB, list: MyBet[]) {
   try {
     setIn({ syncing: true });
     // Firestore no admite «undefined»: se limpia la lista con JSON
-    await fb.fs.setDoc(docRef(fb, uid), { apuestas: JSON.parse(JSON.stringify(list)), actualizado: new Date().toISOString() });
+    const doc = { apuestas: JSON.parse(JSON.stringify(list)), actualizado: new Date().toISOString() };
+    try {
+      await fb.fs.setDoc(docRef(fb, uid), { ...doc, ajustes: JSON.parse(JSON.stringify(readPrefs())) });
+    } catch (e) {
+      // Reglas de Firestore antiguas (sin «ajustes»): las apuestas se guardan igual; los ajustes, solo en este dispositivo
+      if ((e as { code?: string }).code !== 'permission-denied') throw e;
+      await fb.fs.setDoc(docRef(fb, uid), doc);
+    }
     localStorage.removeItem(DIRTY);
     setIn({ syncing: false, lastSync: new Date().toISOString(), error: undefined });
   } catch {
@@ -146,12 +169,12 @@ async function firstSync(fb: FB, uid: string) {
     const dirty = localStorage.getItem(DIRTY) === '1';
     localStorage.setItem(FLAG, uid);
     if (!known || dirty) {
-      const all = merge(remote, local);
+      const all = applyPrefs(remote.prefs, merge(remote.list, local));
       replaceMyBets(all);
-      if (all.length !== remote.length || dirty || JSON.stringify(all) !== JSON.stringify(remote)) await push(fb, all);
+      if (dirty || JSON.stringify(all) !== JSON.stringify(remote.list) || (readPrefs().editedAt ?? '') !== (remote.prefs?.editedAt ?? '')) await push(fb, all);
       else setIn({ syncing: false, lastSync: new Date().toISOString() });
     } else {
-      replaceMyBets(remote); // en este dispositivo ya se había entrado: manda la cuenta
+      replaceMyBets(applyPrefs(remote.prefs, remote.list)); // en este dispositivo ya se había entrado: manda la cuenta
       setIn({ syncing: false, lastSync: new Date().toISOString() });
     }
   } catch {
@@ -162,7 +185,8 @@ async function firstSync(fb: FB, uid: string) {
 async function pull(fb: FB, uid: string) {
   if (!uid || localStorage.getItem(DIRTY) === '1') return;
   try {
-    replaceMyBets(await fetchRemote(fb, uid));
+    const remote = await fetchRemote(fb, uid);
+    replaceMyBets(applyPrefs(remote.prefs, remote.list));
     setIn({ lastSync: new Date().toISOString(), error: undefined });
   } catch { /* se reintenta en la próxima visita */ }
 }
@@ -228,6 +252,7 @@ export async function signOut() {
   await f.au.signOut(f.auth);
   localStorage.removeItem(FLAG);
   localStorage.removeItem(DIRTY);
+  writePrefs(cleanPrefs({}), true);
   replaceMyBets([]);
 }
 
@@ -251,5 +276,6 @@ export async function deleteAccount(password: string) {
   }
   localStorage.removeItem(FLAG);
   localStorage.removeItem(DIRTY);
+  writePrefs(cleanPrefs({}), true);
   replaceMyBets([]);
 }

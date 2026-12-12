@@ -99,6 +99,8 @@ jobs:
           VITE_AUTO: '1'
           # Cuentas de usuario (Firebase): configuración web PÚBLICA por diseño (va dentro de la página); si falta, la web va sin cuentas
           VITE_FIREBASE_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+          # Clave del administrador: cifra el seguimiento de la web (admin.json). Sin ella, ese archivo no se publica
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

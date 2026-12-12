@@ -385,3 +385,19 @@ a.btn-s { display: inline-block; }
 .faq-body b { color: var(--text); }
 .faq-body ul { margin: 0 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 .responsible { border-left: 4px solid var(--bad); }
+
+/* ---------- Mi seguimiento: personalizar · Administrador ---------- */
+.prefs-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prefs-top .field, .prefs-top input { min-width: 0; width: 100%; box-sizing: border-box; }
+.prefs-rows { display: flex; flex-direction: column; }
+.prefs-row { display: grid; grid-template-columns: 1fr 104px 92px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.prefs-row .inp { width: 100%; box-sizing: border-box; }
+.prefs-row .inp input { min-width: 0; width: 100%; }
+.prefs-row > input[type=checkbox] { width: 22px; height: 22px; justify-self: center; accent-color: var(--brand); }
+.prefs-head { border-top: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.prefs-head span:last-child { text-align: center; }
+.prefs-bar { margin-bottom: 4px; }
+.admin-view { margin-top: 14px; }
+.admin-view summary { cursor: pointer; }
+.admin-view .prefs-top { margin: 14px 0 8px; }
+.dwhy { padding: 0 16px 12px; margin: 0; }

@@ -25,7 +25,7 @@ const publicSite = process.env.VITE_AUTO === '1';
 const icon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d63"/><stop offset="1" stop-color="#2f6fec"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><text x="32" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">FI</text></svg>')}`;
 const head = publicSite
   ? `<title>Football Intel · Pronósticos de fútbol explicados</title>
-<meta name="description" content="Pronósticos de fútbol con probabilidades reales y explicados en lenguaje sencillo: la apuesta del día, combinadas, partidos y resultados sin trampa. +18, juega con responsabilidad.">
+<meta name="description" content="Pronósticos de fútbol con probabilidades reales y explicados en lenguaje sencillo: la apuesta del día, combinadas, partidos y tu propio seguimiento. +18, juega con responsabilidad.">
 <meta name="theme-color" content="#0f9d63">
 <link rel="icon" href="${icon}">`
   : '<title>Football Betting Intelligence</title>';
@@ -85,8 +85,27 @@ if (!nba) fs.rmSync(path.join(out, 'nba.json'), { force: true }); // no dejar un
 // publicando porque el ordenador la baja con «Abrir Football Intel.bat».
 const pub = readFile('public.json', null);
 if (publicSite && !pub) throw new Error('Falta server/data/public.json: ejecuta «npm.cmd run public:data» antes de publicar la web pública.');
-const files = { 'snapshot.json': snapshot, 'changes.json': changes, 'history.json': history, 'status.json': status, ...(pub ? { 'public.json': pub } : {}), ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
+// El historial con importes y balance NO va en la web pública (decisión del usuario): solo en la copia privada
+const files = { 'snapshot.json': snapshot, 'changes.json': changes, ...(publicSite ? {} : { 'history.json': history }), 'status.json': status, ...(pub ? { 'public.json': pub } : {}), ...(nba && !nba.error ? { 'nba.json': nba } : {}) };
+if (publicSite) fs.rmSync(path.join(out, 'history.json'), { force: true });
 for (const [n, d] of Object.entries(files)) fs.writeFileSync(path.join(out, n), JSON.stringify(d));
+
+// Zona de administrador: seguimiento de la web cifrado (AES-256-GCM; clave derivada de ADMIN_KEY con PBKDF2).
+// Los parámetros tienen que coincidir con src/public/admin.ts, que lo descifra en el navegador.
+fs.rmSync(path.join(out, 'admin.json'), { force: true });
+const adminKey = (process.env.ADMIN_KEY ?? '').trim();
+const admin = publicSite ? readFile('admin.json', null) : null;
+if (admin && adminKey.length >= 14) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(adminKey), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('football-intel/admin/v1'), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(admin))));
+  fs.writeFileSync(path.join(out, 'admin.json'), JSON.stringify({ v: 1, iv: Buffer.from(iv).toString('base64'), data: Buffer.from(data).toString('base64') }));
+  console.log('Zona de administrador: cifrada.');
+} else if (publicSite) {
+  console.log(adminKey ? 'Zona de administrador: ADMIN_KEY tiene menos de 14 caracteres, no se publica.' : 'Zona de administrador: sin ADMIN_KEY, no se publica.');
+}
 
 // ---------- 3) Control de secretos ----------
 const env = fs.existsSync(path.join(root, '.env')) ? fs.readFileSync(path.join(root, '.env'), 'utf8') : '';

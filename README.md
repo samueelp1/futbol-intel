@@ -143,6 +143,13 @@ Esa configuración **no es secreta** (Firebase la diseña para ir dentro de la p
 reglas de `firestore.rules`: cada usuario solo puede leer y escribir su propio documento. Firebase se descarga del CDN
 de Google solo cuando alguien abre «Mi cuenta» o ya había entrado.
 
+## Seguimiento: cada usuario el suyo, y el de la web solo para el administrador
+
+- **Mi seguimiento** (`src/public/Tracking.tsx`, `mine.ts`): cada visitante apunta lo que hace él. Puede poner su dinero inicial, importes por tipo, desde qué día cuenta y qué tipos se apuntan solos (solo los que no habían empezado al activarlo). Se guarda en el navegador y, con cuenta, en su documento de Firestore (`apuestas` y `ajustes`). Si en Firebase siguen las reglas antiguas, las apuestas se guardan igual y los ajustes se quedan en el dispositivo.
+- **Administrador** (`#/admin`, `AdminPage.tsx`, `admin.ts`): seguimiento completo de la web. `export-static.mjs` publica `admin.json` cifrado (AES-256-GCM, PBKDF2 con 600.000 iteraciones) con el secreto `ADMIN_KEY` (mínimo 14 caracteres). Sin ese secreto no se publica. La clave se escribe una vez por dispositivo.
+- `public.json` no lleva importes ni balance, y la web pública ya no incluye `history.json`. Sí lleva el resultado de las apuestas de los últimos 90 días: hace falta para cerrar las que ha apuntado cada usuario.
+- **Límite:** este repositorio es público y guarda `server/data/history.json` sin cifrar, porque el robot lo necesita entre ejecuciones.
+
 ## Copia privada para el móvil (solo lectura)
 
 `npm.cmd run publish:static` genera en `publish/` una copia de solo lectura con los datos de la última actualización del servidor: la app entera en una página, más `snapshot.json`, `changes.json`, `history.json` y `status.json`. El script aborta si encuentra cualquier clave del `.env` en los archivos. Esa carpeta se publica como Artifact privado de claude.ai (solo visible con tu cuenta). La copia no se conecta a las APIs: para refrescarla, vuelve a generarla y publícala en el mismo enlace.

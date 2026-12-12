@@ -17,7 +17,7 @@ export function Account() {
     <>
       <div className="page-head">
         <h1>Mi cuenta</h1>
-        <p className="sec-sub">Con una cuenta gratuita, tus apuestas apuntadas en <a href="#/resultados/mias">Mis apuestas</a> se guardan en la nube: no se pierden si borras el navegador y las ves en el móvil y en el ordenador.</p>
+        <p className="sec-sub">Con una cuenta gratuita, tus apuestas apuntadas en <a href="#/seguimiento">Mi seguimiento</a> se guardan en la nube: no se pierden si borras el navegador y las ves en el móvil y en el ordenador.</p>
       </div>
       {(acc.status === 'off' || acc.status === 'loading') && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div>}
       {acc.status === 'out' && <SignForms />}
@@ -153,7 +153,7 @@ function Profile() {
       )}
 
       <div className="acct-actions">
-        <a className="btn-s primary" href="#/resultados/mias">Ver mis apuestas</a>
+        <a className="btn-s primary" href="#/seguimiento">Ver mi seguimiento</a>
         <button type="button" className="btn-s" onClick={async () => { try { await resetPassword(acc.email); setSent('Te hemos enviado un enlace para cambiar la contraseña.'); } catch (x) { setSent(errText(x)); } }}>Cambiar contraseña</button>
         <button type="button" className="btn-s" onClick={() => signOut().catch(() => {})}>Cerrar sesión</button>
       </div>
@@ -163,7 +163,7 @@ function Profile() {
       <details className="faq danger-zone" open={del} onToggle={(e) => setDel((e.target as HTMLDetailsElement).open)}>
         <summary>Borrar mi cuenta</summary>
         <form className="faq-body auth-form" onSubmit={doDelete}>
-          <p>Se borran tu cuenta y todas tus apuestas apuntadas, de la nube y de este dispositivo. <b>No se puede deshacer.</b> Si quieres conservarlas, descarga antes una copia en <a href="#/resultados/mias">Mis apuestas</a>.</p>
+          <p>Se borran tu cuenta y todas tus apuestas apuntadas, de la nube y de este dispositivo. <b>No se puede deshacer.</b> Si quieres conservarlas, descarga antes una copia en <a href="#/seguimiento">Mi seguimiento</a>.</p>
           <Field label="Escribe tu contraseña para confirmar">
             <input type="password" autoComplete="current-password" required value={pass} onChange={(e) => setPass(e.target.value)} />
           </Field>
@@ -181,12 +181,12 @@ function Privacy() {
       <summary>Qué datos se guardan y para qué</summary>
       <div className="faq-body">
         <ul>
-          <li><b>Qué guardamos:</b> tu correo, tu contraseña (cifrada; nadie puede verla, ni siquiera nosotros) y las apuestas que tú apuntas en «Mis apuestas» (qué apuesta, cuánto pusiste y a qué cuota).</li>
+          <li><b>Qué guardamos:</b> tu correo, tu contraseña (cifrada; nadie puede verla, ni siquiera nosotros) y las apuestas que tú apuntas en «Mi seguimiento» (qué apuesta, cuánto pusiste y a qué cuota), con tus ajustes (dinero inicial, importes y qué se apunta solo).</li>
           <li><b>Para qué:</b> solo para que puedas entrar y ver tus apuestas en cualquier dispositivo. No enviamos publicidad, no vendemos ni compartimos tus datos y no los usamos para nada más.</li>
           <li><b>Dónde:</b> en Firebase, el servicio de cuentas y base de datos de Google, que actúa como proveedor. Solo tú puedes leer tus apuestas.</li>
           <li><b>Correos:</b> solo los necesarios para la cuenta: confirmar tu dirección y cambiar la contraseña.</li>
           <li><b>Cuánto tiempo:</b> mientras tengas la cuenta. Puedes borrarla con todos sus datos cuando quieras desde esta misma página.</li>
-          <li><b>Sin cuenta</b> también puedes usar «Mis apuestas»: entonces se guardan solo en tu navegador y no salen de él.</li>
+          <li><b>Sin cuenta</b> también puedes usar «Mi seguimiento»: entonces se guardan solo en tu navegador y no salen de él.</li>
         </ul>
       </div>
     </details>

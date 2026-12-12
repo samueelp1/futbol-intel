@@ -7,7 +7,9 @@ service cloud.firestore {
     match /usuarios/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['apuestas', 'actualizado'])
+        && request.resource.data.keys().hasOnly(['apuestas', 'actualizado', 'ajustes'])
+        && request.resource.data.get('ajustes', {}) is map
+        && request.resource.data.get('ajustes', {}).size() <= 10
         && request.resource.data.apuestas is list
         && request.resource.data.apuestas.size() <= 5000
         && request.resource.data.actualizado is string;

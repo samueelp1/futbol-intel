@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Form, Outcome, PubBet, PubTeam, Result, Tier } from './data';
 import { eur, initials, odds, oneIn, pct, time } from './format';
-import { betKey, myProfit, parseNum, removeMyBet, saveMyBet, useMyBets } from './mine';
+import { betKey, myProfit, parseNum, readPrefs, removeMyBet, saveMyBet, useMyBets } from './mine';
 
 export function Crest({ team, size = 28 }: { team: PubTeam; size?: number }) {
   const [broken, setBroken] = useState(false);
@@ -39,7 +39,7 @@ export function ProbBar({ probs, fav, labels }: { probs: Record<Outcome, number>
 export const TIER: Record<Tier, { text: string; cls: string; help: string }> = {
   normal: { text: 'Selección fuerte', cls: 'chip-good', help: 'Pasa todos nuestros filtros de calidad y valor.' },
   sensata: { text: 'Selección razonable', cls: 'chip-mid', help: 'Favoritos en los que las casas y nuestro modelo coinciden, aunque no tienen valor añadido.' },
-  forzada: { text: 'Confianza baja', cls: 'chip-low', help: 'Ninguna opción pasaba todos los filtros hoy; publicamos la más probable igualmente para mantener el seguimiento.' },
+  forzada: { text: 'Confianza baja', cls: 'chip-low', help: 'Ninguna opción pasaba todos los filtros hoy; publicamos la más probable igualmente.' },
 };
 
 export function ResultMark({ r }: { r?: Result }) {
@@ -62,7 +62,7 @@ export function ProbMeter({ p }: { p: number }) {
 export const hasEst = (b: PubBet) => b.legs.some((l) => l.est);
 const EST_HELP = 'Cuota aproximada: Winamax no la publica en nuestras fuentes; la calculamos con nuestra probabilidad y el margen habitual de la casa. Compruébala antes de apostar.';
 
-export function BetCard({ bet, big = false, showStake = true }: { bet: PubBet; big?: boolean; showStake?: boolean }) {
+export function BetCard({ bet, big = false }: { bet: PubBet; big?: boolean }) {
   const t = TIER[bet.tier];
   const settled = bet.result !== 'pendiente';
   const est = hasEst(bet);
@@ -94,13 +94,8 @@ export function BetCard({ bet, big = false, showStake = true }: { bet: PubBet; b
           <ProbMeter p={bet.prob} />
           <span>Probabilidad estimada <b>{pct(bet.prob)}</b> · acierta {oneIn(bet.prob)}</span>
         </div>
-        {showStake && (
-          <div className="bet-stake">
-            {settled ? <>
-              <span className={`res res-${bet.result}`}>{bet.result === 'ganada' ? 'Acertada' : bet.result === 'perdida' ? 'Fallada' : 'Nula'}</span>
-              <span className={bet.profit > 0 ? 'pos' : bet.profit < 0 ? 'neg' : ''}>{bet.profit > 0 ? '+' : ''}{bet.profit.toFixed(2).replace('.', ',')} €</span>
-            </> : <span className="muted">{bet.counts === false ? 'Fuera del balance de la web (solo cuentan la simple, la ≈2 y la ≈5)' : `Seguimiento de la web: ${bet.stake} € ficticios`}</span>}
-          </div>
+        {settled && (
+          <div className="bet-stake"><span className={`res res-${bet.result}`}>{bet.result === 'ganada' ? 'Acertada' : bet.result === 'perdida' ? 'Fallada' : 'Nula'}</span></div>
         )}
         {est && !settled && <p className="est-note">≈ Cuota aproximada: compruébala en Winamax antes de apostar.</p>}
         <MineControl bet={bet} />
@@ -125,7 +120,7 @@ export function Empty({ icon, children }: { icon: string; children: ReactNode })
   return <div className="empty"><span className="empty-ico" aria-hidden="true">{icon}</span><div>{children}</div></div>;
 }
 
-/** «La he apostado»: apunta una apuesta de la web en «Mis apuestas» con el dinero y la cuota del usuario. */
+/** «La he apostado»: apunta una apuesta de la web en «Mi seguimiento» con el dinero y la cuota del usuario. */
 export function MineControl({ bet, compact = false }: { bet: PubBet; compact?: boolean }) {
   const mine = useMyBets().find((m) => m.key === betKey(bet));
   const [open, setOpen] = useState(false);
@@ -134,7 +129,7 @@ export function MineControl({ bet, compact = false }: { bet: PubBet; compact?: b
   const [err, setErr] = useState('');
 
   const start = () => {
-    setStake(mine ? String(mine.stake).replace('.', ',') : '');
+    setStake(String(mine?.stake ?? readPrefs().stakes[bet.slot] ?? '').replace('.', ','));
     setOdd(odds(mine ? mine.odds : bet.odds));
     setErr('');
     setOpen(true);

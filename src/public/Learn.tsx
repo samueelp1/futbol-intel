@@ -53,23 +53,20 @@ export function Learn({ data }: { data: PublicData }) {
         <ul>
           <li><b>La apuesta del día:</b> una simple con cuota entre 1,50 y 1,90, la más probable que encontramos.</li>
           <li><b>Las combinadas:</b> una para cada cuota objetivo (≈2, 5, 10, 20 y 40), buscando la combinación más probable. Cuanto más alta la cuota, más selecciones (de 2-3 en la de ≈2 hasta 10 en la de ≈40), cada una con cuota de 2,50 como mucho y al menos un 45 % de probabilidad. Sin empates, mezclando resultado, goles, ambos marcan y córneres, y sin repetir siempre las mismas selecciones.</li>
-          <li><b>El balance de la web</b> solo cuenta la simple ({data.stakes.simple} €) y las combinadas ≈2 y ≈5 ({data.stakes.combo} € cada una). Las de ≈10, ≈20 y ≈40 se publican y se cierran igual, pero quedan fuera del balance: son apuestas de mucho riesgo.</li>
         </ul>
-        <p>Cada apuesta lleva una etiqueta: <b>selección fuerte</b> (pasa todos los filtros), <b>razonable</b> (favoritos sensatos) o <b>confianza baja</b> (ese día no había nada mejor, la publicamos igualmente para que el seguimiento sea completo).</p>
+        <p>Cada apuesta lleva una etiqueta: <b>selección fuerte</b> (pasa todos los filtros), <b>razonable</b> (favoritos sensatos) o <b>confianza baja</b> (ese día no había nada mejor, la publicamos igualmente).</p>
       </Q>
       <Q q="¿Qué es el «Elo propio»?">
         <p>Una puntuación de la fuerza de cada club que calculamos nosotros con los resultados: ganar sube puntos y perder los baja, más cuanto más fuerte sea el rival y más amplia la diferencia de goles. Partimos de tres temporadas de resultados de 14 ligas europeas y lo actualizamos cada día con los resultados nuevos, también de ligas como la croata, la checa o la húngara.</p>
         <p>Sirve sobre todo para comparar equipos de ligas distintas en Champions y Europa League. En los partidos de liga pesa poco (un 25 %), porque ahí manda la forma reciente; en los europeos, la mitad. Si de un equipo no tenemos forma reciente, el partido se calcula solo con el Elo y se marca como menos fiable: esas selecciones solo entran en combinadas forzadas. El nivel de partida de cada liga es un supuesto (orientado por el ranking UEFA) que se va corrigiendo con los partidos europeos.</p>
       </Q>
       <Q q="¿Qué significa una cuota con «≈»?">
-        <p>Que es <b>aproximada</b>. De Winamax solo recibimos las cuotas de resultado (1X2). Para ambos marcan, más/menos goles, goles de un equipo y córneres calculamos la cuota con nuestra probabilidad y el margen habitual de la casa en ese mercado.</p>
-        <p>La cuota real puede ser algo distinta: <b>compruébala siempre en tu casa antes de apostar</b>. En «Mis apuestas» puedes apuntar la cuota que te hayan dado de verdad. En el seguimiento de la web, las apuestas con cuotas aproximadas tienen también un balance aproximado.</p>
-      </Q>
-      <Q q="¿Por qué enseñáis también las que falláis?">
-        <p>Porque es la única forma honesta de saber si los pronósticos sirven. En <a href="#/resultados">Resultados</a> están todas las apuestas publicadas, con su resultado y el balance con dinero ficticio. No borramos nada.</p>
+        <p>Que es <b>aproximada</b>. Usamos la cuota real de Winamax siempre que la recibimos. Cuando falta (pasa sobre todo en los córneres), la calculamos con nuestra probabilidad y el margen habitual de la casa en ese mercado.</p>
+        <p>La cuota real puede ser algo distinta: <b>compruébala siempre en tu casa antes de apostar</b>. En «Mi seguimiento» puedes apuntar la cuota que te hayan dado de verdad.</p>
       </Q>
       <Q q="¿Cómo llevo la cuenta de lo que yo he apostado?">
-        <p>Cuando hagas una de nuestras apuestas, pulsa <b>«＋ La he apostado»</b> en su tarjeta y escribe cuánto has puesto y la cuota que te dio tu casa. En <a href="#/resultados/mias">Resultados → Mis apuestas</a> verás tu balance real, tus aciertos y lo que tienes en juego. Los resultados se ponen solos al acabar los partidos.</p>
+        <p>Cuando hagas una de nuestras apuestas, pulsa <b>«＋ La he apostado»</b> en su tarjeta y escribe cuánto has puesto y la cuota que te dio tu casa. En <a href="#/seguimiento">Mi seguimiento</a> verás tu balance real, tus aciertos y lo que tienes en juego. Los resultados se ponen solos al acabar los partidos.</p>
+        <p>Pulsa <b>Personalizar</b> para poner tu dinero inicial, cuánto apuestas en cada tipo y desde qué día cuenta. También puedes hacer que los tipos que sigues <b>se apunten solos</b> cuando entras en la web; si algún día no haces una, quítala.</p>
         {cloudEnabled
           ? <p>Sin cuenta, se guardan <b>solo en tu navegador</b>. Si <a href="#/cuenta">creas una cuenta gratis</a> (correo y contraseña), se guardan también en la nube: no se pierden y las ves en el móvil y en el ordenador. Solo tú puedes verlas.</p>
           : <p>Esos datos se guardan <b>solo en tu navegador</b>: no se envían a ningún sitio. Si cambias de móvil o borras los datos del navegador, se pierden, así que descarga una copia de vez en cuando (y la restauras en el otro dispositivo).</p>}
