@@ -48,5 +48,10 @@
    "arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 11 selecciones con sentido de este día no se alcanza una cuota cercana a 20 sin forzar selecciones.",
    "muy_arriesgada": "Solo 0 selección(es) superan el control de calidad para el modo «probabilidad» este día en el rango de cuota de esta combinada. Tampoco hay selecciones «con sentido» suficientes (favoritos en los que modelo y mercado coinciden): Con las 12 selecciones con sentido de este día no se alcanza una cuota cercana a 40 sin forzar selecciones."
   }
+ },
+ "2026-12-12": {
+  "lockedAt": "2026-12-12T08:31:32.241Z",
+  "picks": 6,
+  "missing": {}
  }
 }
