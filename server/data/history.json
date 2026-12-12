@@ -13764,5 +13764,71 @@
   "stake": 1,
   "demo": false,
   "result": "pendiente"
+ },
+ {
+  "id": "FD-558492|PG:SA-f85cb815ee9642e5a264ae703cb87da8|alineaciones",
+  "key": "FD-558492|PG:SA-f85cb815ee9642e5a264ae703cb87da8|alineaciones",
+  "createdAt": "2026-12-12T15:46:23.985Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558492",
+    "fixtureLabel": "US Lecce vs US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "PG:SA-f85cb815ee9642e5a264ae703cb87da8",
+    "group": "jugadores",
+    "marketLabel": "Goleador (en cualquier momento)",
+    "selectionLabel": "Jamil Siebert marca",
+    "odds": 12,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.08873302249086631,
+    "modelProb": 0.23515631186518493,
+    "fairProb": 0.07246376811594203,
+    "ev": 0.06479626989039566,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 12,
+  "jointProb": 0.08873302249086631,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-558492|PG:SA-585e8188ab1f452eb0225212825c051a|alineaciones",
+  "key": "FD-558492|PG:SA-585e8188ab1f452eb0225212825c051a|alineaciones",
+  "createdAt": "2026-12-12T15:46:23.985Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Probabilidad razonable; explicación futbolística; argumentos importantes en contra",
+  "legs": [
+   {
+    "fixtureId": "FD-558492",
+    "fixtureLabel": "US Lecce vs US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00Z",
+    "competition": "SA",
+    "selectionId": "PG:SA-585e8188ab1f452eb0225212825c051a",
+    "group": "jugadores",
+    "marketLabel": "Goleador (en cualquier momento)",
+    "selectionLabel": "Lassana Coulibaly marca",
+    "odds": 7,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.1508239468655772,
+    "modelProb": 0.3902270462955235,
+    "fairProb": 0.12422360248447205,
+    "ev": 0.05576762805904045,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 7,
+  "jointProb": 0.1508239468655772,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
  }
 ]
