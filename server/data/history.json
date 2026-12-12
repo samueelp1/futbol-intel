@@ -3982,7 +3982,9 @@
     "modelProb": 0.903356694927045,
     "fairProb": 0.8045604815366615,
     "ev": -0.02283085000541407,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "ganada",
+    "score": "0-0"
    },
    {
     "fixtureId": "FD-559599",
@@ -4146,7 +4148,9 @@
     "modelProb": 0.8501279013394557,
     "fairProb": 0.6551639588124913,
     "ev": -0.012468162225726664,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-0"
    },
    {
     "fixtureId": "FD-558492",
@@ -4321,7 +4325,9 @@
     "modelProb": 0.6463659631804023,
     "fairProb": 0.5135051864023825,
     "ev": 0.009539489510494992,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "nula",
+    "score": "0-0"
    }
   ],
   "totalOdds": 17.1,
