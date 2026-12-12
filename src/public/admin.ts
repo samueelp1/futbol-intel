@@ -1,6 +1,7 @@
 // Zona de administrador: el seguimiento de la web (importes y balance) se publica en admin.json CIFRADO con una clave
 // que solo conoce el administrador (secreto ADMIN_KEY en GitHub). Aquí se descifra en su navegador.
 // Los parámetros tienen que coincidir con scripts/export-static.mjs.
+import { dataUrl } from './origen';
 import type { AdminData } from './data';
 
 const STORE = 'fi.admin';
@@ -24,7 +25,7 @@ async function derive(password: string): Promise<string> {
 async function load(key: string): Promise<AdminData> {
   let file: { iv: string; data: string };
   try {
-    const r = await fetch(`./admin.json?v=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+    const r = await fetch(dataUrl('admin.json'), { cache: 'no-store' });
     if (r.status === 404) throw new Error('sin-configurar');
     if (!r.ok) throw new Error('red');
     file = await r.json();

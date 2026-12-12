@@ -2,6 +2,9 @@ node_modules
 dist
 dist-static
 publish
+web-firebase
+.firebase
+firebase-debug.log
 # Claves: NUNCA al repositorio (en GitHub van en los secretos cifrados)
 .env
 .claude

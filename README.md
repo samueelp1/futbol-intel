@@ -71,6 +71,7 @@ GitHub Actions (`.github/workflows/actualizar.yml`) hace cada 15 minutos lo mism
   - En el repositorio, con un commit cada vez que cambian: histórico, cartera diaria, créditos y cuotas de cierre (ver `.gitignore`).
   - En la caché de GitHub Actions: la caché de respuestas de las APIs (`server/.cache`, se borra lo que tenga más de 14 días) y los datos regenerables (instantánea, NBA, bitácoras).
 - **Página:** se regenera solo cuando hay datos nuevos y carga siempre los archivos frescos.
+- **Dirección pública:** https://equisdos.web.app (Firebase Hosting, gratis). Firebase solo guarda la página; los datos los lee de GitHub, así que se actualizan solos. Cuando cambia el código, y después de que GitHub publique la suya, se sube con `npm run publicar:web` (hace falta haber entrado una vez con `npx firebase-tools login`).
 - **En el ordenador:** `Abrir Football Intel.bat` baja antes los datos de GitHub (los de la nube mandan) y arranca el servidor con `CARTERA_DIARIA=off`, para que la cartera la elija solo GitHub. Los cambios locales en `server/data` se descartan al arrancar.
 - **Si GitHub deja de ejecutarlo:** en repositorios públicos los flujos programados se desactivan tras 60 días sin actividad. Se reactiva en la pestaña Actions → «Actualizar y publicar» → Enable workflow.
 - **Puntualidad:** GitHub puede retrasar las ejecuciones programadas unos minutos.

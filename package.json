@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json",
     "test": "tsx src/lib/selftest.ts && tsx server/namestest.ts && tsx server/propstest.ts && tsx server/livetest.ts",
     "once": "tsx server/runOnce.ts",
-    "public:data": "tsx server/buildPublic.ts"
+    "public:data": "tsx server/buildPublic.ts",
+    "publicar:web": "node scripts/publicar-web.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

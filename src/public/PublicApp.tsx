@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrandLogo } from '../Brand';
 import type { PublicData } from './data';
+import { dataUrl } from './origen';
 import { ago } from './format';
 import { Account } from './Account';
 import { Admin, useAdminOpen } from './AdminPage';
@@ -53,7 +54,7 @@ export function PublicApp() {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch(`./public.json?v=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+      const r = await fetch(dataUrl('public.json'), { cache: 'no-store' });
       if (!r.ok) throw new Error(String(r.status));
       const d: PublicData = await r.json();
       setData(d);
