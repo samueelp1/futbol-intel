@@ -1,5 +1,5 @@
 // Cifrado de los archivos que publica GitHub (AES-256-GCM, clave derivada de una contraseña con PBKDF2).
-// Lo usan la zona de administrador (admin.json) y, si se activa el pago, los pronósticos (public.json).
+// Lo usan los pronósticos (public.json) cuando la web es de pago.
 // Los parámetros tienen que coincidir con scripts/export-static.mjs.
 export interface Caja { v: number; iv: string; data: string }
 export const esCaja = (x: unknown): x is Caja => !!x && typeof (x as Caja).iv === 'string' && typeof (x as Caja).data === 'string';

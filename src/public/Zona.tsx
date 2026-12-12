@@ -1,6 +1,8 @@
 // Ventana de Clientes: solo para la cuenta del administrador (lo garantizan las reglas de Firestore; aquí solo se oculta).
 import { useCallback, useEffect, useState } from 'react';
 import { estadoWeb } from './acceso';
+import { avisoDePrueba, canalAvisos } from './avisos';
+import { clavePrivada } from './admin';
 import { Admin } from './AdminPage';
 import { Chat } from './Chat';
 import { crearClave, darAcceso, enVigor, esAdmin, leerClave, listarClientes, nuevaFecha, PLANES, quitarAcceso, type Acceso, type Ficha } from './clientes';
@@ -10,11 +12,14 @@ import { Empty } from './ui';
 
 const dia = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 
-/** Zona de administrador: con su cuenta, Clientes y Seguimiento; sin ella, solo el seguimiento con su clave. */
+/** Zona de administrador: Clientes y Seguimiento. Con cualquier otra cuenta no hay nada que ver. */
 export function Zona({ version }: { version: string }) {
   const acc = useAccount();
   const [tab, setTab] = useState<'clientes' | 'seguimiento'>('clientes');
-  if (!esAdmin(acc)) return <Admin version={version} />;
+  const yo = esAdmin(acc);
+  useEffect(() => { if (yo) clavePrivada().catch(() => {}); }, [yo]); // prepara el seguimiento desde la primera visita
+  if (acc.status === 'loading') return <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div>;
+  if (!yo) return <Empty icon="🔒">Esta página es privada. <a href="#/">Volver al inicio</a></Empty>;
   return (
     <>
       <div className="seg seg-full zona" role="tablist">
@@ -53,6 +58,7 @@ function Clientes() {
     <>
       <div className="page-head"><h1>Clientes</h1><p className="sec-sub">Solo lo ves tú, con tu cuenta.</p></div>
       <EstadoWeb />
+      <Avisos />
       {err && <p className="mine-err" role="alert">{err}</p>}
       {!d && !err && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div>}
       {d && (
@@ -114,6 +120,29 @@ function DarAcceso({ f, a, onCambio }: { f: Ficha; a?: Acceso; onCambio: () => P
       {plan && <p className="small muted">{hasta ? <>Tendrá acceso hasta el <b>{dia(hasta)}</b>{a?.hasta && enVigor(a) ? ', sumado a lo que le queda' : ''}.</> : 'Tendrá acceso para siempre, hasta que se lo quites.'}</p>}
       {msg && <p className="small" role="status">{msg}</p>}
     </div>
+  );
+}
+
+/** Cómo recibir un aviso en el móvil cuando escribe un cliente. */
+function Avisos() {
+  const [canal, setCanal] = useState('');
+  const [msg, setMsg] = useState('');
+  useEffect(() => { leerClave().then((k) => k && canalAvisos(k)).then((c) => setCanal(c || '')).catch(() => {}); }, []);
+  if (!canal) return null;
+  const hacer = async (f: () => Promise<unknown>, ok: string) => { try { await f(); setMsg(ok); } catch { setMsg('No ha funcionado. Vuelve a probar.'); } };
+  return (
+    <details className="faq avisos">
+      <summary>🔔 Avisos en el móvil</summary>
+      <div className="faq-body">
+        <ol>
+          <li>Instala la app gratuita <b>ntfy</b> (<a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noreferrer">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noreferrer">iPhone</a>) y permite las notificaciones.</li>
+          <li>En la app, pulsa <b>+</b> y pega este canal: <code>{canal}</code> <button type="button" className="btn-s" onClick={() => hacer(() => navigator.clipboard.writeText(canal), 'Canal copiado.')}>Copiar</button></li>
+          <li><button type="button" className="btn-s" onClick={() => hacer(() => avisoDePrueba(canal), 'Aviso enviado: mira el móvil.')}>Enviarme un aviso de prueba</button></li>
+        </ol>
+        <p className="small">Te avisa de que alguien ha escrito, sin decir quién ni qué. Puede tardar unos 15 minutos. No compartas el canal.</p>
+        {msg && <p role="status">{msg}</p>}
+      </div>
+    </details>
   );
 }
 

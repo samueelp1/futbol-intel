@@ -19,6 +19,7 @@ html = html.replace('<link rel="icon"', '<link rel="canonical" href="https://equ
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.copyFileSync(path.join(root, 'scripts', 'correo', 'logo.png'), path.join(out, 'logo-correo.png')); // lo usan los correos de las cuentas
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 console.log(`Página preparada (${Math.round(html.length / 1024)} KB).`);
 if (!process.argv.includes('--probar')) {

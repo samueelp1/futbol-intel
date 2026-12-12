@@ -69,6 +69,23 @@ service cloud.firestore {
       allow create, update: if esAdmin() && request.resource.data.clave is string && request.resource.data.clave.size() >= 24;
     }
 
+    // Clave privada del administrador para abrir su seguimiento: se crea una vez y solo la lee él
+    match /acceso/admin {
+      allow get, create: if esAdmin();
+    }
+    // Lo que lee el programa de GitHub, sin ningún dato personal
+    match /publico/clave {
+      allow get: if true;
+      allow create: if esAdmin() && request.resource.data.keys().hasOnly(['publica']);
+    }
+    // Hora del último mensaje de un cliente: solo cambia a la vez que se envía un mensaje de verdad
+    match /publico/avisos {
+      allow get: if true;
+      allow create, update: if dentro() && request.resource.data.keys().hasOnly(['ultimo'])
+        && request.resource.data.ultimo == request.time
+        && getAfter(/databases/$(database)/documents/cuentas/$(request.auth.uid)).data.ultimo == request.time;
+    }
+
     // Todo lo demás, cerrado
     match /{document=**} {
       allow read, write: if false;

@@ -66,7 +66,7 @@ Los nombres de equipos se cruzan entre proveedores exigiendo coincidencia de loc
 
 GitHub Actions (`.github/workflows/actualizar.yml`) hace cada 15 minutos lo mismo que el programador del servidor, con `npm run once` (`server/runOnce.ts`): datos, cuotas con el presupuesto de créditos, alineaciones, cartera diaria a partir de las 9:00 (hora de Madrid) y liquidación. Después publica la página de solo lectura en GitHub Pages.
 
-- **Claves:** van en los secretos cifrados del repositorio (Settings → Secrets and variables → Actions): `FOOTBALL_DATA_KEY`, `API_FOOTBALL_KEY`, `ODDS_API_KEY`, `ODDSPAPI_KEY`, `BSD_API_KEY` y `ADMIN_KEY` (`BALLDONTLIE_KEY` solo hace falta si se activa la NBA). Nunca se escriben en archivos ni en la página. El script de publicación aborta si encuentra alguna. Los nombres de la caché ya no llevan la clave dentro.
+- **Claves:** van en los secretos cifrados del repositorio (Settings → Secrets and variables → Actions): `FOOTBALL_DATA_KEY`, `API_FOOTBALL_KEY`, `ODDS_API_KEY`, `ODDSPAPI_KEY`, `BSD_API_KEY` y `CLIENTES_KEY` (`BALLDONTLIE_KEY` solo hace falta si se activa la NBA). Nunca se escriben en archivos ni en la página. El script de publicación aborta si encuentra alguna. Los nombres de la caché ya no llevan la clave dentro.
 - **Datos:**
   - En el repositorio, con un commit cada vez que cambian: histórico, cartera diaria, créditos y cuotas de cierre (ver `.gitignore`).
   - En la caché de GitHub Actions: la caché de respuestas de las APIs (`server/.cache`, se borra lo que tenga más de 14 días) y los datos regenerables (instantánea, NBA, bitácoras).
@@ -149,7 +149,7 @@ de Google solo cuando alguien abre «Mi cuenta» o ya había entrado.
 ## Seguimiento: cada usuario el suyo, y el de la web solo para el administrador
 
 - **Mi seguimiento** (`src/public/Tracking.tsx`, `mine.ts`): cada visitante apunta lo que hace él. Puede poner su dinero inicial, importes por tipo, desde qué día cuenta y qué tipos se apuntan solos (solo los que no habían empezado al activarlo). Se guarda en el navegador y, con cuenta, en su documento de Firestore (`apuestas` y `ajustes`). Si en Firebase siguen las reglas antiguas, las apuestas se guardan igual y los ajustes se quedan en el dispositivo.
-- **Administrador** (`#/admin`, `AdminPage.tsx`, `admin.ts`): seguimiento completo de la web. `export-static.mjs` publica `admin.json` cifrado (AES-256-GCM, PBKDF2 con 600.000 iteraciones) con el secreto `ADMIN_KEY` (mínimo 14 caracteres). Sin ese secreto no se publica. La clave se escribe una vez por dispositivo.
+- **Administrador** (`#/admin`, `AdminPage.tsx`, `admin.ts`): solo con la cuenta del administrador. Ventana de Clientes (`Zona.tsx`, `Chat.tsx`, `clientes.ts`: chat y accesos), seguimiento completo de la web (`admin.json` cifrado con su clave pública, ver `admin.ts`) y avisos al móvil con ntfy (`scripts/avisar.mjs`). Quién puede qué: `firestore.rules`. Con el secreto `CLIENTES_KEY` la web es de pago: `public.json` y el histórico se publican cifrados.
 - `public.json` no lleva importes ni balance, y la web pública ya no incluye `history.json`. Sí lleva el resultado de las apuestas de los últimos 90 días: hace falta para cerrar las que ha apuntado cada usuario.
 - **Límite:** este repositorio es público y guarda `server/data/history.json` sin cifrar, porque el robot lo necesita entre ejecuciones.
 

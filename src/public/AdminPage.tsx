@@ -1,78 +1,29 @@
 // Zona de administrador (#/admin): el seguimiento completo de la web, que el público no ve.
-// Los datos llegan cifrados y solo se abren con la clave del administrador (ver admin.ts).
-import { useEffect, useState, type FormEvent } from 'react';
-import { ADMIN_EVENT, adminSaved, closeAdmin, openAdmin, reloadAdmin } from './admin';
+// Los datos llegan cifrados y solo los abre la cuenta del administrador (ver admin.ts).
+import { useEffect, useState } from 'react';
+import { cargarSeguimiento } from './admin';
 import type { AdminBet, AdminData } from './data';
 import { dayTitle, eur, odds, pct, time } from './format';
 import { parseNum } from './mine';
 import { BalanceChart, GroupTable, roiText, sign, slotIdx, SLOTS, summary, type Row } from './stats';
 import { Empty, ResultMark, Section, TIER } from './ui';
 
-export function useAdminOpen(): boolean {
-  const [on, setOn] = useState(() => !!adminSaved());
-  useEffect(() => {
-    const f = () => setOn(!!adminSaved());
-    window.addEventListener(ADMIN_EVENT, f);
-    window.addEventListener('storage', f);
-    return () => { window.removeEventListener(ADMIN_EVENT, f); window.removeEventListener('storage', f); };
-  }, []);
-  return on;
-}
-
 const ERR: Record<string, string> = {
-  clave: 'Esa clave no es correcta.',
   red: 'No se han podido cargar los datos. Comprueba la conexión y vuelve a probar.',
-  'sin-configurar': 'La zona de administrador todavía no está activada: falta el secreto ADMIN_KEY en GitHub (mínimo 14 caracteres) o volver a publicar la web.',
+  espera: 'Tu cuenta ya está preparada. El seguimiento aparecerá aquí con la próxima actualización de la web.',
 };
 
+/** Solo se muestra con la cuenta del administrador (ver Zona.tsx). */
 export function Admin({ version }: { version: string }) {
   const [data, setData] = useState<AdminData | null>(null);
-  const [pass, setPass] = useState('');
-  const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const saved = useAdminOpen();
-
-  // Con la clave ya guardada en este dispositivo, se abre sola y se renueva con cada actualización de la web
   useEffect(() => {
-    if (!adminSaved()) return;
     let live = true;
-    reloadAdmin().then((d) => { if (live) { setData(d); setErr(''); } }).catch((e) => {
-      if (!live) return;
-      const k = (e as Error).message;
-      if (k === 'clave') { closeAdmin(); setData(null); setErr('La clave ha cambiado: escríbela de nuevo.'); } else setErr(ERR[k] ?? ERR.red);
-    });
+    cargarSeguimiento().then((d) => { if (live) { setData(d); setErr(''); } }).catch((e) => { if (live) setErr(ERR[(e as Error).message] ?? ERR.red); });
     return () => { live = false; };
   }, [version]);
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setErr('');
-    try {
-      setData(await openAdmin(pass));
-      setPass('');
-    } catch (x) {
-      setErr(ERR[(x as Error).message] ?? ERR.red);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  if (data) return <AdminTracking data={data} onClose={() => { closeAdmin(); setData(null); }} />;
-  return (
-    <>
-      <div className="page-head"><h1>Administrador</h1><p className="sec-sub">Zona privada.</p></div>
-      {saved && !err ? <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div> : (
-        <div className="card auth">
-          <form className="auth-form" onSubmit={submit}>
-            <label className="field"><span>Clave de administrador</span><input type="password" autoComplete="current-password" required value={pass} onChange={(e) => setPass(e.target.value)} /></label>
-            {err && <p className="mine-err" role="alert">{err}</p>}
-            <button type="submit" className="btn-s primary big" disabled={busy || !pass}>{busy ? 'Un momento…' : 'Entrar'}</button>
-          </form>
-        </div>
-      )}
-    </>
-  );
+  if (data) return <AdminTracking data={data} />;
+  return err ? <p className="note">{err}</p> : <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando…</div>;
 }
 
 interface View { from: string; to: string; on: Record<string, boolean>; stakes: Record<string, string> }
@@ -94,7 +45,7 @@ function readView(d: AdminData): View {
 
 type R = Row & { b: AdminBet };
 
-function AdminTracking({ data, onClose }: { data: AdminData; onClose: () => void }) {
+function AdminTracking({ data }: { data: AdminData }) {
   const [view, setView0] = useState(() => readView(data));
   const setView = (v: View) => {
     setView0(v);
@@ -130,8 +81,8 @@ function AdminTracking({ data, onClose }: { data: AdminData; onClose: () => void
   return (
     <>
       <div className="page-head">
-        <h1>Administrador</h1>
-        <p className="sec-sub">El seguimiento de la web con dinero ficticio. Solo se ve con tu clave. Tus apuestas personales van aparte, en <a href="#/seguimiento">Mi seguimiento</a>.</p>
+        <h1>Seguimiento</h1>
+        <p className="sec-sub">El seguimiento de la web con dinero ficticio. Solo lo ves tú, con tu cuenta. Tus apuestas personales van aparte, en <a href="#/seguimiento">Mi seguimiento</a>.</p>
       </div>
 
       <details className="card admin-view">
@@ -216,7 +167,6 @@ function AdminTracking({ data, onClose }: { data: AdminData; onClose: () => void
           </div>
         </Section>
       </>}
-      <div className="backup"><button type="button" className="btn-s" onClick={onClose}>Cerrar la zona de administrador en este dispositivo</button></div>
     </>
   );
 }

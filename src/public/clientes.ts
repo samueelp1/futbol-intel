@@ -65,6 +65,7 @@ export async function enviarMensaje(uid: string, correo: string, texto: string, 
   const b = fs.writeBatch(db);
   b.set(fs.doc(fs.collection(cuenta, 'mensajes')), { de, texto: t, fecha: fs.serverTimestamp() });
   b.update(cuenta, { ultimo: fs.serverTimestamp(), resumen: t.slice(0, 140), de });
+  if (de === 'cliente') b.set(fs.doc(db, 'publico', 'avisos'), { ultimo: fs.serverTimestamp() }); // lo mira scripts/avisar.mjs
   await b.commit();
 }
 /** Al borrar la cuenta: fuera la ficha, el chat y el acceso. */

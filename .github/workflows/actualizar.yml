@@ -67,6 +67,13 @@ jobs:
         env:
           CLIENTES_KEY: ${{ secrets.CLIENTES_KEY }}
 
+      # Aviso al móvil si ha escrito un cliente (si falla, no para la actualización)
+      - name: Avisos
+        continue-on-error: true
+        run: node scripts/avisar.mjs
+        env:
+          CLIENTES_KEY: ${{ secrets.CLIENTES_KEY }}
+
       - name: Actualizar
         id: run
         run: npm run once
@@ -112,8 +119,6 @@ jobs:
           VITE_AUTO: '1'
           # Cuentas de usuario (Firebase): configuración web PÚBLICA por diseño (va dentro de la página); si falta, la web va sin cuentas
           VITE_FIREBASE_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
-          # Clave del administrador: cifra el seguimiento de la web (admin.json). Sin ella, ese archivo no se publica
-          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
           # Acceso de pago: si existe, los pronósticos se publican cifrados. Sin ella, la web es abierta
           CLIENTES_KEY: ${{ secrets.CLIENTES_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}

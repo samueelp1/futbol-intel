@@ -106,15 +106,27 @@ if (clientesKey) for (const n of ['snapshot.json', 'changes.json', 'status.json'
 if (publicSite) console.log(clientesKey ? 'Pronósticos: cifrados (web de pago).' : 'Pronósticos: abiertos.');
 for (const [n, d] of Object.entries(files)) fs.writeFileSync(path.join(out, n), JSON.stringify(d));
 
-// Zona de administrador: seguimiento de la web cifrado con ADMIN_KEY (lo abre src/public/admin.ts en el navegador)
+// Seguimiento de la web: cifrado para la cuenta del administrador con su clave pública (la crea src/public/admin.ts)
 fs.rmSync(path.join(out, 'admin.json'), { force: true });
-const adminKey = (process.env.ADMIN_KEY ?? '').trim();
 const admin = publicSite ? readFile('admin.json', null) : null;
-if (admin && adminKey.length >= 14) {
-  fs.writeFileSync(path.join(out, 'admin.json'), JSON.stringify(await cifrar(admin, adminKey, 'football-intel/admin/v1')));
-  console.log('Zona de administrador: cifrada.');
-} else if (publicSite) {
-  console.log(adminKey ? 'Zona de administrador: ADMIN_KEY tiene menos de 14 caracteres, no se publica.' : 'Zona de administrador: sin ADMIN_KEY, no se publica.');
+if (admin) {
+  try {
+    const url = process.env.CLAVE_ADMIN_URL || 'https://firestore.googleapis.com/v1/projects/football-intel-c1245/databases/(default)/documents/publico/clave';
+    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    const pub = r.ok ? (await r.json()).fields?.publica?.stringValue : null;
+    if (pub) {
+      const curva = { name: 'ECDH', namedCurve: 'P-256' };
+      const suya = await crypto.subtle.importKey('raw', Buffer.from(pub, 'base64'), curva, false, []);
+      const par = await crypto.subtle.generateKey(curva, true, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: suya }, par.privateKey, 256);
+      const key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', bits), 'AES-GCM', false, ['encrypt']);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(admin)));
+      const b = (x) => Buffer.from(x).toString('base64');
+      fs.writeFileSync(path.join(out, 'admin.json'), JSON.stringify({ v: 2, pub: b(await crypto.subtle.exportKey('raw', par.publicKey)), iv: b(iv), data: b(data) }));
+    }
+    console.log(pub ? 'Seguimiento del administrador: cifrado.' : 'Seguimiento del administrador: todavía sin clave, no se publica.');
+  } catch (e) { console.log(`Seguimiento del administrador: no se publica (${e.message}).`); }
 }
 
 // ---------- 3) Control de secretos ----------

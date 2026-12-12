@@ -9,7 +9,7 @@ export function writePublicData(): boolean {
   if (!ds || ds.mode !== 'live') return false;
   const history = readJsonFile<HistoryEntry[]>('history.json', []);
   writeJsonFile('public.json', buildPublicData(ds, history, readJsonFile<Record<string, DailyDay>>('dailyLog.json', {})));
-  // Seguimiento de la web (solo administrador): export-static.mjs lo publica cifrado con ADMIN_KEY
+  // Seguimiento de la web (solo administrador): export-static.mjs lo publica cifrado para su cuenta
   writeJsonFile('admin.json', buildAdminData(history, ds.generatedAt));
   return true;
 }

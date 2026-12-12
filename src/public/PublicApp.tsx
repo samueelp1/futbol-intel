@@ -1,4 +1,4 @@
-// Web pública: Hoy · Partidos · Mi seguimiento · Información (y Administrador, solo con su clave). Lee public.json (ya calculado en GitHub) y se refresca sola.
+// Web pública: Hoy · Partidos · Mi seguimiento · Información (y Admin, solo con la cuenta del administrador). Lee public.json (ya calculado en GitHub) y se refresca sola.
 import { useCallback, useEffect, useState } from 'react';
 import { BrandLogo } from '../Brand';
 import type { PublicData } from './data';
@@ -8,7 +8,6 @@ import { abrirDatos } from './acceso';
 import { esAdmin, registrar, sinResponder } from './clientes';
 import { Zona } from './Zona';
 import { Account } from './Account';
-import { useAdminOpen } from './AdminPage';
 import { cloudEnabled, cloudPending, initCloud, useAccount } from './cloud';
 import { Info, JuegoSeguro } from './Info';
 import { MatchDetail, Matches } from './Matches';
@@ -56,12 +55,10 @@ export function PublicApp() {
   const [error, setError] = useState(false);
   const [, tick] = useState(0);
   const acc = useAccount();
-  const claveAdmin = useAdminOpen();
   const soyAdmin = esAdmin(acc);
-  const admin = claveAdmin || soyAdmin;
   const [pendientes, setPendientes] = useState(0); // mensajes de clientes sin responder
   const base = cerrada ? NAV.filter((n) => n.page === 'informacion') : NAV;
-  const nav = admin ? [...base, ADMIN_NAV] : base;
+  const nav = soyAdmin ? [...base, ADMIN_NAV] : base;
   const uid = acc.status === 'in' ? acc.uid : '';
   const correo = acc.status === 'in' ? acc.email : '';
 
