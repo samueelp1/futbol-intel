@@ -27,6 +27,7 @@ Copia `.env.example` a `.env` y rellena lo que tengas. Reinicia `npm run dev`.
 | Variable | Proveedor | Para qué | Plan gratuito |
 |---|---|---|---|
 | `FOOTBALL_DATA_KEY` (**obligatoria**) | [football-data.org](https://www.football-data.org/client/register) | Calendario, resultados (forma), clasificaciones, árbitro | 10 req/min. PL, PD, BL1, SA, FL1, CL. **EL no incluida** |
+| `BSD_API_KEY` | [BSD](https://sports.bzzoiro.com) | Bajas de los próximos 4 días (5 grandes ligas y Europa), alineaciones probables y confirmadas, árbitro, resultados de todas las ligas y tiros, córneres y xG de Champions, Europa League y las jornadas que el CSV aún no trae | 7.500 consultas/día. No dice de dónde saca los datos: en la Premier manda el Fantasy oficial, su xG estimado no se usa y sus alineaciones probables son solo informativas. Comprobado el 12/12/2026 contra nuestras fuentes (`server/providers/bsd.ts`) |
 | `API_FOOTBALL_KEY` | [API-Football](https://dashboard.api-football.com/register) | Lesiones/sanciones, XI confirmados (~1 h antes), contraste de calendario | 100 req/día. **Gratis: solo ayer/hoy/mañana y sin estadísticas de la temporada actual** (jugadores pendientes) |
 | (sin clave) | [football-data.co.uk](https://www.football-data.co.uk) | xG, tiros, a puerta, córneres, faltas y tarjetas por partido (5 ligas); árbitros y designaciones (Inglaterra) | CSV gratuitos, ~2 actualizaciones/semana |
 | (sin clave) | [Fantasy Premier League](https://fantasy.premierleague.com) | Jugadores de la Premier con xG/xA, bajas oficiales y registro partido a partido (minutos, titularidad, goles, asistencias, amarillas) | API pública |
@@ -56,7 +57,7 @@ Los nombres de equipos se cruzan entre proveedores exigiendo coincidencia de loc
 
 ### Qué NO está conectado (y se muestra como «pendiente de conexión»)
 
-- **xG/xGA en competiciones europeas y posesión**: el xG de las 5 grandes ligas (y Portugal, Países Bajos y Turquía) sale de football-data.co.uk, que lo publica desde 2026/27; en la Premier, el Fantasy cubre los partidos que aún no estén. En Champions y Europa League no hay xG: esos partidos cuentan con sus goles. Si a un equipo le falta xG en más del 40 % de sus últimos 10 partidos, se usan solo goles y la confianza máxima es **media**.
+- **xG/xGA en competiciones europeas y posesión**: el xG de las 5 grandes ligas (y Portugal, Países Bajos y Turquía) sale de football-data.co.uk, que lo publica desde 2026/27; en la Premier, el Fantasy cubre los partidos que aún no estén. El de Champions y Europa League sale de BSD (solo el medido, no el estimado); los partidos sin xG cuentan con sus goles. Si a un equipo le falta xG en más del 40 % de sus últimos 10 partidos, se usan solo goles y la confianza máxima es **media**.
   Comprobado el 12/12/2026 con 797 partidos de 10 ligas de esta temporada: con 70 % xG el error (log-loss 1X2) baja de 0,998 a 0,982 frente a usar solo goles.
 - **Cuotas de córneres y tarjetas**: la app calcula sus probabilidades, pero no su valor esperado. Tampoco las de **jugadores**: Winamax no las publica en The Odds API (ver abajo); puedes escribir tu cuota de Winamax en el detalle de cada selección.
 - **Jugadores de Bundesliga, Ligue 1 y competiciones europeas** y **árbitros fuera de Inglaterra**: sin fuente oficial completa (bundesliga.com no da tiros a puerta, minutos ni titularidades; ligue1.com no da titularidades; uefa.com tiene muy pocos partidos por jugador). Understat y similares se descartaron.
@@ -65,7 +66,7 @@ Los nombres de equipos se cruzan entre proveedores exigiendo coincidencia de loc
 
 GitHub Actions (`.github/workflows/actualizar.yml`) hace cada 15 minutos lo mismo que el programador del servidor, con `npm run once` (`server/runOnce.ts`): datos, cuotas con el presupuesto de créditos, alineaciones, cartera diaria a partir de las 9:00 (hora de Madrid) y liquidación. Después publica la página de solo lectura en GitHub Pages.
 
-- **Claves:** van en los secretos cifrados del repositorio (Settings → Secrets and variables → Actions): `FOOTBALL_DATA_KEY`, `API_FOOTBALL_KEY`, `ODDS_API_KEY` y `BALLDONTLIE_KEY`. Nunca se escriben en archivos ni en la página. El script de publicación aborta si encuentra alguna. Los nombres de la caché ya no llevan la clave dentro.
+- **Claves:** van en los secretos cifrados del repositorio (Settings → Secrets and variables → Actions): `FOOTBALL_DATA_KEY`, `API_FOOTBALL_KEY`, `ODDS_API_KEY`, `ODDSPAPI_KEY`, `BSD_API_KEY` y `ADMIN_KEY` (`BALLDONTLIE_KEY` solo hace falta si se activa la NBA). Nunca se escriben en archivos ni en la página. El script de publicación aborta si encuentra alguna. Los nombres de la caché ya no llevan la clave dentro.
 - **Datos:**
   - En el repositorio, con un commit cada vez que cambian: histórico, cartera diaria, créditos y cuotas de cierre (ver `.gitignore`).
   - En la caché de GitHub Actions: la caché de respuestas de las APIs (`server/.cache`, se borra lo que tenga más de 14 días) y los datos regenerables (instantánea, NBA, bitácoras).

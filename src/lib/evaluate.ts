@@ -274,7 +274,7 @@ function evaluateSelection(
     { label: 'Calidad de los datos', value: clamp((m.usesXg ? 1 : 0.55) * fresh * (ds.coverage.injuries ? 1 : 0.7), 0, 1), w: 0.15 },
     { label: 'Tamaño de la muestra', value: player ? clamp(player.minutes / 1500, 0, 1) : clamp(m.sampleSize / 10, 0, 1), w: 0.1 },
     { label: 'Consistencia estadística', value: clamp(consistency, 0, 1), w: 0.15 },
-    { label: 'Información de alineaciones', value: s.lineupDependent ? (player?.startProb !== undefined || luStatus === 'confirmada' ? (luStatus === 'confirmada' ? 1 : 0.7) : 0.25) : luStatus === 'confirmada' ? 1 : luStatus === 'probable' ? 0.8 : 0.6, w: 0.15 },
+    { label: 'Información de alineaciones', value: s.lineupDependent ? (player?.startProb !== undefined || luStatus === 'confirmada' ? (luStatus === 'confirmada' ? 1 : 0.7) : 0.25) : luStatus === 'confirmada' ? 1 : 0.6, w: 0.15 },
     { label: 'Estabilidad del mercado', value: stability(mq), w: 0.1 },
     { label: 'Incertidumbre del encuentro', value: clamp(1.4 - H, 0, 1), w: 0.1 },
     { label: 'Acuerdo modelo–mercado', value: fair === undefined ? 0.5 : Math.abs(s.prob - fair) > 0.12 ? 0.3 : Math.abs(s.prob - fair) > 0.07 ? 0.7 : 1, w: 0.1 },

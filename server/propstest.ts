@@ -2,6 +2,7 @@
 import { footPropQuotes } from './footProps';
 import { leaguePlayers, updateLeagueLogs } from './leagueLogs';
 import type { Fixture, Player, Team } from '../src/types';
+import { bsdAbsence, bsdOuts, bsdStatRow, type BsdLineups } from './providers/bsd';
 import { opShouldRefresh, opToSelections, type OpFixture, type OpMarket } from './providers/oddsPapi';
 
 let fails = 0;
@@ -91,5 +92,20 @@ ok(footPropQuotes(store, [{ ...fx, status: 'finalizado' } as Fixture], teams, pl
   const d3 = opShouldRefresh(new Date('2026-12-11T14:00:00Z'), st(245), undefined);
   const d4 = opShouldRefresh(new Date('2026-12-11T07:30:00Z'), st(10), '2026-12-11T05:00:00Z');
   ok(d1.refresh && !d2.refresh && !d3.refresh && d4.refresh, `OddsPapi: reparto del presupuesto (${d1.why} / ${d2.why} / ${d3.why} / ${d4.why})`);
+}
+// BSD: bajas, jugadores convocados que siguen en la lista de bajas, y estadísticas (datos FICTICIOS)
+{
+  const pl = (id: number) => ({ id, name: `Jugador ${id}` });
+  const l = (st: BsdLineups['lineup_status']): BsdLineups => ({
+    event_id: 1, lineup_status: st, updated_at: null,
+    lineups: { home: { team_id: 1, team_name: 'A', players: [pl(1), pl(2)], substitutes: [pl(3)] }, away: { team_id: 2, team_name: 'B', players: [] } },
+    unavailable_players: { home: [{ ...pl(2), status: 'injured', reason: 'Knee Injury' }, { ...pl(3), status: 'injured' }, { ...pl(9), status: 'suspended', reason: 'red_card_suspension' }] },
+  });
+  ok(bsdOuts(l('confirmed'), 'home').map((o) => o.id).join() === '9' && bsdOuts(l('predicted'), 'home').length === 3 && bsdOuts(l('confirmed'), 'away').length === 0, 'BSD: con el XI oficial, un convocado deja de ser baja');
+  const s = bsdAbsence({ id: 1, name: 'x', status: 'suspended', reason: 'yellow_card_accumulation_suspension' }), i = bsdAbsence({ id: 1, name: 'x', status: 'injured', reason: 'Hamstring Injury' }), d = bsdAbsence({ id: 1, name: 'x', status: 'doubtful', reason: '' });
+  ok(s.type === 'sancion' && /amarillas/.test(s.detail) && i.type === 'lesion' && /isquio/.test(i.detail) && d.status === 'duda', 'BSD: lesión, sanción y duda');
+  const h = { total_shots: 10, shots_on_target: 3, corner_kicks: 4, xg: { actual: 1.2 } }, a = { total_shots: 5, xg: { actual: 0.4 } };
+  const r1 = bsdStatRow(h, a, false), r2 = bsdStatRow(h, a, true);
+  ok(r1?.hxg === 1.2 && r1.axg === 0.4 && r1.hc === 4 && r1.ac === undefined && r2?.hxg === undefined && r2?.hs === 10 && bsdStatRow(undefined, a, false) === undefined, 'BSD: estadísticas; el xG estimado no se usa');
 }
 if (fails) { console.error(`${fails} fallos`); process.exit(1); } else console.log('Cuotas de jugadores y registro por jornadas: todas las comprobaciones OK');

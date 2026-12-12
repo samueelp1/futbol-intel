@@ -14,8 +14,8 @@ export function LineupStatusLine({ fx }: { fx: Fixture }) {
   if (!fx.lineupCheck) return <span className="tiny muted">Alineaciones: se empiezan a consultar 75 min antes del inicio ({fmtTime(new Date(new Date(fx.kickoff).getTime() - 75 * 60e3).toISOString())}).</span>;
   return (
     <span className="tiny muted">
-      Alineaciones: última consulta a API-Football <Ago iso={fx.lineupCheck.at} /> · {fx.lineupCheck.found ? 'publicadas' : 'aún no publicadas'}
-      {!fx.lineupCheck.found && mins > -10 && ' (suele publicarlas 20-40 min antes del inicio; puedes pegarlas tú si ya han salido)'}
+      Alineaciones: última consulta <Ago iso={fx.lineupCheck.at} /> · {fx.lineupCheck.found ? 'publicadas' : 'aún no publicadas'}
+      {!fx.lineupCheck.found && mins > -10 && ' (suelen salir entre 75 y 45 min antes del inicio; puedes pegarlas tú si ya han salido)'}
     </span>
   );
 }
@@ -74,7 +74,7 @@ export function LineupPanel({ fx, side }: { fx: Fixture; side: 'home' | 'away' }
             <button className="btn sm primary" disabled={!!refreshing} onClick={() => save(parse(text))}>{refreshing ? 'Recalculando…' : 'Guardar y recalcular'}</button>
             <button className="btn sm ghost" onClick={() => { setEditing(false); setErr(undefined); }}>Cancelar</button>
           </div>
-          <div className="tiny muted">Se marcará como «introducida a mano» (no verificada). Cuando API-Football publique el XI oficial, se usará el suyo.</div>
+          <div className="tiny muted">Se marcará como «introducida a mano» (no verificada). Cuando la fuente publique el XI oficial, se usará ese.</div>
         </div>
       )}
     </div>

@@ -8,4 +8,5 @@ export const readKeys = (): Keys => ({
   odds: process.env.ODDS_API_KEY?.trim() || undefined,
   oddsRegions: process.env.ODDS_API_REGIONS || 'eu',
   oddsPapi: process.env.ODDSPAPI_KEY?.trim() || undefined,
+  bsd: process.env.BSD_API_KEY?.trim() || undefined,
 });

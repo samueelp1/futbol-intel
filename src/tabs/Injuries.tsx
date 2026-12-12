@@ -28,7 +28,7 @@ export function Injuries() {
         </div>
       </div>
       {!ds.coverage.injuries && <Pending>No hay fuente de lesiones conectada (API_FOOTBALL_KEY). Sin ella, el control de calidad marca «lesiones no comprobadas» y la confianza baja.</Pending>}
-      {!ds.coverage.lineups && <Pending>Las alineaciones confirmadas se consultan con API-Football ~1 h antes del inicio.</Pending>}
+      {!ds.coverage.lineups && <Pending>Las alineaciones confirmadas se consultan ~1 h antes del inicio.</Pending>}
       <div className="banner info small">Leyenda de estados: <b>Confirmado</b> (situación oficial) · <b>Muy probable</b> · <b>Duda</b> · <b>No disponible</b> · <b>Información no verificada</b> (rumor o fuente única no oficial). Los ajustes del modelo ponderan cada estado: 100 % / 85 % / 50 % / 100 % / 25 %.</div>
       {list.map((fx) => (
         <Card key={fx.id} title={<span><CompBadge c={fx.competition} /> {ds.teams[fx.homeId]?.name} vs {ds.teams[fx.awayId]?.name}</span>} right={<span className="small muted">{fmtDateTime(fx.kickoff)} · <LineupStatusLine fx={fx} /></span>}>

@@ -18,6 +18,7 @@ import { matchesPlayer } from '../src/lib/names';
 import { PLAY_BOOK } from '../src/lib/evaluate';
 import { addSecondaryLeagues, secondaryTeamId } from './secondaryLeagues';
 import { buildElo } from './elo';
+import { BSD_LEAGUES, BSD_URL, bsdAbsence, bsdEvents, bsdLineups, bsdOuts, bsdReferee, bsdStats, type BsdEvent } from './providers/bsd';
 import { bestTeam, matchFixtures, normName, readJsonFile, teamSimilarity, writeJsonFile } from './util';
 
 export interface Keys {
@@ -28,6 +29,8 @@ export interface Keys {
   oddsRegions: string;
   /** OddsPapi (cuotas de Winamax de goles, ambos marcan, córneres…) */
   oddsPapi?: string;
+  /** BSD (bajas, alineaciones, resultados, árbitros y estadísticas europeas) */
+  bsd?: string;
 }
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10);
@@ -127,6 +130,31 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     } catch (e) {
       warnings.push({ level: 'warn', source: 'football-data.co.uk', message: `${c}: ${(e as Error).message}` });
     }
+  }
+  // ---------- 1b-bis) BSD: calendario y resultados de todas las competiciones; estadísticas (con xG) de Champions y Europa
+  // League y de los partidos de liga que el CSV todavía no trae (se actualiza solo ~2 veces por semana) ----------
+  const bsdEv: Partial<Record<CompetitionId, BsdEvent[]>> = {};
+  let bsdElStats = new Map<number, CoUkRow>();
+  if (keys.bsd) {
+    const seasonStart = `${now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1}-09-01`;
+    let nStats = 0;
+    for (const c of opts.competitions.filter((x) => BSD_LEAGUES[x])) {
+      try {
+        const euro = c === 'CL' || c === 'EL';
+        const r = await bsdEvents(c, euro ? seasonStart : ymd(new Date(now.getTime() - 12 * 86400e3)), ymd(new Date(horizon)), keys.bsd);
+        bsdEv[c] = r.events;
+        sources.push({ name: `BSD — partidos ${c}`, url: BSD_URL, fetchedAt: r.fetchedAt, verification: 'contrastado' });
+        if (isSecondary(c)) continue;
+        const done = r.events.filter((e) => e.status === 'finished');
+        if (c === 'EL') { bsdElStats = await bsdStats(done, keys.bsd); nStats += bsdElStats.size; continue; }
+        const pairs = matchFixtures(done, finished.filter((m) => m.comp === c && !statsOf.has(m.id)), (e) => ({ home: e.home_team, away: e.away_team, at: e.event_date }), (m) => ({ home: m.homeTeam.name, away: m.awayTeam.name, at: m.utcDate }));
+        const st = await bsdStats([...pairs.keys()], keys.bsd);
+        for (const [e, m] of pairs) { const row = st.get(e.id); if (row) { statsOf.set(m.id, row); nStats++; } }
+      } catch (e) {
+        warnings.push({ level: 'warn', source: 'BSD', message: `${c}: ${(e as Error).message}` });
+      }
+    }
+    if (nStats) sources.push({ name: `BSD — tiros, córneres y xG de ${nStats} partidos (Europa y últimas jornadas)`, url: BSD_URL, fetchedAt: nowIso, verification: 'verificado' });
   }
   /** Córneres de un partido jugado (para liquidar apuestas de córneres) */
   const cornersOf = (fdId: number) => { const r = statsOf.get(fdId) as unknown as { hc?: number; ac?: number } | undefined; return r && r.hc !== undefined && r.ac !== undefined ? { home: r.hc, away: r.ac } : undefined; };
@@ -313,6 +341,40 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         updates: log, lineups: { home: { teamId: homeId, status: 'sin_datos', starters: [] }, away: { teamId: awayId, status: 'sin_datos', starters: [] } },
         sources: [{ name: 'The Odds API (calendario de la Europa League)', fetchedAt: nowIso, verification: 'no_verificado', note: 'football-data.org no incluye la Europa League en el plan gratuito; resultado de API-Football o The Odds API' }],
       });
+    }
+  }
+
+  // ---------- 2d) Partidos de Europa League ya jugados (BSD): cuentan en la forma, el descanso y la carga de cada equipo ----------
+  const elDone = (bsdEv.EL ?? []).filter((e) => e.status === 'finished' && e.home_score !== null && e.away_score !== null).sort((a, b) => b.event_date.localeCompare(a.event_date));
+  if (elDone.length) {
+    const pool = Object.values(teams).filter((t) => !/^(CDR|EL)-T-/.test(t.id));
+    const elDates = new Map<string, string[]>();
+    const memo = new Map<string, Team | undefined>();
+    const find = (n: string) => { if (!memo.has(n)) memo.set(n, bestTeam(n, pool, (t) => t.name, 0.8)); return memo.get(n); };
+    for (const e of elDone) {
+      const h = find(e.home_team), a = find(e.away_team);
+      const row = bsdElStats.get(e.id);
+      for (const [t, opp, oppName, home] of [[h, a, e.away_team, true], [a, h, e.home_team, false]] as const) {
+        if (!t) continue;
+        elDates.set(t.id, [...(elDates.get(t.id) ?? []), e.event_date]);
+        t.recent.push({
+          date: e.event_date.slice(0, 10), competition: 'EL', opponentId: opp?.id ?? `EL-T-${normName(oppName).replace(/\s+/g, '-')}`, opponentName: opp?.name ?? oppName, home,
+          gf: (home ? e.home_score : e.away_score) as number, ga: (home ? e.away_score : e.home_score) as number, ...statsFor(row, home),
+          ...(row?.hxg !== undefined && row.axg !== undefined ? { xg: home ? row.hxg : row.axg, xga: home ? row.axg : row.hxg } : {}),
+        });
+      }
+    }
+    for (const id of elDates.keys()) teams[id].recent = teams[id].recent.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+    for (const f of fixtures.filter((x) => x.status === 'programado')) {
+      const ko = new Date(f.kickoff).getTime();
+      const fix = (teamId: string, rest?: number, load?: number) => {
+        const ds = (elDates.get(teamId) ?? []).map((d) => new Date(d).getTime()).filter((d) => d < ko);
+        if (!ds.length) return { rest, load };
+        const r = Math.floor((ko - Math.max(...ds)) / 86400e3);
+        return { rest: rest === undefined ? r : Math.min(rest, r), load: (load ?? 0) + ds.filter((d) => ko - d < 21 * 86400e3).length };
+      };
+      const h = fix(f.homeId, f.restDaysHome, f.matchesLast21Home), a = fix(f.awayId, f.restDaysAway, f.matchesLast21Away);
+      f.restDaysHome = h.rest; f.matchesLast21Home = h.load; f.restDaysAway = a.rest; f.matchesLast21Away = a.load;
     }
   }
 
@@ -603,8 +665,88 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         warnings.push({ level: 'warn', source: 'API-Football', message: `Alineaciones ${fx.id}: ${(e as Error).message}` });
       }
     }
-  } else {
-    warnings.push({ level: 'warn', source: 'API-Football', message: 'Sin API_FOOTBALL_KEY: no hay lesiones, alineaciones ni estadísticas de jugadores. Las recomendaciones se degradan.' });
+  } else if (!keys.bsd) {
+    warnings.push({ level: 'warn', source: 'BSD', message: 'Sin BSD_API_KEY ni API_FOOTBALL_KEY: no hay alineaciones, ni lesiones fuera de la Premier. Las recomendaciones se degradan.' });
+  }
+
+  // ---------- 3-bis) BSD: resultados, hora contrastada, bajas y alineaciones ----------
+  if (keys.bsd) {
+    const src = (name: string, fetchedAt: string, note?: string): SourceRef => ({ name: `BSD — ${name}`, url: BSD_URL, fetchedAt, verification: 'no_verificado', ...(note ? { note } : {}) });
+    const evOf = new Map<string, BsdEvent>();
+    for (const [c, evs] of Object.entries(bsdEv) as [CompetitionId, BsdEvent[]][]) {
+      const pairs = matchFixtures(evs.filter((e) => !e.replaced_by), fixtures.filter((f) => f.competition === c), (e) => ({ home: e.home_team, away: e.away_team, at: e.event_date }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
+      for (const [e, fx] of pairs) {
+        evOf.set(fx.id, e);
+        const diff = Math.abs(new Date(e.event_date).getTime() - new Date(fx.kickoff).getTime()) / 60e3;
+        if (diff <= 15 && fx.sources[0]?.verification !== 'contrastado') { fx.sources[0].verification = 'contrastado'; fx.sources.push({ ...src('calendario', nowIso, 'Fecha y hora coinciden entre fuentes'), verification: 'contrastado' }); }
+        else if (diff > 15 && fx.status === 'programado') warnings.push({ level: 'warn', source: 'Contraste', message: `${teams[fx.homeId].name} vs ${teams[fx.awayId].name}: la hora difiere ${Math.round(diff)} min entre fuentes.` });
+        // Resultado a los 90 minutos si nuestra fuente aún no lo tiene
+        if (e.status === 'finished' && e.home_score !== null && e.away_score !== null) {
+          if (fx.status !== 'finalizado' || !fx.score) { fx.status = 'finalizado'; fx.score = { home: e.home_score, away: e.away_score }; if (cupStore[fx.id]) cupStore[fx.id].score = fx.score; }
+          else if (!['CL', 'EL'].includes(c) && (fx.score.home !== e.home_score || fx.score.away !== e.away_score)) warnings.push({ level: 'warn', source: 'Contraste', message: `${teams[fx.homeId].name} vs ${teams[fx.awayId].name}: ${fx.score.home}-${fx.score.away} en nuestra fuente y ${e.home_score}-${e.away_score} en BSD.` });
+          if (c === 'EL' && !fx.corners) { const row = bsdElStats.get(e.id); if (row?.hc !== undefined && row.ac !== undefined) fx.corners = { home: row.hc, away: row.ac }; }
+        }
+      }
+    }
+    // Bajas y alineaciones de los próximos 4 días (las ligas secundarias no tienen datos de jugadores: no se piden).
+    // Cerca del partido se pregunta en cada ejecución: la oficial suele salir entre 75 y 45 min antes.
+    const next = fixtures.filter((f) => evOf.has(f.id) && !isSecondary(f.competition) && f.status !== 'finalizado' && f.status !== 'aplazado')
+      .map((f) => ({ f, mins: (new Date(f.kickoff).getTime() - now.getTime()) / 60e3 })).filter((x) => x.mins < 4 * 1440 && x.mins > -130).sort((a, b) => a.mins - b.mins);
+    const seen = new Set<string>();
+    let nOut = 0, nConf = 0, nProb = 0, last = nowIso;
+    for (const { f: fx, mins } of next) {
+      let l: Awaited<ReturnType<typeof bsdLineups>>;
+      try { l = await bsdLineups(evOf.get(fx.id)!.id, keys.bsd, mins < 100 ? 4 : mins < 1440 ? 110 : 350); } catch (e) {
+        warnings.push({ level: 'warn', source: 'BSD', message: `Bajas y alineaciones: ${(e as Error).message}` });
+        break;
+      }
+      last = l.fetchedAt;
+      const confirmed = l.data.lineup_status === 'confirmed';
+      if (mins <= 75) fx.lineupCheck = { at: l.fetchedAt, found: confirmed || !!fx.lineupCheck?.found };
+      for (const side of ['home', 'away'] as const) {
+        const teamId = side === 'home' ? fx.homeId : fx.awayId;
+        const s = l.data.lineups?.[side];
+        if (s?.players?.length === 11 && fx.lineups && fx.lineups[side].status !== 'confirmada') {
+          fx.lineups[side] = {
+            teamId, status: confirmed ? 'confirmada' : 'probable', formation: s.formation || undefined, starters: s.players.map((p) => p.name),
+            players: s.players.map((p) => ({ name: p.name, number: p.jersey_number, pos: p.position })),
+            source: src(confirmed ? 'alineación confirmada' : 'alineación probable', l.fetchedAt, confirmed ? undefined : 'Predicción de BSD: no es oficial y no cambia los cálculos'),
+          };
+          if (confirmed) { nConf++; lineupsOk = true; } else nProb++;
+        }
+        // La lista de bajas es por partido (una sanción de liga no vale en Europa): manda el partido más cercano de cada equipo
+        if (seen.has(teamId) || !l.data.unavailable_players) continue;
+        seen.add(teamId);
+        for (const o of bsdOuts(l.data, side)) {
+          const dup = availability.find((a) => a.teamId === teamId && (a.playerName === o.name || matchesPlayer(o.name, { name: a.playerName }) || matchesPlayer(a.playerName, { name: o.name })));
+          const pl = players.find((p) => p.teamId === teamId && matchesPlayer(o.name, p));
+          if (dup || (pl && availability.some((a) => a.playerId === pl.id))) {
+            const d = dup ?? availability.find((a) => a.playerId === pl!.id)!;
+            if (d.source.verification !== 'contrastado') d.source = { ...d.source, verification: 'contrastado', note: 'Coincide con BSD' };
+            continue;
+          }
+          // En la Premier manda la lista oficial del Fantasy: lo que no esté en ella no se añade
+          if (teams[teamId].leagueId === 'PL') continue;
+          availability.push({
+            id: `BSD-I-${fx.id}-${o.id}`, playerId: pl?.id, playerName: o.name, teamId, ...bsdAbsence(o), impactAttack: 0, impactDefence: 0, impactText: '', marketsAffected: [],
+            source: src('bajas', l.fetchedAt, 'Agregador: confirmar con el club'),
+          });
+          nOut++;
+          injuriesOk = true;
+        }
+      }
+      if (confirmed) { const log = (fxLog[fx.id] ??= {}); log.alineaciones ??= nowIso; fx.updates = log; }
+    }
+    if (next.length) sources.push({ ...src(`${nOut} bajas, ${nConf / 2} alineaciones confirmadas y ${nProb / 2} probables`, last) });
+    // Árbitro designado (nombre) de los partidos de los próximos 3 días que no lo tengan
+    for (const { f: fx, mins } of next) {
+      const rid = evOf.get(fx.id)!.referee_id;
+      if (fx.referee || !rid || mins > 3 * 1440) continue;
+      try {
+        const r = await bsdReferee(rid, keys.bsd);
+        if (r.name) fx.referee = { name: r.name, source: src('árbitro', r.fetchedAt) };
+      } catch (e) { warnings.push({ level: 'info', source: 'BSD', message: `Árbitros: ${(e as Error).message}` }); break; }
+    }
   }
 
   // ---------- 3a) Alineaciones introducidas a mano (cuando salen antes en la web del club que en la API) ----------
@@ -819,7 +961,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     competitions: [...new Set(fixtures.filter((f) => f.status === 'programado' && fixtureHasPlayers(f, players)).map((f) => f.competition))],
   };
 
-  warnings.push({ level: 'info', source: 'Cobertura', message: `xG por partido: ${[...xgComps].map(([c, n]) => `${c} ${n}`).join(', ') || 'ninguno'}. Champions y Europa League, sin xG: en esos partidos se usan los goles. Perfiles tácticos sin fuente conectada.` });
+  warnings.push({ level: 'info', source: 'Cobertura', message: `xG por partido: ${[...xgComps].map(([c, n]) => `${c} ${n}`).join(', ') || 'ninguno'}${bsdElStats.size ? `, EL ${[...bsdElStats.values()].filter((r) => r.hxg !== undefined).length}` : ''}. En los partidos sin xG se usan los goles. Perfiles tácticos sin fuente conectada.` });
   return {
     mode: 'live', generatedAt: nowIso, teams, fixtures, players, availability, odds, propsMeta, sources, warnings, ...(elo ? { elo } : {}),
     coverage: {
