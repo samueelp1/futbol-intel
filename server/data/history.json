@@ -748,7 +748,10 @@
   "jointProb": 0.42672643401593036,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.8,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-575415|1X2:H|previa",
@@ -4210,7 +4213,9 @@
     "modelProb": 0.6965316967125659,
     "fairProb": 0.5919477155089775,
     "ev": -0.063446875476865,
-    "confidence": "Baja"
+    "confidence": "Baja",
+    "result": "ganada",
+    "score": "0-1"
    },
    {
     "fixtureId": "FD-559595",
@@ -4590,7 +4595,10 @@
   "jointProb": 0.5536605739771179,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.1,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-560684|1X2:D|inicial",
@@ -4655,7 +4663,10 @@
   "jointProb": 0.4291626398095285,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.8,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558495|1X2:D|previa",
@@ -10154,7 +10165,10 @@
   "jointProb": 0.6914207492209691,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 1.58,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|AH:-1.5:H|previa",
@@ -10187,7 +10201,10 @@
   "jointProb": 0.2027728677886014,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 6,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|AH:1.5:H|previa",
@@ -10219,7 +10236,10 @@
   "jointProb": 0.8624655685033242,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.19,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|TT:H:0.5:O|previa",
@@ -10251,7 +10271,10 @@
   "jointProb": 0.784819767924589,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 1.31,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|TT:H:1.5:O|previa",
@@ -10284,7 +10307,10 @@
   "jointProb": 0.43664213910792254,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.5,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|TT:H:2.5:O|previa",
@@ -10317,7 +10343,10 @@
   "jointProb": 0.17621937785795033,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 6,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|TT:A:1.5:U|previa",
@@ -10349,7 +10378,10 @@
   "jointProb": 0.6393229680795589,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "ganada",
+  "closingOdds": 1.6,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|H1:H|previa",
@@ -10382,7 +10414,10 @@
   "jointProb": 0.32470104417690493,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 3.35,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|WEH:H:Y|previa",
@@ -10415,7 +10450,10 @@
   "jointProb": 0.5680657242750622,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 1.9,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|T1H:H:0.5:O|previa",
@@ -10448,7 +10486,10 @@
   "jointProb": 0.4824141258805518,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.15,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|WEH:A:N|previa",
@@ -10481,7 +10522,10 @@
   "jointProb": 0.5190505607193667,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 2.05,
+  "settledAt": "2026-12-12T19:13:20.509Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-558492|PG:SA-3899fafda37541d8a5c395226d5e9c38|previa",
@@ -13983,6 +14027,71 @@
   ],
   "totalOdds": 15,
   "jointProb": 0.07082201665709903,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-564785|1X2:D|alineaciones",
+  "key": "FD-564785|1X2:D|alineaciones",
+  "createdAt": "2026-12-12T19:13:20.488Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-564785",
+    "fixtureLabel": "Real Betis Balompié vs Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00Z",
+    "competition": "PD",
+    "selectionId": "1X2:D",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Empate",
+    "odds": 5.6,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.18325515604958936,
+    "modelProb": 0.1830883470378021,
+    "fairProb": 0.18327369038423239,
+    "ev": 0.026228873877700343,
+    "confidence": "Alta"
+   }
+  ],
+  "totalOdds": 5.6,
+  "jointProb": 0.18325515604958936,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-564785|PG:LL-7|alineaciones",
+  "key": "FD-564785|PG:LL-7|alineaciones",
+  "createdAt": "2026-12-12T19:13:20.488Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "descartada",
+  "discardReason": "Falla control crítico: Muestra suficiente; Probabilidad razonable; explicación futbolística; argumentos importantes en contra; sigue teniendo sentido con la información disponible",
+  "legs": [
+   {
+    "fixtureId": "FD-564785",
+    "fixtureLabel": "Real Betis Balompié vs Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00Z",
+    "competition": "PD",
+    "selectionId": "PG:LL-7",
+    "group": "jugadores",
+    "marketLabel": "Goleador (en cualquier momento)",
+    "selectionLabel": "Bartra marca",
+    "odds": 7,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.14644988605119824,
+    "modelProb": 0.37823827181848585,
+    "fairProb": 0.12422360248447205,
+    "ev": 0.02514920235838769,
+    "confidence": "Sin recomendación"
+   }
+  ],
+  "totalOdds": 7,
+  "jointProb": 0.14644988605119824,
   "stake": 1,
   "demo": false,
   "result": "pendiente"
