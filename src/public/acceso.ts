@@ -1,36 +1,67 @@
 // Acceso de pago. Está APAGADO mientras no exista el secreto CLIENTES_KEY en GitHub: entonces public.json se publica
 // abierto y la web la ve todo el mundo.
 // Con CLIENTES_KEY, public.json se publica CIFRADO. La clave está en Firestore (acceso/web) y las reglas solo la
-// entregan a cuentas con el correo confirmado que estén en la lista «clientes» (la lleva el administrador).
-import { accessKey } from './cloud';
+// entregan a las cuentas con acceso en vigor (las da el administrador en su ventana de Clientes).
 import { derivar, descifrar, esCaja } from './cifrado';
+import { enVigor, leerAcceso, leerClave } from './clientes';
 import type { PublicData } from './data';
 
 /** Precio del acceso durante la beta, en euros (pago único). */
 export const PRECIO = 5;
-/** Enlace de pago (p. ej. un «Payment Link»). Vacío = el botón sale como «Muy pronto». */
-export const PAGO_URL = '';
+const SAL = 'equisdos/web/v1';
 
+// En el dispositivo se recuerda la clave ya derivada y hasta cuándo vale, para abrir la web al momento
 const STORE = 'fi.acceso';
-const leer = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
-export const olvidarAcceso = () => { try { localStorage.removeItem(STORE); } catch { /* sin almacenamiento */ } };
-
-/** Abre los datos. Devuelve null si son de pago y esta persona no tiene acceso. */
-export async function abrirDatos(raw: unknown, dentro: boolean): Promise<PublicData | null> {
-  if (!esCaja(raw)) return raw as PublicData;
-  const guardada = leer();
-  if (guardada) {
-    try { return await descifrar<PublicData>(raw, guardada); } catch { olvidarAcceso(); } // la clave ha cambiado
-  }
-  if (!dentro) return null;
-  const clave = await accessKey();
-  if (!clave) return null;
+interface Guardado { k: string; hasta: number | null }
+function leer(): Guardado | null {
   try {
-    const k = await derivar(clave, 'equisdos/web/v1');
+    const g = JSON.parse(localStorage.getItem(STORE) ?? 'null') as Guardado | null;
+    return g?.k && (g.hasta === null || g.hasta > Date.now()) ? g : null;
+  } catch { return null; }
+}
+const olvidar = () => { try { localStorage.removeItem(STORE); } catch { /* sin almacenamiento */ } };
+
+let comprobado = ''; // cuenta con el acceso ya confirmado en esta visita
+/** Vuelve a preguntar a Firebase en la próxima carga. */
+export const recomprobar = () => { comprobado = ''; };
+
+/** Abre los datos. Devuelve null si son de pago y esta persona no tiene acceso. `uid`: '' si no ha entrado. */
+export async function abrirDatos(raw: unknown, uid: string, admin: boolean): Promise<PublicData | null> {
+  if (!esCaja(raw)) return raw as PublicData;
+  const g = leer();
+  if (!g) olvidar();
+  if (g && (!uid || comprobado === uid)) {
+    try { return await descifrar<PublicData>(raw, g.k); } catch { olvidar(); } // la clave ha cambiado
+  }
+  if (!uid) return null;
+  let hasta: Date | null = null;
+  let clave: string | null;
+  try {
+    if (!admin) {
+      const a = await leerAcceso(uid);
+      if (!a || !enVigor(a)) { olvidar(); return null; } // sin acceso, caducado o retirado
+      hasta = a.hasta;
+    }
+    clave = await leerClave();
+  } catch (e) {
+    if (g) return descifrar<PublicData>(raw, g.k); // sin conexión con Firebase: vale lo que ya había
+    throw e;
+  }
+  if (!clave) { olvidar(); return null; }
+  try {
+    const k = await derivar(clave, SAL);
     const data = await descifrar<PublicData>(raw, k);
-    try { localStorage.setItem(STORE, k); } catch { /* se volverá a pedir */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ k, hasta: hasta && hasta.getTime() } satisfies Guardado)); } catch { /* se volverá a pedir */ }
+    comprobado = uid;
     return data;
   } catch {
+    olvidar();
     return null;
   }
+}
+
+/** Para el administrador: ¿está cerrada la web publicada, y con la misma clave que hay en Firebase? */
+export async function estadoWeb(raw: unknown, clave: string | null): Promise<'abierta' | 'cerrada' | 'otra-clave'> {
+  if (!esCaja(raw)) return 'abierta';
+  try { await descifrar(raw, await derivar(clave ?? '', SAL)); return 'cerrada'; } catch { return 'otra-clave'; }
 }

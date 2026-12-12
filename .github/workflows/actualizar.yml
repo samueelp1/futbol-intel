@@ -61,7 +61,11 @@ jobs:
 
       # Los datos que se guardan en el repositorio (histórico, cartera, créditos…) mandan sobre la caché
       - name: Datos del repositorio
-        run: git checkout HEAD -- server/data
+        run: |
+          git checkout HEAD -- server/data
+          node scripts/datos-privados.mjs abrir
+        env:
+          CLIENTES_KEY: ${{ secrets.CLIENTES_KEY }}
 
       - name: Actualizar
         id: run
@@ -91,10 +95,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add server/data
+          # Web de pago: los pronósticos se guardan cifrados (quita del commit los abiertos)
+          node scripts/datos-privados.mjs cerrar
           if git diff --cached --quiet; then echo "Sin cambios en los datos"; exit 0; fi
           git commit -q -m "Datos $(date '+%d/%m/%Y %H:%M')"
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push -q origin "HEAD:${GITHUB_REF_NAME}"
+        env:
+          CLIENTES_KEY: ${{ secrets.CLIENTES_KEY }}
 
       # Página: solo si hay datos nuevos (o si se lanza a mano desde GitHub; las de cron-job.org, solo con datos nuevos). El script aborta si encuentra alguna clave.
       - name: Generar página

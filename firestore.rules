@@ -1,12 +1,24 @@
-// Reglas de seguridad de Cloud Firestore para las cuentas de la web pública.
-// Se copian en la consola de Firebase: Firestore Database → Reglas → Publicar.
-// Cada usuario solo puede leer, escribir y borrar SU documento (usuarios/{su uid}); nadie más, ni sin cuenta.
+// Reglas de seguridad de Cloud Firestore. Se publican con: npx firebase-tools deploy --only firestore:rules
+// - usuarios/{uid}: apuestas apuntadas. Solo su dueño.
+// - cuentas/{uid}: correo, fecha de alta y último mensaje; dentro, «mensajes» (el chat). Su dueño y el administrador.
+// - clientes/{uid}: hasta cuándo tiene acceso. Lo lee su dueño; solo lo escribe el administrador.
+// - acceso/web: la clave de los pronósticos. Solo la lee quien tiene el acceso en vigor, y el administrador.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function dentro() { return request.auth != null; }
+    function soy(uid) { return dentro() && request.auth.uid == uid; }
+    // Cuenta del administrador (es un identificador, no una clave: no sirve para entrar)
+    function esAdmin() { return dentro() && request.auth.uid == '9i9OUrh7GFXQS3Btkt7tegYiE472'; }
+    function enVigor(hasta) { return hasta == null || hasta > request.time; }
+    function tieneAcceso() {
+      let ruta = /databases/$(database)/documents/clientes/$(request.auth.uid);
+      return exists(ruta) && enVigor(get(ruta).data.hasta);
+    }
+
     match /usuarios/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow read, delete: if soy(uid);
+      allow create, update: if soy(uid)
         && request.resource.data.keys().hasOnly(['apuestas', 'actualizado', 'ajustes'])
         && request.resource.data.get('ajustes', {}) is map
         && request.resource.data.get('ajustes', {}).size() <= 10
@@ -14,14 +26,49 @@ service cloud.firestore {
         && request.resource.data.apuestas.size() <= 5000
         && request.resource.data.actualizado is string;
     }
-    // Acceso de pago: la clave de los pronósticos solo la pueden leer las cuentas con el correo confirmado que estén en
-    // «clientes» (un documento por cliente, con su correo en minúsculas como nombre). Las dos colecciones se
-    // rellenan desde la consola de Firebase: nadie puede escribir en ellas desde la web.
-    match /acceso/web {
-      allow get: if request.auth != null
-        && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/clientes/$(request.auth.token.email));
+
+    match /cuentas/{uid} {
+      function ficha() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['correo', 'alta', 'ultimo', 'resumen', 'de'])
+          && d.correo is string && d.alta is timestamp
+          && (!('resumen' in d) || (d.resumen is string && d.resumen.size() <= 140))
+          && (!('ultimo' in d) || d.ultimo is timestamp);
+      }
+      allow read, delete: if soy(uid) || esAdmin();
+      allow create: if soy(uid) && ficha()
+        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.alta == request.time
+        && !('de' in request.resource.data);
+      // El cliente solo puede cambiar lo que toca al enviar un mensaje suyo
+      allow update: if ficha() && request.resource.data.alta == resource.data.alta
+        && request.resource.data.correo == resource.data.correo
+        && request.resource.data.ultimo == request.time
+        && ((soy(uid) && request.resource.data.de == 'cliente') || (esAdmin() && request.resource.data.de == 'admin'));
+
+      match /mensajes/{id} {
+        allow read, delete: if soy(uid) || esAdmin();
+        allow create: if request.resource.data.keys().hasOnly(['de', 'texto', 'fecha'])
+          && request.resource.data.texto is string
+          && request.resource.data.texto.size() > 0 && request.resource.data.texto.size() <= 1000
+          && request.resource.data.fecha == request.time
+          && ((soy(uid) && request.resource.data.de == 'cliente') || (esAdmin() && request.resource.data.de == 'admin'));
+      }
     }
+
+    match /clientes/{uid} {
+      allow read, delete: if soy(uid) || esAdmin();
+      allow create, update: if esAdmin()
+        && request.resource.data.keys().hasOnly(['correo', 'plan', 'desde', 'hasta'])
+        && 'hasta' in request.resource.data
+        && (request.resource.data.hasta == null || request.resource.data.hasta is timestamp);
+    }
+
+    match /acceso/web {
+      allow get: if esAdmin() || (dentro() && tieneAcceso());
+      allow create, update: if esAdmin() && request.resource.data.clave is string && request.resource.data.clave.size() >= 24;
+    }
+
     // Todo lo demás, cerrado
     match /{document=**} {
       allow read, write: if false;

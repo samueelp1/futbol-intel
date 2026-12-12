@@ -5,8 +5,10 @@ import type { PublicData } from './data';
 import { dataUrl } from './origen';
 import { ago } from './format';
 import { abrirDatos } from './acceso';
+import { esAdmin, registrar, sinResponder } from './clientes';
+import { Zona } from './Zona';
 import { Account } from './Account';
-import { Admin, useAdminOpen } from './AdminPage';
+import { useAdminOpen } from './AdminPage';
 import { cloudEnabled, cloudPending, initCloud, useAccount } from './cloud';
 import { Info, JuegoSeguro } from './Info';
 import { MatchDetail, Matches } from './Matches';
@@ -54,16 +56,20 @@ export function PublicApp() {
   const [error, setError] = useState(false);
   const [, tick] = useState(0);
   const acc = useAccount();
-  const admin = useAdminOpen();
+  const claveAdmin = useAdminOpen();
+  const soyAdmin = esAdmin(acc);
+  const admin = claveAdmin || soyAdmin;
+  const [pendientes, setPendientes] = useState(0); // mensajes de clientes sin responder
   const base = cerrada ? NAV.filter((n) => n.page === 'informacion') : NAV;
   const nav = admin ? [...base, ADMIN_NAV] : base;
-  const dentro = acc.status === 'in' ? `${acc.uid}${acc.verified ? ' ok' : ''}` : '';
+  const uid = acc.status === 'in' ? acc.uid : '';
+  const correo = acc.status === 'in' ? acc.email : '';
 
   const load = useCallback(async () => {
     try {
       const r = await fetch(dataUrl('public.json'), { cache: 'no-store' });
       if (!r.ok) throw new Error(String(r.status));
-      const d = await abrirDatos(await r.json(), !!dentro);
+      const d = await abrirDatos(await r.json(), uid, soyAdmin);
       setCerrada(!d);
       setData(d);
       setError(false);
@@ -72,9 +78,17 @@ export function PublicApp() {
     } catch {
       setError(true);
     }
-  }, [dentro]);
+  }, [uid, soyAdmin]);
 
   useEffect(() => { initCloud(); }, []);
+  useEffect(() => { if (uid && !soyAdmin) registrar(uid, correo).catch(() => {}); }, [uid, correo, soyAdmin]);
+  useEffect(() => {
+    if (!soyAdmin) { setPendientes(0); return; }
+    const f = () => { if (document.visibilityState === 'visible') sinResponder().then(setPendientes).catch(() => {}); };
+    f();
+    const t = setInterval(f, 60e3);
+    return () => clearInterval(t);
+  }, [soyAdmin]);
   // Se vuelve a cargar al entrar o salir de la cuenta: el acceso puede haber cambiado
   useEffect(() => {
     load();
@@ -99,7 +113,7 @@ export function PublicApp() {
             <span className="logo-txt"><b>EquisDos</b><small>Pronósticos de fútbol explicados</small></span>
           </a>
           <nav className="nav-top" aria-label="Secciones">
-            {nav.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}</a>)}
+            {nav.map((n) => <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>{n.label}{n.page === 'admin' && pendientes > 0 && <i className="pend">{pendientes}</i>}</a>)}
           </nav>
           {cloudEnabled && <AccountButton on={route.page === 'cuenta'} />}
           <span className="age-badge" title="Solo para mayores de 18 años">+18</span>
@@ -109,13 +123,13 @@ export function PublicApp() {
       <main className="wrap">
         {!data && !error && !cerrada && <div className="loading"><span className="spinner" aria-hidden="true" /> Cargando los partidos…</div>}
         {!data && error && !cerrada && <div className="empty"><span className="empty-ico">⚠️</span><div>No se han podido cargar los datos. Vuelve a intentarlo en unos minutos.<br /><button className="btn" onClick={load}>Reintentar</button></div></div>}
-        {cerrada && (route.page === 'cuenta' ? <Account /> : route.page === 'admin' ? <Admin version={''} /> : <Portada comprobar={load} />)}
+        {cerrada && (route.page === 'cuenta' ? <Account /> : route.page === 'admin' ? <Zona version={''} /> : <Portada comprobar={load} />)}
         {data && <>
           {route.page === 'hoy' && <Today data={data} />}
           {route.page === 'partidos' && <Matches data={data} />}
           {route.page === 'partido' && <MatchDetail data={data} id={route.id!} />}
           {route.page === 'seguimiento' && <Tracking data={data} />}
-          {route.page === 'admin' && <Admin version={data.generatedAt} />}
+          {route.page === 'admin' && <Zona version={data.generatedAt} />}
           {route.page === 'informacion' && <Info pickHour={data.pickHour} />}
           {route.page === 'cuenta' && <Account />}
           <p className="updated">Datos actualizados {ago(data.generatedAt)} · se renuevan cada 15 minutos.</p>
@@ -132,7 +146,7 @@ export function PublicApp() {
       <nav className="nav-bottom" aria-label="Secciones" style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}>
         {nav.map((n) => (
           <a key={n.page} href={`#/${n.page === 'hoy' ? '' : n.page}`} className={active === n.page ? 'on' : ''}>
-            {n.icon}<span>{n.page === 'seguimiento' ? 'Seguimiento' : n.label}</span>
+            {n.icon}<span>{n.page === 'seguimiento' ? 'Seguimiento' : n.label}</span>{n.page === 'admin' && pendientes > 0 && <i className="pend">{pendientes}</i>}
           </a>
         ))}
       </nav>

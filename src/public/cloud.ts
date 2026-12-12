@@ -206,12 +206,14 @@ const MSG: Record<string, string> = {
   'auth/too-many-requests': 'Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.',
   'auth/network-request-failed': 'Sin conexión. Comprueba internet y vuelve a probar.',
   'auth/user-disabled': 'Esta cuenta está desactivada.',
+  'permission-denied': 'Esta cuenta no tiene permiso para hacer eso.',
   'auth/operation-not-allowed': 'Las cuentas con correo y contraseña no están activadas todavía.',
 };
 export const errText = (e: unknown) => MSG[(e as { code?: string })?.code ?? ''] ?? 'No se ha podido completar. Inténtalo de nuevo en un momento.';
 export const needsRecentLogin = (e: unknown) => (e as { code?: string })?.code === 'auth/requires-recent-login';
 
-async function fb() {
+/** Firebase ya iniciado (lo usa también clientes.ts). */
+export async function fb() {
   const p = startCloud();
   if (!p) throw new Error('sin cuentas');
   return p;
@@ -243,22 +245,6 @@ export async function refreshUser() {
   setIn({ verified: !!u.emailVerified });
 }
 
-/** Clave de los pronósticos de pago (Firestore, acceso/web). null = esta cuenta no tiene acceso. */
-export async function accessKey(): Promise<string | null> {
-  const f = await fb();
-  const u = f.auth.currentUser;
-  if (!u) return null;
-  try {
-    if (u.emailVerified) await u.getIdToken(true); // las reglas miran en el token que el correo esté confirmado
-    const s = await f.fs.getDoc(f.fs.doc(f.db, 'acceso', 'web'));
-    const clave = s.exists() ? s.data().clave : null;
-    return typeof clave === 'string' && clave ? clave : null;
-  } catch (e) {
-    if ((e as { code?: string }).code === 'permission-denied') return null;
-    throw e;
-  }
-}
-
 /** Cerrar sesión: las apuestas siguen en la cuenta y se quitan de este dispositivo (puede ser compartido). */
 export async function signOut() {
   const f = await fb();
@@ -274,7 +260,7 @@ export async function signOut() {
 }
 
 /** Borra la cuenta y todos sus datos. Se pide la contraseña (Firebase exige haber entrado hace poco para borrar). */
-export async function deleteAccount(password: string) {
+export async function deleteAccount(password: string, antes: (uid: string) => Promise<void>) {
   const f = await fb();
   const u = f.auth.currentUser;
   if (!u) return;
@@ -282,6 +268,7 @@ export async function deleteAccount(password: string) {
   clearTimeout(timer);
   setCloudHook(null);
   const backup = readMyBets();
+  await antes(u.uid); // ficha, chat y acceso
   await f.fs.deleteDoc(docRef(f, u.uid));
   localStorage.removeItem('fi.acceso');
   try {

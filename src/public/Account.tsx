@@ -1,5 +1,7 @@
 // «Mi cuenta»: entrar, crear cuenta, recuperar la contraseña, cerrar sesión y borrar la cuenta.
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Chat } from './Chat';
+import { borrarCliente, enVigor, esAdmin, leerAcceso, type Acceso } from './clientes';
 import { deleteAccount, errText, refreshUser, resendVerification, resetPassword, signIn, signOut, signUp, startCloud, useAccount } from './cloud';
 import { useMyBets } from './mine';
 
@@ -113,6 +115,9 @@ function Profile() {
   const [pass, setPass] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [acceso, setAcceso] = useState<Acceso | null>(null);
+  const uid = acc.status === 'in' ? acc.uid : '';
+  useEffect(() => { if (uid) leerAcceso(uid).then(setAcceso).catch(() => {}); }, [uid]);
   if (acc.status !== 'in') return null;
 
   const doDelete = async (e: FormEvent) => {
@@ -120,7 +125,7 @@ function Profile() {
     setBusy(true);
     setErr('');
     try {
-      await deleteAccount(pass);
+      await deleteAccount(pass, borrarCliente);
     } catch (x) {
       setErr(errText(x));
     } finally {
@@ -139,6 +144,7 @@ function Profile() {
               : acc.syncing ? 'Guardando…'
               : <>✓ {bets.length} {bets.length === 1 ? 'apuesta guardada' : 'apuestas guardadas'} en tu cuenta</>}
           </span>
+          {acceso && <span className="small">{!enVigor(acceso) ? 'Tu acceso ha caducado.' : acceso.hasta ? <>Acceso activo hasta el <b>{acceso.hasta.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</b>.</> : <>Acceso activo, <b>sin caducidad</b>.</>}</span>}
         </div>
       </div>
 
@@ -160,10 +166,20 @@ function Profile() {
       {acc.verified && sent && <p className="note">{sent}</p>}
       <p className="mine-hint">Al cerrar sesión, tus apuestas se quitan de este dispositivo y siguen guardadas en tu cuenta.</p>
 
+      {!esAdmin(acc) && (
+        <details className="faq">
+          <summary>Escríbenos</summary>
+          <div className="faq-body">
+            <p>Dudas, fallos o tu acceso: te contestamos aquí mismo. No escribas contraseñas ni datos de tu tarjeta.</p>
+            <Chat uid={acc.uid} correo={acc.email} yo="cliente" />
+          </div>
+        </details>
+      )}
+
       <details className="faq danger-zone" open={del} onToggle={(e) => setDel((e.target as HTMLDetailsElement).open)}>
         <summary>Borrar mi cuenta</summary>
         <form className="faq-body auth-form" onSubmit={doDelete}>
-          <p>Se borran tu cuenta y todas tus apuestas apuntadas, de la nube y de este dispositivo. <b>No se puede deshacer.</b> Si quieres conservarlas, descarga antes una copia en <a href="#/seguimiento">Mi seguimiento</a>.</p>
+          <p>Se borran tu cuenta, tus mensajes, tu acceso y todas tus apuestas apuntadas, de la nube y de este dispositivo. <b>No se puede deshacer.</b> Si quieres conservarlas, descarga antes una copia en <a href="#/seguimiento">Mi seguimiento</a>.</p>
           <Field label="Escribe tu contraseña para confirmar">
             <input type="password" autoComplete="current-password" required value={pass} onChange={(e) => setPass(e.target.value)} />
           </Field>
@@ -181,9 +197,9 @@ function Privacy() {
       <summary>Qué datos se guardan y para qué</summary>
       <div className="faq-body">
         <ul>
-          <li><b>Qué guardamos:</b> tu correo, tu contraseña (cifrada; nadie puede verla, ni siquiera nosotros) y las apuestas que tú apuntas en «Mi seguimiento» (qué apuesta, cuánto pusiste y a qué cuota), con tus ajustes (dinero inicial, importes y qué se apunta solo).</li>
-          <li><b>Para qué:</b> solo para que puedas entrar y ver tus apuestas en cualquier dispositivo. No enviamos publicidad, no vendemos ni compartimos tus datos y no los usamos para nada más.</li>
-          <li><b>Dónde:</b> en Firebase, el servicio de cuentas y base de datos de Google, que actúa como proveedor. Solo tú puedes leer tus apuestas.</li>
+          <li><b>Qué guardamos:</b> tu correo, tu contraseña (cifrada; nadie puede verla, ni siquiera nosotros) y las apuestas que tú apuntas en «Mi seguimiento» (qué apuesta, cuánto pusiste y a qué cuota), con tus ajustes (dinero inicial, importes y qué se apunta solo). También los mensajes que nos escribes y hasta cuándo tienes acceso.</li>
+          <li><b>Para qué:</b> solo para que puedas entrar, ver tus apuestas en cualquier dispositivo, contestarte y darte acceso. No enviamos publicidad, no vendemos ni compartimos tus datos y no los usamos para nada más.</li>
+          <li><b>Dónde:</b> en Firebase, el servicio de cuentas y base de datos de Google, que actúa como proveedor. Solo tú puedes leer tus apuestas. Tu correo y tus mensajes los vemos también nosotros, para contestarte.</li>
           <li><b>Correos:</b> solo los necesarios para la cuenta: confirmar tu dirección y cambiar la contraseña.</li>
           <li><b>Cuánto tiempo:</b> mientras tengas la cuenta. Puedes borrarla con todos sus datos cuando quieras desde esta misma página.</li>
           <li><b>Sin cuenta</b> también puedes usar «Mi seguimiento»: entonces se guardan solo en tu navegador y no salen de él.</li>

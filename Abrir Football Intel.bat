@@ -22,6 +22,8 @@ rem Los datos de la nube mandan: se descartan los cambios locales de server/data
 git checkout -q -- server/data
 git pull -q --ff-only
 if errorlevel 1 echo   No se han podido bajar: se usan los datos que ya habia en el ordenador.
+rem Web de pago: el historico llega cifrado y se abre con CLIENTES_KEY del .env
+node --env-file-if-exists=.env scripts\datos-privados.mjs abrir
 rem Ultima instantanea de partidos, cuotas y NBA desde la pagina publicada (no gasta peticiones de las APIs)
 node scripts\bajar-nube.mjs
 set ACTUALIZACION_AUTO=off

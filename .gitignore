@@ -19,6 +19,7 @@ server/data/*
 !server/data/secondaryFixtures.json
 !server/data/fixtureLog.json
 !server/data/settings.json
+# (con CLIENTES_KEY, history y dailyLog se guardan como .json.enc: ver scripts/datos-privados.mjs)
 # Elo propio (resultados que API-Football ya no vuelve a dar), calendario de Europa League y prueba de OddsPapi
 !server/data/eloStore.json
 !server/data/cupFixtures.json
