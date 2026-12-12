@@ -1,533 +1,945 @@
 {
- "v": 2,
- "at": "2026-12-12T14:47:43.533Z",
+ "v": 3,
+ "at": "2026-12-12T15:01:36.171Z",
  "liga5": {
-  "season": {
-   "league_id": 5,
-   "season": {
-    "id": 1091,
-    "name": "Bundesliga 26/27",
-    "year": 2026,
-    "start_date": "2026-07-01",
-    "end_date": "2027-06-30",
-    "is_current": true,
-    "stages": [
-     {
-      "stage": "regular-season",
-      "stage_name": "Regular season",
-      "matches": 306,
-      "rounds": 34,
-      "start_date": "2026-08-28",
-      "end_date": "2027-05-22"
-     }
-    ]
-   }
-  },
-  "teams": [
-   [
-    81,
-    "1. FC Heidenheim"
-   ],
-   [
-    1288,
-    "1. FC Kaiserslautern"
-   ],
-   [
-    94,
-    "1. FC Köln"
-   ],
-   [
-    1857,
-    "1. FC Lokomotive Leipzig"
-   ],
-   [
-    1287,
-    "1. FC Nürnberg"
-   ],
-   [
-    1840,
-    "1. FC Saarbrücken"
-   ],
-   [
-    83,
-    "1. FC Union Berlin"
-   ],
-   [
-    93,
-    "1. FSV Mainz 05"
-   ],
-   [
-    3785,
-    "Alemannia Aachen"
-   ],
-   [
-    1839,
-    "Arminia Bielefeld"
-   ],
-   [
-    85,
-    "Bayer 04 Leverkusen"
-   ],
-   [
-    92,
-    "Borussia Dortmund"
-   ],
-   [
-    95,
-    "Borussia M'gladbach"
-   ],
-   [
-    1295,
-    "Darmstadt 98"
-   ],
-   [
-    1830,
-    "Eintracht Braunschweig"
-   ],
-   [
-    87,
-    "Eintracht Frankfurt"
-   ],
-   [
-    1836,
-    "Energie Cottbus"
-   ],
-   [
-    1861,
-    "FC 08 Homburg"
-   ],
-   [
-    90,
-    "FC Augsburg"
-   ],
-   [
-    79,
-    "FC Bayern München"
-   ],
-   [
-    1847,
-    "FC Hansa Rostock"
-   ],
-   [
-    1294,
-    "FC Ingolstadt 04"
-   ],
-   [
-    1290,
-    "FC Schalke 04"
-   ],
-   [
-    91,
-    "FC St. Pauli"
-   ],
-   [
-    1291,
-    "Fortuna Düsseldorf"
-   ],
-   [
-    96,
-    "Hamburger SV"
-   ],
-   [
-    1289,
-    "Hannover 96"
-   ],
-   [
-    1832,
-    "Hertha BSC"
-   ],
-   [
-    1296,
-    "Holstein Kiel"
-   ],
-   [
-    1835,
-    "Karlsruher SC"
-   ],
-   [
-    6413,
-    "KFC Uerdingen 05"
-   ],
-   [
-    4736,
-    "Kickers Offenbach"
-   ],
-   [
-    3851,
-    "MSV Duisburg"
-   ],
-   [
-    80,
-    "RB Leipzig"
-   ],
-   [
-    1866,
-    "Rot-Weiss Essen"
-   ],
-   [
-    4017,
-    "SC Fortuna Köln"
-   ],
-   [
-    89,
-    "SC Freiburg"
-   ],
-   [
-    1293,
-    "SC Paderborn 07"
-   ],
-   [
-    4247,
-    "SC Rot-Weiß Oberhausen"
-   ],
-   [
-    1865,
-    "SG Dynamo Dresden"
-   ],
-   [
-    4134,
-    "SG Wattenscheid 09"
-   ],
-   [
-    7791,
-    "SpVg Blau-Weiß 90 Berlin"
-   ],
-   [
-    1292,
-    "SpVgg Greuther Fürth"
-   ],
-   [
-    4166,
-    "SpVgg Unterhaching"
-   ],
-   [
-    1860,
-    "SSV Ulm 1846"
-   ],
-   [
-    4734,
-    "Stuttgarter Kickers"
-   ],
-   [
-    1833,
-    "SV 07 Elversberg"
-   ],
-   [
-    2879,
-    "SV Waldhof Mannheim"
-   ],
-   [
-    88,
-    "SV Werder Bremen"
-   ],
-   [
-    4138,
-    "Tennis Borussia Berlin"
-   ]
-  ],
+  "sid": 1091,
   "squad": {
    "s": 200,
    "b": {
-    "team_id": 81,
-    "count": 29,
+    "team_id": 79,
+    "count": 30,
     "players": [
      {
-      "id": 2440,
-      "name": "Marnon Busch",
-      "short_name": "M. Busch",
+      "id": 3463,
+      "name": "Dayot Upamecano",
+      "short_name": "D. Upamecano",
       "position": "D",
       "jersey_number": 2,
-      "nationality": "Germany",
-      "date_of_birth": "1994-12-08",
+      "nationality": "France",
+      "date_of_birth": "1998-10-27",
       "availability": "available",
       "injury_type": "",
       "injury_expected_return": null,
-      "last_played_at": "2026-11-27T17:30:00Z",
-      "apps_365d": 27
+      "last_played_at": "2026-12-08T20:00:00Z",
+      "apps_365d": 41
      },
      {
-      "id": 2454,
-      "name": "Tim Siersleben",
-      "short_name": "T. Siersleben",
+      "id": 2458,
+      "name": "Kim Min-jae",
+      "short_name": "K. Min-jae",
+      "position": "D",
+      "jersey_number": 3,
+      "nationality": "South Korea",
+      "date_of_birth": "1996-11-15",
+      "availability": "available",
+      "injury_type": "",
+      "injury_expected_return": null,
+      "last_played_at": "2026-12-08T20:00:00Z",
+      "apps_365d": 39
+     },
+     {
+      "id": 2459,
+      "name": "Jonathan Tah",
+      "short_name": "J. Tah",
       "position": "D",
       "jersey_number": 4,
       "nationality": "Germany",
-      "date_of_birth": "2000-03-09",
+      "date_of_birth": "1996-02-11",
       "availability": "available",
       "injury_type": "",
       "injury_expected_return": null,
-      "last_played_at": "2026-12-06T12:30:00Z",
-      "apps_365d": 16
+      "last_played_at": "2026-12-04T19:30:00Z",
+      "apps_365d": 49
      },
      {
-      "id": 2438,
-      "name": "Patrick Mainka",
-      "short_name": "P. Mainka",
+      "id": 1350,
+      "name": "Nathaniel Brown",
+      "short_name": "N. Brown",
       "position": "D",
-      "jersey_number": 6,
+      "jersey_number": 11,
       "nationality": "Germany",
-      "date_of_birth": "1994-11-06",
+      "date_of_birth": "2003-06-16",
       "availability": "available",
       "injury_type": "",
       "injury_expected_return": null,
-      "last_played_at": "2026-12-06T12:30:00Z",
-      "apps_365d": 37
+      "last_played_at": "2026-12-08T20:00:00Z",
+      "apps_365d": 23
      },
      "(+26)"
     ]
    }
   },
   "stats": {
-   "s": 400,
+   "s": 200,
    "b": {
-    "error": true,
-    "status": 400,
-    "detail": {
-     "season_id": "Required: a season id from /api/v2/seasons/."
-    }
+    "team_id": 79,
+    "season_id": 1091,
+    "league_id": 5,
+    "count": 32,
+    "players": [
+     {
+      "player": {
+       "id": 2462,
+       "name": "Aleksandar Pavlović",
+       "short_name": "A. Pavlović"
+      },
+      "matches": 11,
+      "minutes": 904,
+      "avg_rating": 7.65,
+      "touches": 1208,
+      "goals": 2,
+      "goal_assist": 1,
+      "total_shots": 10,
+      "shots_on_target": 3,
+      "key_pass": 21,
+      "total_pass": 1081,
+      "accurate_pass": 998,
+      "total_long_balls": 46,
+      "accurate_long_balls": 32,
+      "total_cross": 5,
+      "accurate_cross": 1,
+      "total_contest": 7,
+      "won_contest": 6,
+      "duel_won": 33,
+      "duel_lost": 33,
+      "aerial_won": 6,
+      "aerial_lost": 4,
+      "total_tackle": 14,
+      "won_tackle": 7,
+      "total_clearance": 6,
+      "interception": 14,
+      "ball_recovery": 76,
+      "blocked_scoring_attempt": 4,
+      "dispossessed": 7,
+      "possession_lost": 107,
+      "was_fouled": 7,
+      "fouls": 14,
+      "yellow_card": 1,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 8,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 2,
+      "big_chance_missed": 0,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 1,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 7,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 1,
+      "ball_carries_count": 414,
+      "progressive_ball_carries_count": 31,
+      "total_progression": 1534,
+      "unsuccessful_touch": 9,
+      "accurate_opposition_half_passes": 692,
+      "total_opposition_half_passes": 748,
+      "accurate_own_half_passes": 306,
+      "total_own_half_passes": 333,
+      "expected_goals": 1.57,
+      "expected_assists": 2.61,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 1.66,
+      "total_ball_carries_distance": 3436.46,
+      "total_progressive_ball_carries_distance": 699.69
+     },
+     {
+      "player": {
+       "id": 2467,
+       "name": "Michael Olise",
+       "short_name": "M. Olise"
+      },
+      "matches": 11,
+      "minutes": 887,
+      "avg_rating": 7.92,
+      "touches": 928,
+      "goals": 7,
+      "goal_assist": 3,
+      "total_shots": 45,
+      "shots_on_target": 22,
+      "key_pass": 43,
+      "total_pass": 583,
+      "accurate_pass": 501,
+      "total_long_balls": 18,
+      "accurate_long_balls": 13,
+      "total_cross": 63,
+      "accurate_cross": 20,
+      "total_contest": 70,
+      "won_contest": 23,
+      "duel_won": 58,
+      "duel_lost": 80,
+      "aerial_won": 1,
+      "aerial_lost": 3,
+      "total_tackle": 14,
+      "won_tackle": 7,
+      "total_clearance": 5,
+      "interception": 7,
+      "ball_recovery": 40,
+      "blocked_scoring_attempt": 11,
+      "dispossessed": 19,
+      "possession_lost": 241,
+      "was_fouled": 20,
+      "fouls": 4,
+      "yellow_card": 1,
+      "red_card": 0,
+      "penalty_won": 1,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 9,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 8,
+      "big_chance_missed": 3,
+      "hit_woodwork": 5,
+      "last_man_tackle": 0,
+      "outfielder_block": 0,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 7,
+      "total_offside": 2,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 364,
+      "progressive_ball_carries_count": 83,
+      "total_progression": 2012,
+      "unsuccessful_touch": 38,
+      "accurate_opposition_half_passes": 418,
+      "total_opposition_half_passes": 489,
+      "accurate_own_half_passes": 83,
+      "total_own_half_passes": 94,
+      "expected_goals": 5.88,
+      "expected_assists": 5.14,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 6.68,
+      "total_ball_carries_distance": 3720.29,
+      "total_progressive_ball_carries_distance": 1548.99
+     },
+     {
+      "player": {
+       "id": 3463,
+       "name": "Dayot Upamecano",
+       "short_name": "D. Upamecano"
+      },
+      "matches": 11,
+      "minutes": 841,
+      "avg_rating": 7.37,
+      "touches": 866,
+      "goals": 3,
+      "goal_assist": 0,
+      "total_shots": 13,
+      "shots_on_target": 7,
+      "key_pass": 6,
+      "total_pass": 707,
+      "accurate_pass": 656,
+      "total_long_balls": 23,
+      "accurate_long_balls": 9,
+      "total_cross": 0,
+      "accurate_cross": 0,
+      "total_contest": 10,
+      "won_contest": 6,
+      "duel_won": 57,
+      "duel_lost": 48,
+      "aerial_won": 24,
+      "aerial_lost": 17,
+      "total_tackle": 25,
+      "won_tackle": 20,
+      "total_clearance": 39,
+      "interception": 15,
+      "ball_recovery": 64,
+      "blocked_scoring_attempt": 1,
+      "dispossessed": 5,
+      "possession_lost": 74,
+      "was_fouled": 2,
+      "fouls": 16,
+      "yellow_card": 3,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 10,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 1,
+      "big_chance_missed": 2,
+      "hit_woodwork": 1,
+      "last_man_tackle": 1,
+      "outfielder_block": 5,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 7,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 1,
+      "ball_carries_count": 277,
+      "progressive_ball_carries_count": 10,
+      "total_progression": 690,
+      "unsuccessful_touch": 8,
+      "accurate_opposition_half_passes": 339,
+      "total_opposition_half_passes": 371,
+      "accurate_own_half_passes": 317,
+      "total_own_half_passes": 336,
+      "expected_goals": 2.63,
+      "expected_assists": 0.83,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 3.53,
+      "total_ball_carries_distance": 2152.13,
+      "total_progressive_ball_carries_distance": 231.7
+     },
+     {
+      "player": {
+       "id": 2461,
+       "name": "Joshua Kimmich",
+       "short_name": "J. Kimmich"
+      },
+      "matches": 10,
+      "minutes": 791,
+      "avg_rating": 8.08,
+      "touches": 1053,
+      "goals": 1,
+      "goal_assist": 3,
+      "total_shots": 11,
+      "shots_on_target": 4,
+      "key_pass": 17,
+      "total_pass": 912,
+      "accurate_pass": 826,
+      "total_long_balls": 92,
+      "accurate_long_balls": 67,
+      "total_cross": 39,
+      "accurate_cross": 9,
+      "total_contest": 4,
+      "won_contest": 3,
+      "duel_won": 30,
+      "duel_lost": 17,
+      "aerial_won": 3,
+      "aerial_lost": 6,
+      "total_tackle": 13,
+      "won_tackle": 11,
+      "total_clearance": 4,
+      "interception": 14,
+      "ball_recovery": 53,
+      "blocked_scoring_attempt": 3,
+      "dispossessed": 2,
+      "possession_lost": 134,
+      "was_fouled": 11,
+      "fouls": 1,
+      "yellow_card": 0,
+      "red_card": 1,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 7,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 7,
+      "big_chance_missed": 0,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 3,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 7,
+      "total_offside": 1,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 372,
+      "progressive_ball_carries_count": 11,
+      "total_progression": 887,
+      "unsuccessful_touch": 11,
+      "accurate_opposition_half_passes": 582,
+      "total_opposition_half_passes": 655,
+      "accurate_own_half_passes": 244,
+      "total_own_half_passes": 257,
+      "expected_goals": 0.49,
+      "expected_assists": 4.13,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 0.5,
+      "total_ball_carries_distance": 2889.55,
+      "total_progressive_ball_carries_distance": 230.63
+     },
+     {
+      "player": {
+       "id": 2468,
+       "name": "Josip Stanišić",
+       "short_name": "J. Stanišić"
+      },
+      "matches": 12,
+      "minutes": 757,
+      "avg_rating": 6.84,
+      "touches": 700,
+      "goals": 0,
+      "goal_assist": 0,
+      "total_shots": 6,
+      "shots_on_target": 2,
+      "key_pass": 7,
+      "total_pass": 554,
+      "accurate_pass": 513,
+      "total_long_balls": 25,
+      "accurate_long_balls": 21,
+      "total_cross": 11,
+      "accurate_cross": 2,
+      "total_contest": 10,
+      "won_contest": 6,
+      "duel_won": 28,
+      "duel_lost": 31,
+      "aerial_won": 7,
+      "aerial_lost": 9,
+      "total_tackle": 11,
+      "won_tackle": 7,
+      "total_clearance": 10,
+      "interception": 4,
+      "ball_recovery": 50,
+      "blocked_scoring_attempt": 1,
+      "dispossessed": 6,
+      "possession_lost": 73,
+      "was_fouled": 4,
+      "fouls": 5,
+      "yellow_card": 2,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 7,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 1,
+      "big_chance_missed": 2,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 2,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 7,
+      "total_offside": 1,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 217,
+      "progressive_ball_carries_count": 23,
+      "total_progression": 697,
+      "unsuccessful_touch": 9,
+      "accurate_opposition_half_passes": 318,
+      "total_opposition_half_passes": 354,
+      "accurate_own_half_passes": 195,
+      "total_own_half_passes": 200,
+      "expected_goals": 0.44,
+      "expected_assists": 1.45,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 0.28,
+      "total_ball_carries_distance": 1941.4,
+      "total_progressive_ball_carries_distance": 523.69
+     },
+     "(+27)"
+    ]
    }
   }
  },
  "liga6": {
-  "season": {
-   "league_id": 6,
-   "season": {
-    "id": 1311,
-    "name": "Ligue 1 26/27",
-    "year": 2026,
-    "start_date": "2026-07-01",
-    "end_date": "2027-06-30",
-    "is_current": true,
-    "stages": [
-     {
-      "stage": "regular-season",
-      "stage_name": "Regular season",
-      "matches": 306,
-      "rounds": 34,
-      "start_date": "2026-08-21",
-      "end_date": "2027-05-29"
-     }
-    ]
-   }
-  },
-  "teams": [
-   [
-    7799,
-    "AC Avignonnais"
-   ],
-   [
-    5358,
-    "Ajaccio"
-   ],
-   [
-    109,
-    "AJ Auxerre"
-   ],
-   [
-    1307,
-    "Amiens SC"
-   ],
-   [
-    107,
-    "Angers"
-   ],
-   [
-    1750,
-    "Angoulême Charente FC"
-   ],
-   [
-    5334,
-    "Arles"
-   ],
-   [
-    1778,
-    "AS Cannes"
-   ],
-   [
-    1657,
-    "Châteauroux"
-   ],
-   [
-    1309,
-    "Clermont Foot"
-   ],
-   [
-    6005,
-    "CS Sedan"
-   ],
-   [
-    1305,
-    "Dijon"
-   ],
-   [
-    5279,
-    "FC Martigues"
-   ],
-   [
-    4837,
-    "FC Rouen"
-   ],
-   [
-    1304,
-    "GFC Ajaccio"
-   ],
-   [
-    1302,
-    "Girondins de Bordeaux"
-   ],
-   [
-    1635,
-    "Grenoble Foot 38"
-   ],
-   [
-    5355,
-    "Gueugnon"
-   ],
-   [
-    1299,
-    "Guingamp"
-   ],
-   [
-    1612,
-    "Istres FC"
-   ],
-   [
-    102,
-    "Le Havre"
-   ],
-   [
-    1619,
-    "Le Mans"
-   ],
-   [
-    110,
-    "Lorient"
-   ],
-   [
-    106,
-    "LOSC Lille"
-   ],
-   [
-    111,
-    "Metz"
-   ],
-   [
-    1301,
-    "Montpellier"
-   ],
-   [
-    1662,
-    "Mulhouse"
-   ],
-   [
-    1620,
-    "Nancy"
-   ],
-   [
-    113,
-    "Nantes"
-   ],
-   [
-    1308,
-    "Nîmes Olympique"
-   ],
-   [
-    103,
-    "OGC Nice"
-   ],
-   [
-    98,
-    "Olympique de Marseille"
-   ],
-   [
-    100,
-    "Olympique Lyonnais"
-   ],
-   [
-    108,
-    "Paris FC"
-   ],
-   [
-    114,
-    "Paris Saint-Germain"
-   ],
-   [
-    1747,
-    "Racing Club de France"
-   ],
-   [
-    99,
-    "RC Lens"
-   ],
-   [
-    112,
-    "RC Strasbourg"
-   ],
-   [
-    1686,
-    "Red Star FC"
-   ],
-   [
-    1699,
-    "Rodez AF"
-   ],
-   [
-    1300,
-    "Saint-Étienne"
-   ],
-   [
-    1297,
-    "SC Bastia"
-   ],
-   [
-    2597,
-    "SC Toulon"
-   ],
-   [
-    1618,
-    "Sochaux"
-   ],
-   [
-    105,
-    "Stade Brestois"
-   ],
-   [
-    1616,
-    "Stade de Reims"
-   ],
-   [
-    1613,
-    "Stade Lavallois"
-   ],
-   [
-    1298,
-    "Stade Malherbe Caen"
-   ],
-   [
-    97,
-    "Stade Rennais"
-   ],
-   [
-    1732,
-    "Thonon Evian Grand Genève F.C"
-   ]
-  ],
+  "sid": 1311,
   "squad": {
    "s": 200,
    "b": {
-    "team_id": 7799,
-    "count": 0,
-    "players": []
+    "team_id": 114,
+    "count": 26,
+    "players": [
+     {
+      "id": 4241,
+      "name": "Achraf Hakimi",
+      "short_name": "A. Hakimi",
+      "position": "D",
+      "jersey_number": 2,
+      "nationality": "Morocco",
+      "date_of_birth": "1998-11-04",
+      "availability": "available",
+      "injury_type": "",
+      "injury_expected_return": null,
+      "last_played_at": "2026-12-08T20:00:00Z",
+      "apps_365d": 35
+     },
+     {
+      "id": 2260,
+      "name": "Lucas Beraldo",
+      "short_name": "L. Beraldo",
+      "position": "D",
+      "jersey_number": 4,
+      "nationality": "Brazil",
+      "date_of_birth": "2003-11-24",
+      "availability": "injured",
+      "injury_type": "Calf Injury",
+      "injury_expected_return": "2026-12-26",
+      "last_played_at": "2026-12-04T19:45:00Z",
+      "apps_365d": 33
+     },
+     {
+      "id": 2244,
+      "name": "Marquinhos",
+      "short_name": "Marquinhos",
+      "position": "D",
+      "jersey_number": 5,
+      "nationality": "Brazil",
+      "date_of_birth": "1994-05-14",
+      "availability": "available",
+      "injury_type": "",
+      "injury_expected_return": null,
+      "last_played_at": "2026-12-04T19:45:00Z",
+      "apps_365d": 30
+     },
+     {
+      "id": 2259,
+      "name": "Ilya Zabarnyi",
+      "short_name": "I. Zabarnyi",
+      "position": "D",
+      "jersey_number": 6,
+      "nationality": "Ukraine",
+      "date_of_birth": "2002-09-01",
+      "availability": "available",
+      "injury_type": "",
+      "injury_expected_return": null,
+      "last_played_at": "2026-12-08T20:00:00Z",
+      "apps_365d": 34
+     },
+     "(+22)"
+    ]
    }
   },
   "stats": {
-   "s": 400,
+   "s": 200,
    "b": {
-    "error": true,
-    "status": 400,
-    "detail": {
-     "season_id": "Required: a season id from /api/v2/seasons/."
-    }
+    "team_id": 114,
+    "season_id": 1311,
+    "league_id": 6,
+    "count": 26,
+    "players": [
+     {
+      "player": {
+       "id": 2257,
+       "name": "Matvey Safonov",
+       "short_name": "M. Safonov"
+      },
+      "matches": 13,
+      "minutes": 1170,
+      "avg_rating": 7.32,
+      "touches": 377,
+      "goals": 0,
+      "goal_assist": 0,
+      "total_shots": 0,
+      "shots_on_target": 0,
+      "key_pass": 1,
+      "total_pass": 246,
+      "accurate_pass": 200,
+      "total_long_balls": 82,
+      "accurate_long_balls": 38,
+      "total_cross": 0,
+      "accurate_cross": 0,
+      "total_contest": 0,
+      "won_contest": 0,
+      "duel_won": 8,
+      "duel_lost": 0,
+      "aerial_won": 4,
+      "aerial_lost": 0,
+      "total_tackle": 0,
+      "won_tackle": 0,
+      "total_clearance": 16,
+      "interception": 0,
+      "ball_recovery": 88,
+      "blocked_scoring_attempt": 0,
+      "dispossessed": 0,
+      "possession_lost": 52,
+      "was_fouled": 5,
+      "fouls": 0,
+      "yellow_card": 0,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 1,
+      "saves": 36,
+      "goals_conceded": 12,
+      "punches": 3,
+      "high_claims": 0,
+      "good_high_claim": 4,
+      "accurate_keeper_sweeper": 11,
+      "total_keeper_sweeper": 11,
+      "big_chance_created": 0,
+      "big_chance_missed": 0,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 0,
+      "saved_shots_from_inside_the_box": 24,
+      "clearance_off_line": 0,
+      "challenge_lost": 0,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 51,
+      "progressive_ball_carries_count": 1,
+      "total_progression": 137,
+      "unsuccessful_touch": 0,
+      "accurate_opposition_half_passes": 15,
+      "total_opposition_half_passes": 41,
+      "accurate_own_half_passes": 185,
+      "total_own_half_passes": 205,
+      "expected_goals": 0,
+      "expected_assists": 0,
+      "goals_prevented": 3.03,
+      "keeper_save_value": 6.2,
+      "expected_goals_on_target": 0,
+      "total_ball_carries_distance": 342.43,
+      "total_progressive_ball_carries_distance": 57.21
+     },
+     {
+      "player": {
+       "id": 2243,
+       "name": "Warren Zaïre-Emery",
+       "short_name": "W. Zaïre-Emery"
+      },
+      "matches": 13,
+      "minutes": 1018,
+      "avg_rating": 6.85,
+      "touches": 991,
+      "goals": 0,
+      "goal_assist": 1,
+      "total_shots": 11,
+      "shots_on_target": 3,
+      "key_pass": 14,
+      "total_pass": 831,
+      "accurate_pass": 783,
+      "total_long_balls": 38,
+      "accurate_long_balls": 28,
+      "total_cross": 6,
+      "accurate_cross": 0,
+      "total_contest": 8,
+      "won_contest": 5,
+      "duel_won": 37,
+      "duel_lost": 38,
+      "aerial_won": 7,
+      "aerial_lost": 10,
+      "total_tackle": 18,
+      "won_tackle": 8,
+      "total_clearance": 10,
+      "interception": 7,
+      "ball_recovery": 66,
+      "blocked_scoring_attempt": 2,
+      "dispossessed": 13,
+      "possession_lost": 84,
+      "was_fouled": 7,
+      "fouls": 3,
+      "yellow_card": 0,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 10,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 3,
+      "big_chance_missed": 3,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 0,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 9,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 1,
+      "ball_carries_count": 330,
+      "progressive_ball_carries_count": 15,
+      "total_progression": 955,
+      "unsuccessful_touch": 11,
+      "accurate_opposition_half_passes": 469,
+      "total_opposition_half_passes": 501,
+      "accurate_own_half_passes": 314,
+      "total_own_half_passes": 330,
+      "expected_goals": 1.54,
+      "expected_assists": 0.95,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 1.11,
+      "total_ball_carries_distance": 2739.76,
+      "total_progressive_ball_carries_distance": 314.97
+     },
+     {
+      "player": {
+       "id": 2248,
+       "name": "Vitinha",
+       "short_name": "Vitinha"
+      },
+      "matches": 13,
+      "minutes": 829,
+      "avg_rating": 7.75,
+      "touches": 1225,
+      "goals": 1,
+      "goal_assist": 1,
+      "total_shots": 19,
+      "shots_on_target": 6,
+      "key_pass": 18,
+      "total_pass": 1128,
+      "accurate_pass": 1054,
+      "total_long_balls": 118,
+      "accurate_long_balls": 89,
+      "total_cross": 11,
+      "accurate_cross": 1,
+      "total_contest": 7,
+      "won_contest": 5,
+      "duel_won": 19,
+      "duel_lost": 17,
+      "aerial_won": 1,
+      "aerial_lost": 1,
+      "total_tackle": 10,
+      "won_tackle": 6,
+      "total_clearance": 12,
+      "interception": 11,
+      "ball_recovery": 54,
+      "blocked_scoring_attempt": 6,
+      "dispossessed": 4,
+      "possession_lost": 96,
+      "was_fouled": 3,
+      "fouls": 6,
+      "yellow_card": 2,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 7,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 4,
+      "big_chance_missed": 0,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 1,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 5,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 452,
+      "progressive_ball_carries_count": 16,
+      "total_progression": 1643,
+      "unsuccessful_touch": 5,
+      "accurate_opposition_half_passes": 637,
+      "total_opposition_half_passes": 702,
+      "accurate_own_half_passes": 417,
+      "total_own_half_passes": 426,
+      "expected_goals": 0.71,
+      "expected_assists": 2.33,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 1.45,
+      "total_ball_carries_distance": 3590.41,
+      "total_progressive_ball_carries_distance": 299.21
+     },
+     {
+      "player": {
+       "id": 749,
+       "name": "Ferran Torres",
+       "short_name": "F. Torres"
+      },
+      "matches": 13,
+      "minutes": 799,
+      "avg_rating": 7.1,
+      "touches": 315,
+      "goals": 6,
+      "goal_assist": 1,
+      "total_shots": 26,
+      "shots_on_target": 17,
+      "key_pass": 9,
+      "total_pass": 226,
+      "accurate_pass": 193,
+      "total_long_balls": 6,
+      "accurate_long_balls": 4,
+      "total_cross": 5,
+      "accurate_cross": 0,
+      "total_contest": 2,
+      "won_contest": 1,
+      "duel_won": 25,
+      "duel_lost": 27,
+      "aerial_won": 6,
+      "aerial_lost": 9,
+      "total_tackle": 4,
+      "won_tackle": 3,
+      "total_clearance": 2,
+      "interception": 3,
+      "ball_recovery": 14,
+      "blocked_scoring_attempt": 2,
+      "dispossessed": 10,
+      "possession_lost": 66,
+      "was_fouled": 14,
+      "fouls": 3,
+      "yellow_card": 0,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 7,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 1,
+      "big_chance_missed": 7,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 0,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 0,
+      "challenge_lost": 5,
+      "total_offside": 5,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 0,
+      "ball_carries_count": 69,
+      "progressive_ball_carries_count": 7,
+      "total_progression": 106,
+      "unsuccessful_touch": 14,
+      "accurate_opposition_half_passes": 131,
+      "total_opposition_half_passes": 162,
+      "accurate_own_half_passes": 62,
+      "total_own_half_passes": 64,
+      "expected_goals": 3.94,
+      "expected_assists": 1.32,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 5.13,
+      "total_ball_carries_distance": 541.96,
+      "total_progressive_ball_carries_distance": 83.21
+     },
+     {
+      "player": {
+       "id": 2245,
+       "name": "Willian Pacho",
+       "short_name": "W. Pacho"
+      },
+      "matches": 13,
+      "minutes": 758,
+      "avg_rating": 7,
+      "touches": 664,
+      "goals": 0,
+      "goal_assist": 0,
+      "total_shots": 1,
+      "shots_on_target": 0,
+      "key_pass": 0,
+      "total_pass": 593,
+      "accurate_pass": 571,
+      "total_long_balls": 27,
+      "accurate_long_balls": 18,
+      "total_cross": 0,
+      "accurate_cross": 0,
+      "total_contest": 0,
+      "won_contest": 0,
+      "duel_won": 29,
+      "duel_lost": 18,
+      "aerial_won": 11,
+      "aerial_lost": 13,
+      "total_tackle": 15,
+      "won_tackle": 10,
+      "total_clearance": 19,
+      "interception": 8,
+      "ball_recovery": 47,
+      "blocked_scoring_attempt": 0,
+      "dispossessed": 0,
+      "possession_lost": 26,
+      "was_fouled": 3,
+      "fouls": 3,
+      "yellow_card": 0,
+      "red_card": 0,
+      "penalty_won": 0,
+      "penalty_miss": 0,
+      "penalty_conceded": 0,
+      "penalty_save": 0,
+      "penalty_faced": 0,
+      "saves": 0,
+      "goals_conceded": 8,
+      "punches": 0,
+      "high_claims": 0,
+      "good_high_claim": 0,
+      "accurate_keeper_sweeper": 0,
+      "total_keeper_sweeper": 0,
+      "big_chance_created": 0,
+      "big_chance_missed": 0,
+      "hit_woodwork": 0,
+      "last_man_tackle": 0,
+      "outfielder_block": 6,
+      "saved_shots_from_inside_the_box": 0,
+      "clearance_off_line": 1,
+      "challenge_lost": 2,
+      "total_offside": 0,
+      "error_lead_to_a_goal": 0,
+      "error_lead_to_a_shot": 1,
+      "ball_carries_count": 176,
+      "progressive_ball_carries_count": 1,
+      "total_progression": 476,
+      "unsuccessful_touch": 3,
+      "accurate_opposition_half_passes": 166,
+      "total_opposition_half_passes": 178,
+      "accurate_own_half_passes": 405,
+      "total_own_half_passes": 415,
+      "expected_goals": 0.06,
+      "expected_assists": 0.1,
+      "goals_prevented": 0,
+      "keeper_save_value": 0,
+      "expected_goals_on_target": 0,
+      "total_ball_carries_distance": 1219.94,
+      "total_progressive_ball_carries_distance": 29.23
+     },
+     "(+21)"
+    ]
    }
   }
  },
