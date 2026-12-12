@@ -178,7 +178,7 @@ src/tabs/          Las 10 pestañas
 4. **Monte Carlo** (20.000 simulaciones) con incertidumbre de parámetros (λ ~ Gamma).
 5. **Ajustes**: bajas ponderadas por estado, XI confirmado, descanso, carga, fuerza de liga en Europa.
 6. **Córneres/tarjetas/faltas**: binomial negativa. **Jugadores**: tasas por 90' contraídas × minutos esperados si juega × factor del partido; calibradas con el mercado cuando hay cuotas.
-7. **Valor**: margen eliminado con el método de potencia; probabilidad estimada = mezcla modelo/mercado (modelo 25-45 % con xG, 20-40 % sin xG); VE = p × cuota − 1; umbral +2 %.
+7. **Valor**: margen eliminado con el método de potencia; probabilidad estimada = mezcla modelo/mercado (el modelo pesa un 5-10 %: en 4.533 partidos de 2023-2026, cuando se separaba del mercado acertaba el mercado); VE = p × cuota − 1; umbral +2 %.
 8. **Confianza** y **control de calidad de 10 puntos** (los fallos críticos rebajan o descartan).
 9. **Corrección de sesgo sistemático**: en cada tipo de selección (con xG y sin xG por separado, mínimo 8 partidos) se mide la desviación media del modelo frente al mercado sin margen y se resta, para que solo cuente como valor lo específico de cada partido.
 12. **Enfrentamientos directos**: cada partido muestra los últimos 5 enfrentamientos (football-data.org, todas las competiciones y temporadas), con el balance del local, goles por partido, ambos marcan y más de 2.5. Se piden al abrir el partido y se guardan 24 h. Es contexto: el modelo no lo usa.

@@ -2,7 +2,7 @@
 import { footPropQuotes } from './footProps';
 import { leaguePlayers, updateLeagueLogs } from './leagueLogs';
 import type { Fixture, Player, Team } from '../src/types';
-import { bsdAbsence, bsdOuts, bsdStatRow, type BsdLineups } from './providers/bsd';
+import { bsdAbsence, bsdOuts, bsdPlayer, bsdStatRow, type BsdLineups } from './providers/bsd';
 import { opScorers, opShouldRefresh, opToSelections, type OpFixture, type OpMarket } from './providers/oddsPapi';
 
 let fails = 0;
@@ -109,6 +109,8 @@ ok(footPropQuotes(store, [{ ...fx, status: 'finalizado' } as Fixture], teams, pl
   ok(bsdOuts(l('confirmed'), 'home').map((o) => o.id).join() === '9' && bsdOuts(l('predicted'), 'home').length === 3 && bsdOuts(l('confirmed'), 'away').length === 0, 'BSD: con el XI oficial, un convocado deja de ser baja');
   const s = bsdAbsence({ id: 1, name: 'x', status: 'suspended', reason: 'yellow_card_accumulation_suspension' }), i = bsdAbsence({ id: 1, name: 'x', status: 'injured', reason: 'Hamstring Injury' }), d = bsdAbsence({ id: 1, name: 'x', status: 'doubtful', reason: '' });
   ok(s.type === 'sancion' && /amarillas/.test(s.detail) && i.type === 'lesion' && /isquio/.test(i.detail) && d.status === 'duda', 'BSD: lesión, sanción y duda');
+  const pb = bsdPlayer({ player: { id: 7, name: 'Uno' }, matches: 10, minutes: 620, goals: 4, expected_goals: 3.1, expected_assists: 1.2 }, 'F', 'T', 11, { name: 'ficticio', fetchedAt: '', verification: 'ficticio' });
+  ok(pb?.position === 'FW' && pb.starts === 7 && pb.startProb === 0.64 && pb.xg === 3.1 && bsdPlayer({ player: { id: 8, name: 'Dos' }, matches: 0, minutes: 0 }, 'D', 'T', 11, pb.source!) === undefined, 'BSD: jugador con titularidades estimadas por minutos; sin minutos no entra');
   const h = { total_shots: 10, shots_on_target: 3, corner_kicks: 4, xg: { actual: 1.2 } }, a = { total_shots: 5, xg: { actual: 0.4 } };
   const r1 = bsdStatRow(h, a, false), r2 = bsdStatRow(h, a, true);
   ok(r1?.hxg === 1.2 && r1.axg === 0.4 && r1.hc === 4 && r1.ac === undefined && r2?.hxg === undefined && r2?.hs === 10 && bsdStatRow(undefined, a, false) === undefined, 'BSD: estadísticas; el xG estimado no se usa');

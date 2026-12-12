@@ -232,8 +232,8 @@ import('./combos').then(() => undefined);
   // Cuota aproximada: probabilidad estimada y margen de la casa; nunca para el 1X2 (ese tiene cuota real)
   const base0 = an.selections[0];
   const btts = withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.6 });
-  ok(!!btts && btts.oddsEstimated === true && btts.odds === 1.44 && withEstimatedOdds({ ...base0, odds: undefined }) === undefined && withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.3 }) === undefined,
-    `cuota aproximada de ambos marcan al 60 %: ${btts?.odds} (margen 15 %); ni para el 1X2 ni fuera de 1,15–2,50`);
+  ok(!!btts && btts.oddsEstimated === true && btts.odds === 1.55 && withEstimatedOdds({ ...base0, odds: undefined }) === undefined && withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.3 }) === undefined,
+    `cuota aproximada de ambos marcan al 60 %: ${btts?.odds} (margen 7 %); ni para el 1X2 ni fuera de 1,15–2,50`);
   ok(combos.every((e) => e.legs.filter((l) => l.estOdds).length <= Math.ceil(e.legs.length / 2)) && (simple ? !simple.legs[0].estOdds : true),
     'como mucho la mitad de las patas con cuota aproximada; la simple siempre con cuota real');
   const far = pickSingle(weak.map((s, i) => ({ ...s, odds: i === 0 ? 2.05 : 3 })));

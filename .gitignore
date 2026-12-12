@@ -20,6 +20,5 @@ server/data/*
 !server/data/eloStore.json
 !server/data/cupFixtures.json
 !server/data/quota-oddspapi.json
-!server/data/bsdProbe.json
 !server/data/winamaxMercados.json
 *.tmp

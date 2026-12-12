@@ -149,7 +149,12 @@ export function analyze(ds: Dataset, book: string = BOOK_REFERENCE): Analysis {
       // Sin referencia: se quita el margen de la casa (de las tres) que tenga el mercado completo con menor margen
       let best: { book: string; prices: number[]; mg: number } | undefined;
       for (const b of ALLOWED_BOOKS) {
-        const ps = list.map((s) => bookIdx.get(`${fx.id}|${s.id}`)?.find((q) => q.bookmaker === b)?.price);
+        const qb = list.map((s) => bookIdx.get(`${fx.id}|${s.id}`)?.find((q) => q.bookmaker === b));
+        const ps = qb.map((q) => q?.price);
+        // Cuotas viejas de otra casa (más de 12 h por detrás de las de Winamax) no valen: crearían ventajas falsas
+        const t = (q?: OddsQuote) => (q ? new Date(q.fetchedAt).getTime() : 0);
+        const play = bookIdx.get(`${fx.id}|${list[0].id}`)?.find((q) => q.bookmaker === PLAY_BOOK);
+        if (play && t(qb[0]) < t(play) - 12 * 3600e3) continue;
         if (ps.every((p) => p)) { const mg = overround(ps as number[]); if (!best || mg < best.mg) best = { book: b, prices: ps as number[], mg }; }
       }
       if (best) {
@@ -246,10 +251,10 @@ function evaluateSelection(
   }
   // ---------- Calidad de datos y mezcla modelo/mercado ----------
   const dataQ = (m.usesXg ? 1 : 0.55) * clamp(m.sampleSize / 10, 0.3, 1) * (s.dataGaps.length ? 0.75 : 1);
-  // El modelo pesa más cuanto mejores son los datos; nunca sustituye por completo al mercado.
-  // Medido con datos reales: el modelo se desvía ~10 pp del mercado sin margen tanto con xG (Premier) como sin él.
-  // El mercado pesa más siempre; con xG el modelo pesa algo más (25-45 %) que sin él (20-40 %).
-  const modelWeight = fair !== undefined ? (m.usesXg ? 0.25 + 0.2 * dataQ : 0.2 + 0.2 * dataQ) : 1;
+  // Con cuota de mercado, manda el mercado. Medido en 4.533 partidos (2023-2026): cualquier peso del modelo empeora el
+  // pronóstico y, cuando el modelo daba 20 puntos más que el mercado, acertaba el mercado (67 % modelo, 42 % mercado,
+  // 41 % real). Con xG (416 partidos de 2026/27) ayuda algo en goles y nada en el resultado: se deja un peso pequeño.
+  const modelWeight = fair !== undefined ? (m.usesXg ? 0.05 + 0.05 * dataQ : 0.05) : 1;
   const estimated = fair !== undefined ? modelWeight * s.prob + (1 - modelWeight) * fair : s.prob;
   const ev = q ? expectedValue(estimated, q.price) : undefined;
   const edge = implied !== undefined ? estimated - implied : undefined;

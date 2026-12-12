@@ -403,8 +403,9 @@ export function buildMatchModel(fx: Fixture, ds: Dataset, reg: Regression, avgs:
     notes.push(`Cruce europeo: ajuste por fuerza relativa de liga (${ht.leagueId} ${LEAGUE_STRENGTH[ht.leagueId]} vs ${at.leagueId} ${LEAGUE_STRENGTH[at.leagueId]}). Supuesto, no dato.`);
   }
   // λ base = media × ataque relativo × defensa relativa del rival × factor campo
-  let baseLambdaH = teamAvg * home.attackIdx * away.defenceIdx * hf * Math.sqrt(sH);
-  let baseLambdaA = teamAvg * away.attackIdx * home.defenceIdx * (2 - hf) * Math.sqrt(sA);
+  // Elevado a 0,8: las diferencias entre equipos se quedan algo más cerca de la media (mejor pronóstico en 4.533 partidos)
+  let baseLambdaH = teamAvg * Math.pow(home.attackIdx * away.defenceIdx, 0.8) * hf * Math.sqrt(sH);
+  let baseLambdaA = teamAvg * Math.pow(away.attackIdx * home.defenceIdx, 0.8) * (2 - hf) * Math.sqrt(sA);
   const eloTxt = eloOk ? `Elo propio ${ht.short} ${ht.elo!.rating} / ${at.short} ${at.elo!.rating} (${Math.round(1 / gpe)} puntos ≈ 1 gol)` : '';
   if (eloOnly) {
     // Sin forma reciente: goles totales de la competición y diferencia según el Elo

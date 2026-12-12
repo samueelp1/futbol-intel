@@ -3,7 +3,7 @@
 // Comprobado el 12/12/2026 contra nuestras fuentes: mismos resultados en los 73 partidos terminados comparados, tiros y
 // córneres iguales a football-data.co.uk en las 5 grandes ligas. No dice de dónde saca los datos: complementa, nunca
 // es la única fuente de lo que ya teníamos. Su licencia permite mostrarlos en una web y guardarlos para uso propio.
-import type { Availability, CompetitionId } from '../../src/types';
+import type { Availability, CompetitionId, Player, Position, SourceRef } from '../../src/types';
 import { cachedJson, readJsonFile, sleep, writeJsonFile } from '../util';
 import type { CoUkRow } from './footballDataCoUk';
 
@@ -73,6 +73,41 @@ export function bsdOuts(l: BsdLineups, side: 'home' | 'away'): BsdOut[] {
   if (l.lineup_status !== 'confirmed' || !l.lineups) return outs;
   const called = new Set([...l.lineups[side].players, ...(l.lineups[side].substitutes ?? [])].map((p) => p.id));
   return outs.filter((o) => !called.has(o.id));
+}
+
+// ---------- Plantilla y totales de temporada de cada jugador (Bundesliga y Ligue 1) ----------
+interface SquadRes { players?: { id: number; position?: string }[] }
+export interface BsdPlayerStats {
+  player: { id: number; name: string; short_name?: string }; matches?: number; minutes?: number; goals?: number; goal_assist?: number;
+  total_shots?: number; shots_on_target?: number; fouls?: number; yellow_card?: number; red_card?: number; expected_goals?: number; expected_assists?: number;
+}
+const POS: Record<string, Position> = { G: 'GK', D: 'DF', M: 'MF', F: 'FW', A: 'FW' };
+
+/**
+ * Jugador de la app. BSD no da las titularidades: se estiman con los minutos (80 por titularidad y 20 por suplencia) y
+ * se marcan como estimadas.
+ */
+export function bsdPlayer(r: BsdPlayerStats, position: string | undefined, teamId: string, teamGames: number, source: SourceRef): Player | undefined {
+  const min = r.minutes ?? 0, apps = r.matches ?? 0, pos = POS[(position ?? '')[0]?.toUpperCase() ?? ''];
+  if (min <= 0 || apps <= 0 || !pos) return undefined;
+  const starts = Math.max(0, Math.min(apps, Math.round((min - 20 * apps) / 60)));
+  return {
+    id: `BSD-${r.player.id}`, name: r.player.name, aliases: r.player.short_name ? [r.player.short_name] : [], teamId, position: pos,
+    apps, starts, minutes: min, goals: r.goals ?? 0, xg: r.expected_goals, xa: r.expected_assists, assists: r.goal_assist ?? 0,
+    shots: r.total_shots, sot: r.shots_on_target, fouls: r.fouls, yellow: r.yellow_card ?? 0, red: r.red_card,
+    startProb: +Math.min(0.97, starts / Math.max(apps, teamGames)).toFixed(2), startProbEstimated: true,
+    minutesIfStart: starts ? Math.max(55, Math.min(90, Math.round((min - 20 * (apps - starts)) / starts))) : 75, source,
+  };
+}
+
+/** Jugadores de un equipo con sus totales de liga (2 consultas; se guardan 12 h). */
+export async function bsdTeamPlayers(comp: CompetitionId, team: { bsdId: number; seasonId: number; id: string; games: number }, key: string): Promise<Player[]> {
+  const sq = await get<SquadRes>(key, `/teams/${team.bsdId}/squad/`, 720);
+  const st = await get<{ players?: BsdPlayerStats[] }>(key, `/teams/${team.bsdId}/player-stats/?season_id=${team.seasonId}&league_id=${BSD_LEAGUES[comp]}`, 720);
+  const pos = new Map((sq.data.players ?? []).map((p) => [p.id, p.position]));
+  const src: SourceRef = { name: 'BSD — estadísticas de jugadores', url: BSD_URL, fetchedAt: st.fetchedAt, verification: 'no_verificado' };
+  // Solo los que siguen en la plantilla
+  return (st.data.players ?? []).filter((p) => pos.has(p.player.id)).flatMap((p) => bsdPlayer(p, pos.get(p.player.id), team.id, team.games, src) ?? []);
 }
 
 // ---------- Estadísticas de partidos terminados ----------

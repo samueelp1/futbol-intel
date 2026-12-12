@@ -55,8 +55,8 @@ const settleable = (s: EvaluatedSelection) => {
  * de la casa en ese mercado. Se marca como aproximada en todas partes: hay que comprobarla en la casa antes de apostar.
  */
 const EST_FAMILIES = /^(BTTS|OU:(1\.5|2\.5|3\.5)|TT:[HA]:(0\.5|1\.5)|CRN:\d+\.5)$/;
-/** Margen de Winamax en estos mercados: 14-16 % de media en las cuotas reales recibidas el 12/12/2026. */
-const EST_MARGIN: Record<string, number> = { goles: 1.15, corneres: 1.15 };
+/** Margen de Winamax España en estos mercados (cuotas reales del 12/12/2026: goles 6-8 %, córneres 12 %). */
+const EST_MARGIN: Record<string, number> = { goles: 1.07, corneres: 1.12 };
 export const EST_ODDS_RANGE: [number, number] = [1.15, 2.5];
 export function withEstimatedOdds(s: EvaluatedSelection): EvaluatedSelection | undefined {
   if (s.odds || !EST_FAMILIES.test(s.family)) return undefined;

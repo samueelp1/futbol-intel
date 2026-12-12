@@ -18,7 +18,7 @@ import { matchesPlayer } from '../src/lib/names';
 import { PLAY_BOOK } from '../src/lib/evaluate';
 import { addSecondaryLeagues, secondaryTeamId } from './secondaryLeagues';
 import { buildElo } from './elo';
-import { BSD_LEAGUES, BSD_URL, bsdAbsence, bsdEvents, bsdLineups, bsdOuts, bsdReferee, bsdStats, type BsdEvent } from './providers/bsd';
+import { BSD_LEAGUES, BSD_URL, bsdAbsence, bsdEvents, bsdLineups, bsdOuts, bsdReferee, bsdStats, bsdTeamPlayers, type BsdEvent } from './providers/bsd';
 import { bestTeam, matchFixtures, normName, readJsonFile, teamSimilarity, writeJsonFile } from './util';
 
 export interface Keys {
@@ -698,6 +698,23 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
           if (!fx.ht && typeof e.home_score_ht === 'number' && typeof e.away_score_ht === 'number') fx.ht = { home: e.home_score_ht, away: e.away_score_ht };
         }
       }
+    }
+    // Jugadores de Bundesliga y Ligue 1 (sin otra fuente): sirven para medir cuánto pesa cada baja
+    for (const c of ['BL1', 'FL1'] as const) {
+      const ids = new Map<string, { bsdId: number; seasonId: number }>();
+      for (const f of fixtures) {
+        const e = f.competition === c ? evOf.get(f.id) : undefined;
+        if (e?.season_id) { ids.set(f.homeId, { bsdId: e.home_team_id, seasonId: e.season_id }); ids.set(f.awayId, { bsdId: e.away_team_id, seasonId: e.season_id }); }
+      }
+      let n = 0;
+      try {
+        for (const [id, x] of ids) {
+          if (players.some((p) => p.teamId === id)) continue;
+          const ps = await bsdTeamPlayers(c, { ...x, id, games: teams[id].played ?? teams[id].season?.played ?? 0 }, keys.bsd);
+          players.push(...ps); n += ps.length;
+        }
+      } catch (e) { warnings.push({ level: 'warn', source: 'BSD', message: `Jugadores de ${c}: ${(e as Error).message}` }); }
+      if (n) { playersOk = true; sources.push(src(`${c}: ${n} jugadores (goles, xG, tiros y minutos; titularidades estimadas)`, nowIso)); }
     }
     // Bajas y alineaciones de los próximos 4 días (las ligas secundarias no tienen datos de jugadores: no se piden).
     // Cerca del partido se pregunta en cada ejecución: la oficial suele salir entre 75 y 45 min antes.

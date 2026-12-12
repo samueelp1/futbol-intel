@@ -41,7 +41,7 @@ export function Markets() {
       }>
         <SelectionTable rows={rows} max={60} initialSort={g === 'ALL' ? 'ev' : 'est'} />
         <div className="tiny muted" style={{ marginTop: 8 }}>
-          <b>P. implícita</b> = 1/cuota. <b>P. mercado s/margen</b>: margen eliminado por el método de potencia en mercados completos. <b>P. estimada</b>: mezcla del modelo con el mercado (el modelo pesa 25-45 % con xG y 20-40 % sin xG, según la calidad de los datos) para no sobreestimar ventajas.
+          <b>P. implícita</b> = 1/cuota. <b>P. mercado s/margen</b>: margen eliminado por el método de potencia en mercados completos. <b>P. estimada</b>: mezcla del modelo con el mercado (manda el mercado: el modelo pesa un 5-10 %) para no sobreestimar ventajas.
           <b> VE</b> = p × cuota − 1. Una selección probable no es necesariamente rentable.
         </div>
       </Card>
