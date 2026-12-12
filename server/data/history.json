@@ -4118,7 +4118,9 @@
     "modelProb": 0.8347039136817251,
     "fairProb": 0.6034819495634275,
     "ev": -0.014265292677454244,
-    "confidence": "Sin recomendación"
+    "confidence": "Sin recomendación",
+    "result": "ganada",
+    "score": "0-6"
    },
    {
     "fixtureId": "FD-564782",
@@ -4497,7 +4499,9 @@
     "modelProb": 0.590366391300597,
     "fairProb": 0.5737363651187963,
     "ev": -0.10850682321786198,
-    "confidence": "Media"
+    "confidence": "Media",
+    "result": "ganada",
+    "score": "2-2"
    },
    {
     "fixtureId": "FD-559598",
@@ -4971,7 +4975,10 @@
   "jointProb": 0.10134302438273733,
   "stake": 1,
   "demo": false,
-  "result": "pendiente"
+  "result": "perdida",
+  "closingOdds": 9.5,
+  "settledAt": "2026-12-12T19:31:19.514Z",
+  "settledBy": "auto"
  },
  {
   "id": "FD-564780|1X2:D|previa",
@@ -14092,6 +14099,38 @@
   ],
   "totalOdds": 7,
   "jointProb": 0.14644988605119824,
+  "stake": 1,
+  "demo": false,
+  "result": "pendiente"
+ },
+ {
+  "id": "FD-559598|1X2:H|alineaciones",
+  "key": "FD-559598|1X2:H|alineaciones",
+  "createdAt": "2026-12-12T19:31:19.497Z",
+  "phase": "alineaciones",
+  "kind": "simple",
+  "status": "recomendada",
+  "legs": [
+   {
+    "fixtureId": "FD-559598",
+    "fixtureLabel": "Stade Brestois 29 vs ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00Z",
+    "competition": "FL1",
+    "selectionId": "1X2:H",
+    "group": "resultado",
+    "marketLabel": "1X2",
+    "selectionLabel": "Gana Brest",
+    "odds": 1.82,
+    "bookmaker": "Winamax",
+    "estimatedProb": 0.5604436257808203,
+    "modelProb": 0.6140900163995037,
+    "fairProb": 0.5544829157120778,
+    "ev": 0.020007398921092934,
+    "confidence": "Alta"
+   }
+  ],
+  "totalOdds": 1.82,
+  "jointProb": 0.5604436257808203,
   "stake": 1,
   "demo": false,
   "result": "pendiente"
