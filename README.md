@@ -28,7 +28,7 @@ Copia `.env.example` a `.env` y rellena lo que tengas. Reinicia `npm run dev`.
 |---|---|---|---|
 | `FOOTBALL_DATA_KEY` (**obligatoria**) | [football-data.org](https://www.football-data.org/client/register) | Calendario, resultados (forma), clasificaciones, árbitro | 10 req/min. PL, PD, BL1, SA, FL1, CL. **EL no incluida** |
 | `API_FOOTBALL_KEY` | [API-Football](https://dashboard.api-football.com/register) | Lesiones/sanciones, XI confirmados (~1 h antes), contraste de calendario | 100 req/día. **Gratis: solo ayer/hoy/mañana y sin estadísticas de la temporada actual** (jugadores pendientes) |
-| (sin clave) | [football-data.co.uk](https://www.football-data.co.uk) | Tiros, a puerta, córneres, faltas y tarjetas por partido (5 ligas); árbitros y designaciones (Inglaterra) | CSV gratuitos, ~2 actualizaciones/semana |
+| (sin clave) | [football-data.co.uk](https://www.football-data.co.uk) | xG, tiros, a puerta, córneres, faltas y tarjetas por partido (5 ligas); árbitros y designaciones (Inglaterra) | CSV gratuitos, ~2 actualizaciones/semana |
 | (sin clave) | [Fantasy Premier League](https://fantasy.premierleague.com) | Jugadores de la Premier con xG/xA, bajas oficiales y registro partido a partido (minutos, titularidad, goles, asistencias, amarillas) | API pública |
 | (sin clave) | [premierleague.com](https://www.premierleague.com/stats) | Tiros (bloqueados incluidos), tiros a puerta y faltas de cada jugador de la Premier en la temporada | API que usa la propia web (no documentada; si falla, última copia guardada) |
 | (clave pública de la web) | [laliga.com](https://www.laliga.com/estadisticas-avanzadas) | Jugadores de LaLiga: minutos, titularidades, goles, asistencias, tiros, tiros a puerta, faltas, tarjetas | API que usa la propia web (no documentada; si falla, última copia guardada) |
@@ -56,7 +56,8 @@ Los nombres de equipos se cruzan entre proveedores exigiendo coincidencia de loc
 
 ### Qué NO está conectado (y se muestra como «pendiente de conexión»)
 
-- **xG/xGA fuera de la Premier y posesión**: el xG de la Premier sale del Fantasy Premier League (suma del xG de los jugadores en cada jornada; las jornadas dobles se omiten). El resto de ligas y la Champions usan goles reales y su confianza máxima es **media**.
+- **xG/xGA en competiciones europeas y posesión**: el xG de las 5 grandes ligas (y Portugal, Países Bajos y Turquía) sale de football-data.co.uk, que lo publica desde 2026/27; en la Premier, el Fantasy cubre los partidos que aún no estén. En Champions y Europa League no hay xG: esos partidos cuentan con sus goles. Si a un equipo le falta xG en más del 40 % de sus últimos 10 partidos, se usan solo goles y la confianza máxima es **media**.
+  Comprobado el 12/12/2026 con 797 partidos de 10 ligas de esta temporada: con 70 % xG el error (log-loss 1X2) baja de 0,998 a 0,982 frente a usar solo goles.
 - **Cuotas de córneres y tarjetas**: la app calcula sus probabilidades, pero no su valor esperado. Tampoco las de **jugadores**: Winamax no las publica en The Odds API (ver abajo); puedes escribir tu cuota de Winamax en el detalle de cada selección.
 - **Jugadores de Bundesliga, Ligue 1 y competiciones europeas** y **árbitros fuera de Inglaterra**: sin fuente oficial completa (bundesliga.com no da tiros a puerta, minutos ni titularidades; ligue1.com no da titularidades; uefa.com tiene muy pocos partidos por jugador). Understat y similares se descartaron.
 

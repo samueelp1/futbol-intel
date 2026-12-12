@@ -130,13 +130,16 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   }
   /** Córneres de un partido jugado (para liquidar apuestas de córneres) */
   const cornersOf = (fdId: number) => { const r = statsOf.get(fdId) as unknown as { hc?: number; ac?: number } | undefined; return r && r.hc !== undefined && r.ac !== undefined ? { home: r.hc, away: r.ac } : undefined; };
-  // ---------- 1c) xG y xGA por partido de la Premier (suma del xG de los jugadores en el Fantasy Premier League) ----------
+  // ---------- 1c) xG y xGA por partido: football-data.co.uk (5 grandes ligas) y, en la Premier, el Fantasy para lo que aún no esté ----------
   const xgOf = new Map<number, { h: number; a: number }>();
+  for (const [id, r] of statsOf) if (r.hxg !== undefined && r.axg !== undefined) xgOf.set(id, { h: r.hxg, a: r.axg });
+  const xgComps = new Map<CompetitionId, number>();
+  for (const m of finished) if (xgOf.has(m.id)) xgComps.set(m.comp, (xgComps.get(m.comp) ?? 0) + 1);
   if (opts.competitions.includes('PL')) {
     try {
       const x = await fplTeamXg(opts.force.has('partidos'));
       const pairs = matchFixtures(x.rows, finished.filter((m) => m.comp === 'PL'), (r) => ({ home: r.home, away: r.away, at: r.at }), (m) => ({ home: m.homeTeam.name, away: m.awayTeam.name, at: m.utcDate }));
-      for (const [r, m] of pairs) xgOf.set(m.id, { h: r.hxg, a: r.axg });
+      for (const [r, m] of pairs) if (!xgOf.has(m.id)) { xgOf.set(m.id, { h: r.hxg, a: r.axg }); xgComps.set('PL', (xgComps.get('PL') ?? 0) + 1); }
       sources.push({ name: `Fantasy Premier League — xG de ${pairs.size} partidos (${x.gameweeks} jornadas)`, url: 'https://fantasy.premierleague.com', fetchedAt: x.fetchedAt, verification: 'verificado' });
       if (x.skippedDouble) warnings.push({ level: 'info', source: 'Fantasy Premier League', message: `${x.skippedDouble} partido(s) de jornadas dobles sin xG (no se puede repartir por partido).` });
     } catch (e) {
@@ -816,7 +819,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     competitions: [...new Set(fixtures.filter((f) => f.status === 'programado' && fixtureHasPlayers(f, players)).map((f) => f.competition))],
   };
 
-  warnings.push({ level: 'info', source: 'Cobertura', message: 'xG solo para la Premier League (Fantasy Premier League). El resto de ligas y la Champions usan goles. Perfiles tácticos sin fuente conectada.' });
+  warnings.push({ level: 'info', source: 'Cobertura', message: `xG por partido: ${[...xgComps].map(([c, n]) => `${c} ${n}`).join(', ') || 'ninguno'}. Champions y Europa League, sin xG: en esos partidos se usan los goles. Perfiles tácticos sin fuente conectada.` });
   return {
     mode: 'live', generatedAt: nowIso, teams, fixtures, players, availability, odds, propsMeta, sources, warnings, ...(elo ? { elo } : {}),
     coverage: {
