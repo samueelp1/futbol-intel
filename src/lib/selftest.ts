@@ -232,8 +232,8 @@ import('./combos').then(() => undefined);
   // Cuota aproximada: probabilidad estimada y margen de la casa; nunca para el 1X2 (ese tiene cuota real)
   const base0 = an.selections[0];
   const btts = withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.6 });
-  ok(!!btts && btts.oddsEstimated === true && btts.odds === 1.55 && withEstimatedOdds({ ...base0, odds: undefined }) === undefined && withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.3 }) === undefined,
-    `cuota aproximada de ambos marcan al 60 %: ${btts?.odds} (margen 7 %); ni para el 1X2 ni fuera de 1,15–2,50`);
+  ok(!!btts && btts.oddsEstimated === true && btts.odds === 1.44 && withEstimatedOdds({ ...base0, odds: undefined }) === undefined && withEstimatedOdds({ ...base0, id: 'BTTS:Y', family: 'BTTS', group: 'goles', odds: undefined, estimated: 0.3 }) === undefined,
+    `cuota aproximada de ambos marcan al 60 %: ${btts?.odds} (margen 15 %); ni para el 1X2 ni fuera de 1,15–2,50`);
   ok(combos.every((e) => e.legs.filter((l) => l.estOdds).length <= Math.ceil(e.legs.length / 2)) && (simple ? !simple.legs[0].estOdds : true),
     'como mucho la mitad de las patas con cuota aproximada; la simple siempre con cuota real');
   const far = pickSingle(weak.map((s, i) => ({ ...s, odds: i === 0 ? 2.05 : 3 })));
@@ -245,6 +245,14 @@ import('./combos').then(() => undefined);
   const c: HistoryEntry = { id: 'c', key: 'c', createdAt: '', phase: 'previa', kind: 'combinada', status: 'recomendada', legs: [leg(2), leg(1.5), leg(3)], totalOdds: 9, jointProb: 0.1, stake: 10, demo: false, result: 'ganada' };
   const po = payoutOdds(c, ['ganada', 'nula', 'ganada']);
   ok(po === 6 && profitOf({ ...c, settledOdds: po }) === 50, 'combinada con pata nula: cobra 10 € × 6 (2 × 3), beneficio +50 €');
+}
+// Mercados por partes, hándicap y tiros: liquidación (2-1, 0-1 al descanso, 14 y 12 tiros)
+{
+  const st = (id: string, ex = {}) => settleSelection(id, 2, 1, undefined, ex), x = { ht: { home: 0, away: 1 }, shots: { home: 14, away: 12 } };
+  const exp: Record<string, string> = { 'H1:A': 'ganada', 'H1DC:1X': 'perdida', 'H1DC:12': 'ganada', '1H:0.5:O': 'ganada', '1H:1.5:O': 'perdida', '2H:1.5:O': 'ganada', 'WEH:H:Y': 'ganada', 'WEH:A:N': 'perdida', 'T1H:H:0.5:U': 'ganada', 'SHT:25.5:O': 'ganada', 'SHT:26.5:O': 'perdida', 'AH:-1.5:H': 'perdida', 'AH:-1.5:A': 'ganada' };
+  ok(Object.entries(exp).every(([k, v]) => st(k, x) === v) && st('H1:A') === undefined && st('SHT:25.5:O') === undefined, 'mercados por partes, hándicap y tiros: se liquidan bien y, sin el dato, quedan pendientes');
+  const ms = Object.values(an.models), p = (m: (typeof ms)[number], id: string) => m.selections.find((s) => s.id === id)!.prob;
+  ok(ms.every((m) => Math.abs(p(m, 'H1:H') + p(m, 'H1:D') + p(m, 'H1:A') - 1) < 1e-6 && p(m, 'WEH:H:Y') > p(m, 'H1:H') && p(m, 'AH:-1.5:H') < p(m, '1X2:H') && p(m, 'AH:1.5:H') > p(m, 'DC:1X')), 'probabilidades por partes y de hándicap coherentes con el 1X2');
 }
 const h = buildDemoHistory(new Date('2026-12-02T10:00:00Z'));
 const p = perf(h);

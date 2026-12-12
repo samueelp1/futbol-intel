@@ -5,7 +5,7 @@ import type { MarketGroup } from '../lib/model';
 import { useApp } from '../state/store';
 
 const GROUPS: { v: MarketGroup | 'ALL'; l: string }[] = [
-  { v: 'ALL', l: 'Todos' }, { v: 'resultado', l: 'Resultado' }, { v: 'goles', l: 'Goles' }, { v: 'corneres', l: 'Córneres' }, { v: 'tarjetas', l: 'Tarjetas y faltas' }, { v: 'jugadores', l: 'Jugadores' },
+  { v: 'ALL', l: 'Todos' }, { v: 'resultado', l: 'Resultado' }, { v: 'goles', l: 'Goles' }, { v: 'corneres', l: 'Córneres' }, { v: 'tiros', l: 'Tiros' }, { v: 'tarjetas', l: 'Tarjetas y faltas' }, { v: 'jugadores', l: 'Jugadores' },
 ];
 
 export function Markets() {

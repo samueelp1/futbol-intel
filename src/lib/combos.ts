@@ -32,7 +32,7 @@ export const LEG_MAX_ODDS = 2.5;
 /** Probabilidad mínima estimada de cada pata (también en las forzadas). */
 export const LEG_MIN_PROB = 0.45;
 /** El empate casi nunca tiene sentido en una combinada: no entra. */
-export const isDrawPick = (s: EvaluatedSelection) => s.id === '1X2:D';
+export const isDrawPick = (s: EvaluatedSelection) => s.id === '1X2:D' || s.id === 'H1:D';
 /** Veces que una misma selección puede aparecer entre todas las combinadas del día. */
 export const MAX_USES: Record<'normal' | 'forzada', number> = { normal: 2, forzada: 3 };
 /** Penalización por cada pata ya usada en otra combinada del día: se prefieren combinadas con selecciones distintas. */
@@ -116,7 +116,7 @@ const familyType = (s: EvaluatedSelection) => s.id.split(':')[0];
  * Máximo de patas de cada tipo de mercado en una combinada: obliga a mezclar resultado, goles, ambos marcan y córneres
  * en vez de encadenar siempre «gana X».
  */
-const TYPE_CAP: Record<string, number> = { '1X2': 4, OU: 3, BTTS: 2, TT: 2, CRN: 2 };
+const TYPE_CAP: Record<string, number> = { '1X2': 4, OU: 3, BTTS: 2, TT: 2, CRN: 2, DC: 3, DNB: 3, AH: 2, '1H': 2, H1: 2, H1DC: 2, WEH: 2, T1H: 2, SHT: 2 };
 /** Como mucho la mitad de las patas con cuota aproximada; y, a igualdad, se prefiere la cuota real de la casa. */
 const maxEstimated = (n: number) => Math.ceil(n / 2);
 const EST_PENALTY = 0.95;
@@ -177,20 +177,25 @@ function searchCombo(all: EvaluatedSelection[], def: ComboDef, mode: ComboMode, 
   const score = (s: EvaluatedSelection) => (mode === 'valor' ? (s.ev ?? 0) : s.estimated) + CONF_ORDER.indexOf(s.confidence) * 0.02;
   let cands: EvaluatedSelection[] = [];
   // Por partido, las 3 mejores de tipos distintos (si no, un partido aportaría tres «más de X goles» casi iguales)
-  // (y siempre la mejor con cuota real, para que el 1X2 no quede fuera frente a «más de 0,5 goles» y similares)
+  // y la mejor con cuota real de cada tramo de cuota: la que menos margen deja a la casa (mayor probabilidad × cuota). Con
+  // tantos mercados por partido, quedarse solo con las más probables daría siempre cuotas de 1,15-1,30.
+  const BANDS = [1.25, 1.45, 1.7, 2, Infinity];
+  const bandOf = (x: EvaluatedSelection) => BANDS.findIndex((b) => (x.odds as number) < b);
+  const worth = (x: EvaluatedSelection) => (x.ev ?? -1) + CONF_ORDER.indexOf(x.confidence) * 0.02;
   for (const list of byFx.values()) {
-    const sorted = list.sort((a, b) => score(b) - score(a));
+    const sorted = [...list].sort((a, b) => score(b) - score(a));
     const seen = new Set<string>();
     const distinct = (x: EvaluatedSelection) => { const t = familyType(x); if (seen.has(t)) return false; seen.add(t); return true; };
-    const real = sorted.filter((x) => !x.oddsEstimated).filter(distinct).slice(0, 2);
-    const est = sorted.filter((x) => x.oddsEstimated).filter(distinct).slice(0, 3 - real.length);
+    const bands = new Set<number>();
+    const real = list.filter((x) => !x.oddsEstimated).sort((a, b) => worth(b) - worth(a))
+      .filter((x) => { const b = bandOf(x); if (bands.has(b) || seen.has(familyType(x))) return false; bands.add(b); seen.add(familyType(x)); return true; });
+    const est = sorted.filter((x) => x.oddsEstimated).filter(distinct).slice(0, Math.max(0, 3 - real.length));
     cands.push(...real, ...est);
   }
   // Las selecciones aún sin usar suben en la lista (variedad entre las combinadas del día)
   const rank = (s: EvaluatedSelection) => score(s) - 0.06 * used(s);
   // Candidatos repartidos por tramos de cuota: si solo se cogen los más probables, todos tienen cuota 1,15-1,30 y no
   // se llega a las cuotas altas con un número razonable de patas
-  const BANDS = [1.25, 1.45, 1.7, 2, Infinity];
   const perBand = maxL >= 8 ? 9 : maxL >= 6 ? 7 : 6;
   const banded: EvaluatedSelection[] = [];
   for (let bi = 0; bi < BANDS.length; bi++) {

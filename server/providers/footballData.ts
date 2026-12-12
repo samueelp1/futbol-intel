@@ -39,7 +39,7 @@ export interface FdMatch {
   competition: { code: string; name: string };
   homeTeam: FdTeam;
   awayTeam: FdTeam;
-  score: { fullTime: { home: number | null; away: number | null }; halfTime: { home: number | null; away: number | null } };
+  score: { fullTime: { home: number | null; away: number | null }; halfTime: { home: number | null; away: number | null }; /** Solo si hubo prórroga o penaltis: goles a los 90 minutos (lo que liquida las apuestas) */ regularTime?: { home: number | null; away: number | null } };
   referees?: { name: string; type: string }[];
 }
 export interface FdStandingRow { position: number; team: FdTeam; playedGames: number; points: number; goalDifference: number; goalsFor?: number; goalsAgainst?: number }

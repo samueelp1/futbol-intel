@@ -7,7 +7,7 @@ import {
 import { fdCompetitionMatches, fdStandings, type FdMatch } from './providers/footballData';
 import { AF_LEAGUES, AF_RESERVE, afFixturesByDate, afInjuriesByDate, afLineups, afOdds, afOddsFresh, afOddsToSelections, afQuota, afTopScorers, type AfFixture } from './providers/apiFootball';
 import { oaEvents, oaOdds, oaScores, oddsCacheAgeMin, oddsQuota, toSelections } from './providers/oddsApi';
-import { OP_GROUPS, opFetchAll, opMarketReport, opToSelections, type OpFixture } from './providers/oddsPapi';
+import { OP_GROUPS, opFetchAll, opBook, opMarketReport, opScorers, opToSelections, type OpFixture } from './providers/oddsPapi';
 import { CO_UK_COMP, CO_UK_DIV, coUkFixtures, coUkSeason, refereeTable, sameReferee, type CoUkRow, type RefereeStats } from './providers/footballDataCoUk';
 import { fplBootstrap, fplMatchLogs, fplTeamXg } from './providers/fpl';
 import { plPlayerSeason, plSeason } from './providers/premierLeague';
@@ -38,7 +38,7 @@ const LEAGUES: CompetitionId[] = ['PL', 'PD', 'BL1', 'SA', 'FL1'];
 
 type FixtureLog = Record<string, { inicial?: string; previa?: string; alineaciones?: string }>;
 export type ManualLineups = Record<string, Partial<Record<'home' | 'away', { starters: string[]; formation?: string; at: string }>>>;
-type OddsLog = Record<string, { first: number; firstAt: string; last: number; lastAt: string }>;
+type OddsLog = Record<string, { first: number; firstAt: string; last: number; lastAt: string; /** Winamax España */ es?: boolean }>;
 
 export interface BuildOpts {
   days: number;
@@ -80,7 +80,10 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     try {
       const r = await fdCompetitionMatches(c, keys.footballData, opts.force.has('partidos'));
       // Solo partidos jugados o dentro del horizonte; el resto del calendario de la temporada se descarta
-      allMatches.push(...r.data.matches.filter((m) => new Date(m.utcDate).getTime() <= horizon).map((m) => ({ ...m, comp: c })));
+      allMatches.push(...r.data.matches.filter((m) => new Date(m.utcDate).getTime() <= horizon).map((m) => ({
+        // Con prórroga, el marcador que cuenta es el de los 90 minutos
+        ...m, comp: c, ...(m.score.regularTime && m.score.regularTime.home !== null ? { score: { ...m.score, fullTime: m.score.regularTime } } : {}),
+      })));
       sources.push({ name: `football-data.org — partidos ${c}`, url: 'https://www.football-data.org', fetchedAt: r.fetchedAt, verification: 'verificado' });
     } catch (e) {
       warnings.push({ level: 'error', source: 'football-data.org', message: `${c}: ${(e as Error).message}${c === 'EL' ? ' (la Europa League no está incluida en el plan gratuito)' : ''}` });
@@ -158,6 +161,9 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   }
   /** Córneres de un partido jugado (para liquidar apuestas de córneres) */
   const cornersOf = (fdId: number) => { const r = statsOf.get(fdId) as unknown as { hc?: number; ac?: number } | undefined; return r && r.hc !== undefined && r.ac !== undefined ? { home: r.hc, away: r.ac } : undefined; };
+  /** Tiros totales y marcador al descanso (liquidan los mercados de tiros y de partes) */
+  const shotsOf = (fdId: number) => { const r = statsOf.get(fdId); return r?.hs !== undefined && r.as !== undefined ? { home: r.hs, away: r.as } : undefined; };
+  const htOf = (m: FdMatch) => (m.status === 'FINISHED' && m.score.halfTime.home !== null && m.score.halfTime.away !== null ? { home: m.score.halfTime.home, away: m.score.halfTime.away } : undefined);
   // ---------- 1c) xG y xGA por partido: football-data.co.uk (5 grandes ligas) y, en la Premier, el Fantasy para lo que aún no esté ----------
   const xgOf = new Map<number, { h: number; a: number }>();
   for (const [id, r] of statsOf) if (r.hxg !== undefined && r.axg !== undefined) xgOf.set(id, { h: r.hxg, a: r.axg });
@@ -218,7 +224,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
       id, competition: m.comp, kickoff: m.utcDate, homeId, awayId, stage: m.matchday ? `Jornada ${m.matchday}` : m.stage,
       status: m.status === 'FINISHED' ? 'finalizado' : m.status === 'POSTPONED' ? 'aplazado' : m.status === 'IN_PLAY' || m.status === 'PAUSED' ? 'en_juego' : 'programado',
       score: m.score.fullTime.home !== null ? { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number } : undefined,
-      corners: cornersOf(m.id),
+      corners: cornersOf(m.id), shots: shotsOf(m.id), ht: htOf(m),
       restDaysHome: rest(m.homeTeam.id), restDaysAway: rest(m.awayTeam.id), matchesLast21Home: count21(m.homeTeam.id), matchesLast21Away: count21(m.awayTeam.id),
       referee: ref ? { name: ref.name, source: { name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' } } : undefined,
       updates: log, lineups: { home: { teamId: homeId, status: 'sin_datos', starters: [] }, away: { teamId: awayId, status: 'sin_datos', starters: [] } },
@@ -229,7 +235,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
   for (const m of finished.filter((x) => now.getTime() - new Date(x.utcDate).getTime() < 10 * 86400e3)) {
     const id = `FD-${m.id}`;
     if (fixtures.some((f) => f.id === id)) continue;
-    fixtures.push({ id, competition: m.comp, kickoff: m.utcDate, homeId: tid(m.homeTeam.id), awayId: tid(m.awayTeam.id), status: 'finalizado', score: { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number }, corners: cornersOf(m.id), updates: fxLog[id] ?? {}, sources: [{ name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' }] });
+    fixtures.push({ id, competition: m.comp, kickoff: m.utcDate, homeId: tid(m.homeTeam.id), awayId: tid(m.awayTeam.id), status: 'finalizado', score: { home: m.score.fullTime.home as number, away: m.score.fullTime.away as number }, corners: cornersOf(m.id), shots: shotsOf(m.id), ht: htOf(m), updates: fxLog[id] ?? {}, sources: [{ name: 'football-data.org', fetchedAt: nowIso, verification: 'verificado' }] });
   }
 
   // ---------- 2-bis) Ligas secundarias (solo los equipos elegidos; solo para completar combinadas) ----------
@@ -684,7 +690,12 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         if (e.status === 'finished' && e.home_score !== null && e.away_score !== null) {
           if (fx.status !== 'finalizado' || !fx.score) { fx.status = 'finalizado'; fx.score = { home: e.home_score, away: e.away_score }; if (cupStore[fx.id]) cupStore[fx.id].score = fx.score; }
           else if (!['CL', 'EL'].includes(c) && (fx.score.home !== e.home_score || fx.score.away !== e.away_score)) warnings.push({ level: 'warn', source: 'Contraste', message: `${teams[fx.homeId].name} vs ${teams[fx.awayId].name}: ${fx.score.home}-${fx.score.away} en nuestra fuente y ${e.home_score}-${e.away_score} en BSD.` });
-          if (c === 'EL' && !fx.corners) { const row = bsdElStats.get(e.id); if (row?.hc !== undefined && row.ac !== undefined) fx.corners = { home: row.hc, away: row.ac }; }
+          if (c === 'EL') {
+            const row = bsdElStats.get(e.id);
+            if (!fx.corners && row?.hc !== undefined && row.ac !== undefined) fx.corners = { home: row.hc, away: row.ac };
+            if (!fx.shots && row?.hs !== undefined && row.as !== undefined) fx.shots = { home: row.hs, away: row.as };
+          }
+          if (!fx.ht && typeof e.home_score_ht === 'number' && typeof e.away_score_ht === 'number') fx.ht = { home: e.home_score_ht, away: e.away_score_ht };
         }
       }
     }
@@ -838,13 +849,13 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
         for (const [ev, fx] of oaPairs) {
           const sels = toSelections(ev);
           // Winamax (la casa del usuario): su cuota es la que se usa para el valor esperado y las combinadas.
-          // Se prefiere la web francesa (la española no está en la API); en su defecto, la alemana.
+          // Aquí solo están la web francesa y la alemana; si OddsPapi trae la española (4b), sustituye a esta.
           const wmx = new Map<string, (typeof sels)[number]>();
           for (const s of sels) if (/winamax/i.test(s.bookmaker) && (!wmx.has(s.selectionId) || /\(FR\)/.test(s.bookmaker))) wmx.set(s.selectionId, s);
           for (const s of wmx.values()) {
             const k = `${fx.id}|${s.selectionId}|${PLAY_BOOK}`;
             const prev = oLog[k];
-            if (new Date(fx.kickoff).getTime() > now.getTime()) oLog[k] = { first: prev?.first ?? s.price, firstAt: prev?.firstAt ?? r.fetchedAt, last: s.price, lastAt: r.fetchedAt };
+            if (!prev?.es && new Date(fx.kickoff).getTime() > now.getTime()) oLog[k] = { first: prev?.first ?? s.price, firstAt: prev?.firstAt ?? r.fetchedAt, last: s.price, lastAt: r.fetchedAt };
             odds.push({ fixtureId: fx.id, selectionId: s.selectionId, price: s.price, bookmaker: PLAY_BOOK, fetchedAt: s.at || r.fetchedAt, openingPrice: oLog[k]?.first, openingAt: oLog[k]?.firstAt, verification: 'verificado', reference: false });
           }
           for (const s of sels) {
@@ -866,7 +877,7 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
     warnings.push({ level: 'warn', source: 'The Odds API', message: 'Sin ODDS_API_KEY: no hay cuotas, por lo que no se calcula valor esperado.' });
   }
   // ---------- 4b) OddsPapi: Winamax de ambos marcan, goles, goles por equipo, doble oportunidad y córneres ----------
-  // Solo rellena lo que The Odds API no trae de Winamax (allí el fútbol gratis es solo 1X2).
+  // Las cuotas de la web española sustituyen a las de The Odds API (francesa); si vienen de la francesa, solo rellenan.
   if (keys.oddsPapi) {
     try {
       const op = await opFetchAll(keys.oddsPapi, now, (m) => warnings.push({ level: 'info', source: 'OddsPapi', message: m }));
@@ -880,26 +891,47 @@ export async function buildLiveSnapshot(keys: Keys, opts: BuildOpts): Promise<Da
           const c = OP_GROUPS.map((g) => g.tournaments[e.tournamentId]).find(Boolean);
           if (c) byComp.set(c, [...(byComp.get(c) ?? []), e]);
         }
-        let nFx = 0, nQ = 0, unmatched = 0;
+        let nFx = 0, nQ = 0, nPg = 0, nEs = 0, unmatched = 0;
         for (const [c, evs] of byComp) {
           const soon = evs.filter((e) => new Date(e.startTime).getTime() < now.getTime() + opts.days * 86400e3 && new Date(e.startTime).getTime() > now.getTime());
           const pairs = matchFixtures(soon, fixtures.filter((f) => f.competition === c && f.status === 'programado'), (e) => ({ home: e.participant1Name, away: e.participant2Name, at: e.startTime }), (f) => ({ home: teams[f.homeId].name, away: teams[f.awayId].name, at: f.kickoff }));
           unmatched += soon.length - pairs.size;
           for (const [ev, fx] of pairs) {
             let added = 0;
-            for (const s of opToSelections(ev, op.markets)) {
-              if (have.has(`${fx.id}|${s.selectionId}`)) continue;
+            const es = opBook(ev) === 'winamax.es';
+            const quotes = opToSelections(ev, op.markets);
+            if (es) {
+              const ids = new Set(quotes.map((q) => q.selectionId));
+              for (let i = odds.length - 1; i >= 0; i--) if (odds[i].fixtureId === fx.id && odds[i].bookmaker === PLAY_BOOK && ids.has(odds[i].selectionId)) odds.splice(i, 1);
+              nEs++;
+            }
+            for (const s of quotes) {
+              if (!es && have.has(`${fx.id}|${s.selectionId}`)) continue;
               const k = `${fx.id}|${s.selectionId}|${PLAY_BOOK}`;
-              const prev = oLog[k];
-              oLog[k] = { first: prev?.first ?? s.price, firstAt: prev?.firstAt ?? at, last: s.price, lastAt: at };
+              // La apertura no mezcla webs: al pasar a la española se empieza de nuevo
+              const prev = es && !oLog[k]?.es ? undefined : oLog[k];
+              oLog[k] = { first: prev?.first ?? s.price, firstAt: prev?.firstAt ?? at, last: s.price, lastAt: at, ...(es ? { es } : {}) };
               odds.push({ fixtureId: fx.id, selectionId: s.selectionId, price: s.price, bookmaker: PLAY_BOOK, fetchedAt: at, openingPrice: oLog[k].first, openingAt: oLog[k].firstAt, verification: 'verificado', reference: false });
               added++;
+            }
+            // Goleador: solo ligas con registro de jugadores por partido (se puede liquidar) y nombre inequívoco
+            if (['PL', 'PD', 'SA'].includes(c)) {
+              const squad = players.filter((p) => p.teamId === fx.homeId || p.teamId === fx.awayId);
+              const done = new Set<string>();
+              for (const s of opScorers(ev, op.markets)) {
+                const ps = squad.filter((p) => matchesPlayer(s.name, p));
+                if (ps.length !== 1 || done.has(ps[0].id)) continue;
+                done.add(ps[0].id);
+                const sid = `PG:${ps[0].id}`;
+                odds.push({ fixtureId: fx.id, selectionId: sid, price: s.price, bookmaker: PLAY_BOOK, fetchedAt: at, verification: 'verificado', reference: !odds.some((q) => q.fixtureId === fx.id && q.selectionId === sid && q.reference !== false) });
+                nPg++;
+              }
             }
             if (added) { nFx++; nQ += added; }
           }
         }
         writeJsonFile('oddsLog.json', oLog);
-        if (nFx) sources.push({ name: `OddsPapi — Winamax: ${nQ} cuotas de goles, ambos marcan, córneres… en ${nFx} partidos`, url: 'https://oddspapi.io', fetchedAt: at, verification: 'verificado' });
+        if (nFx) sources.push({ name: `OddsPapi — Winamax ${nEs === nFx ? 'España' : nEs ? 'España y Francia' : 'Francia'}: ${nQ} cuotas (resultado, hándicap, goles, partes, tiros) y ${nPg} de goleadores en ${nFx} partidos`, url: 'https://oddspapi.io', fetchedAt: at, verification: 'verificado' });
         if (unmatched) warnings.push({ level: 'info', source: 'OddsPapi', message: `${unmatched} partido(s) de OddsPapi sin emparejar con seguridad con nuestro calendario (no se usan).` });
       }
     } catch (e) {

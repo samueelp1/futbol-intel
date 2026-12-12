@@ -70,7 +70,7 @@ export interface Analysis {
 
 const MIN_EV = 0.02;
 const logit = (p: number) => { const q = clamp(p, 0.005, 0.995); return Math.log(q / (1 - q)); };
-const MARKET_RELIABILITY: Record<MarketSelection['group'], number> = { resultado: 1, goles: 0.9, corneres: 0.6, tarjetas: 0.5, jugadores: 0.55 };
+const MARKET_RELIABILITY: Record<MarketSelection['group'], number> = { resultado: 1, goles: 0.9, corneres: 0.6, tiros: 0.6, tarjetas: 0.5, jugadores: 0.55 };
 const ASSUMED_PROP_MARGIN = 0.07;
 /** Los mercados de jugador de una sola cara (goleador) llevan mucho más margen */
 const ASSUMED_PLAYER_MARGIN = 0.15;
@@ -165,6 +165,13 @@ export function analyze(ds: Dataset, book: string = BOOK_REFERENCE): Analysis {
       fairMap.set('DC:1X', { fair: f1('H')! + f1('D')!, margin: mg, method: 'Derivada del 1X2 sin margen' });
       fairMap.set('DC:12', { fair: f1('H')! + f1('A')!, margin: mg, method: 'Derivada del 1X2 sin margen' });
       fairMap.set('DC:X2', { fair: f1('D')! + f1('A')!, margin: mg, method: 'Derivada del 1X2 sin margen' });
+    }
+    const g1 = (k: string) => fairMap.get(`H1:${k}`)?.fair;
+    if (g1('H') !== undefined && g1('D') !== undefined && g1('A') !== undefined) {
+      const x = { margin: fairMap.get('H1:H')!.margin, method: 'Derivada del resultado de la 1.ª parte sin margen' };
+      fairMap.set('H1DC:1X', { fair: g1('H')! + g1('D')!, ...x });
+      fairMap.set('H1DC:12', { fair: g1('H')! + g1('A')!, ...x });
+      fairMap.set('H1DC:X2', { fair: g1('D')! + g1('A')!, ...x });
     }
     pending.push({ m, quote, refQuote, fairMap });
   }
@@ -279,7 +286,7 @@ function evaluateSelection(
     { label: 'Incertidumbre del encuentro', value: clamp(1.4 - H, 0, 1), w: 0.1 },
     { label: 'Acuerdo modelo–mercado', value: fair === undefined ? 0.5 : Math.abs(s.prob - fair) > 0.12 ? 0.3 : Math.abs(s.prob - fair) > 0.07 ? 0.7 : 1, w: 0.1 },
     // Algunos mercados son intrínsecamente menos predecibles (tarjetas, córneres, props)
-    { label: 'Fiabilidad del tipo de mercado', value: MARKET_RELIABILITY[s.group] * (s.family.startsWith('1H') || s.family.startsWith('2H') ? 0.85 : 1), w: 0.15 },
+    { label: 'Fiabilidad del tipo de mercado', value: MARKET_RELIABILITY[s.group] * (/^(1H|2H|H1|H1DC|T1H)\b/.test(s.family) ? 0.85 : 1), w: 0.15 },
   ];
   const score = Math.round(factors.reduce((a, f) => a + f.value * f.w, 0) * 100);
 
@@ -371,13 +378,13 @@ function buildArguments(s: MarketSelection, m: MatchModel, ds: Dataset) {
   const xgLine = (r: typeof H, name: string) =>
     r.xgFor !== undefined ? `${name}: xG ${f2(r.xgFor)} / xGA ${f2(r.xgAgainst)} por partido (dif. ${f2((r.xgFor ?? 0) - (r.xgAgainst ?? 0))})` : `${name}: ${f2(r.goalsFor)} goles a favor / ${f2(r.goalsAgainst)} en contra por partido`;
   let stat = `${xgLine(H, ht.short)}. ${xgLine(A, at.short)}. λ ajustada ${m.lambdaH.toFixed(2)}–${m.lambdaA.toFixed(2)}.`;
-  const side = s.id === 'DC:X2' ? 'A' : s.id.includes(':H') || s.id.endsWith(':F') ? 'H' : s.id.includes(':A') ? 'A' : undefined;
+  const side = s.id === 'DC:X2' || s.id === 'H1DC:X2' || s.id === 'WEH:H:N' ? 'A' : s.id === 'WEH:A:N' ? 'H' : s.id.includes(':H') || s.id.endsWith(':F') ? 'H' : s.id.includes(':A') ? 'A' : undefined;
   const homeAbs = ds.availability.filter((a) => a.teamId === fx.homeId && a.type !== 'recuperado' && a.impactAttack + a.impactDefence >= 0.05);
   const awayAbs = ds.availability.filter((a) => a.teamId === fx.awayId && a.type !== 'recuperado' && a.impactAttack + a.impactDefence >= 0.05);
 
   switch (s.group) {
     case 'resultado': {
-      const isDraw = s.id === '1X2:D';
+      const isDraw = s.id === '1X2:D' || s.id === 'H1:D';
       const me = side === 'A' ? A : H, them = side === 'A' ? H : A;
       const meT = side === 'A' ? at : ht, themT = side === 'A' ? ht : at;
       if (isDraw) {
@@ -394,7 +401,7 @@ function buildArguments(s: MarketSelection, m: MatchModel, ds: Dataset) {
         const myAbs = side === 'A' ? awayAbs : homeAbs, theirAbs = side === 'A' ? homeAbs : awayAbs;
         if (theirAbs.length) pros.push({ text: `Bajas relevantes del rival: ${theirAbs.map((a) => a.playerName).join(', ')}.` });
         if (myAbs.length) cons.push({ text: `Bajas propias: ${myAbs.map((a) => a.playerName).join(', ')}.`, strong: myAbs.some((a) => a.impactAttack >= 0.12) });
-        if (m.probs.D > 0.28 && !s.id.startsWith('DC') && !s.id.startsWith('DNB')) cons.push({ text: `Probabilidad de empate alta (${(m.probs.D * 100).toFixed(0)} %).` });
+        if (m.probs.D > 0.28 && !s.id.startsWith('DC') && !s.id.startsWith('DNB') && !/^(H1|WEH|AH:1\.5)/.test(s.id)) cons.push({ text: `Probabilidad de empate alta (${(m.probs.D * 100).toFixed(0)} %).` });
         if (me.finishingDelta !== undefined && me.finishingDelta > 0.35) cons.push({ text: `${meT.short} marca ${me.finishingDelta.toFixed(2)} goles/partido por encima de su xG: probable regresión a la media.` });
       }
       risks.push('Un gol temprano o una expulsión alteran completamente el guion del partido.');
@@ -425,6 +432,15 @@ function buildArguments(s: MarketSelection, m: MatchModel, ds: Dataset) {
       if (m.corners && (m.corners.muH + m.corners.muA) > 10.5 && s.id.endsWith(':O')) pros.push({ text: 'Ambos equipos generan muchos córneres.' });
       cons.push({ text: 'Los córneres tienen mucha varianza (se modelan con binomial negativa por sobredispersión).' });
       risks.push('El marcador condiciona los córneres: el equipo que va perdiendo acumula saques de esquina.');
+      break;
+    }
+    case 'tiros': {
+      stat = `Tiros a favor/en contra por partido: ${ht.short} ${f2(H.shots)}/${f2(H.shotsAgainst)}, ${at.short} ${f2(A.shots)}/${f2(A.shotsAgainst)}. Media esperada ${m.shots ? (m.shots.muH + m.shots.muA).toFixed(1) : '—'}.`;
+      const t = (H.shots ?? 0) + (H.shotsAgainst ?? 0) + (A.shots ?? 0) + (A.shotsAgainst ?? 0);
+      if (t / 2 > 27 && s.id.endsWith(':O')) pros.push({ text: 'Los partidos de ambos equipos suelen tener muchos tiros.' });
+      if (t / 2 < 23 && s.id.endsWith(':U')) pros.push({ text: 'Los partidos de ambos equipos suelen tener pocos tiros.' });
+      cons.push({ text: 'El recuento de tiros puede variar en uno o dos según quién lo haga: comprueba la línea.' });
+      risks.push('El marcador condiciona los tiros: el equipo que pierde dispara más y el que gana, menos.');
       break;
     }
     case 'tarjetas': {

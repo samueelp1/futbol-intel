@@ -40,23 +40,23 @@ export const countsInBalance = (slot: string) => COUNTED_SLOTS.includes(slot);
 export const slotLabel =(k: string) => DAILY_SLOTS.find((s) => s.key === k)?.label ?? k;
 
 /**
- * Solo mercados que se liquidan solos (sin jugadores: sus estadísticas llegan tarde o no llegan). Los córneres, solo
- * en las ligas con córneres por partido (football-data.co.uk): en la Champions no se podrían liquidar.
+ * Solo mercados que se liquidan solos (sin jugadores: sus estadísticas llegan tarde o no llegan). Los córneres y los
+ * tiros, solo en las ligas con estadísticas por partido (football-data.co.uk y BSD).
  */
 const settleable = (s: EvaluatedSelection) => {
   if (s.group === 'jugadores') return false;
-  if (s.group === 'corneres' && !CORNER_COMPS.includes(s.competition)) return false;
-  return settleSelection(s.id, 1, 0, { home: 5, away: 5 }) !== undefined;
+  if ((s.group === 'corneres' || s.group === 'tiros') && !CORNER_COMPS.includes(s.competition)) return false;
+  return settleSelection(s.id, 1, 0, { home: 5, away: 5 }, { ht: { home: 0, away: 0 }, shots: { home: 9, away: 9 } }) !== undefined;
 };
 
 /**
- * Mercados con CUOTA APROXIMADA: nuestras fuentes solo traen de Winamax el 1X2, así que para ambos marcan, más/menos
- * goles, goles de cada equipo y córneres totales se calcula la cuota con la probabilidad estimada y el margen habitual
+ * Mercados con CUOTA APROXIMADA: cuando no llega la cuota real de Winamax (ligas secundarias, córneres), para ambos marcan,
+ * más/menos goles, goles de cada equipo y córneres totales se calcula la cuota con la probabilidad estimada y el margen habitual
  * de la casa en ese mercado. Se marca como aproximada en todas partes: hay que comprobarla en la casa antes de apostar.
  */
 const EST_FAMILIES = /^(BTTS|OU:(1\.5|2\.5|3\.5)|TT:[HA]:(0\.5|1\.5)|CRN:\d+\.5)$/;
-/** Margen habitual de la casa (sobreprecio): algo mayor en córneres. */
-const EST_MARGIN: Record<string, number> = { goles: 1.07, corneres: 1.09 };
+/** Margen de Winamax en estos mercados: 14-16 % de media en las cuotas reales recibidas el 12/12/2026. */
+const EST_MARGIN: Record<string, number> = { goles: 1.15, corneres: 1.15 };
 export const EST_ODDS_RANGE: [number, number] = [1.15, 2.5];
 export function withEstimatedOdds(s: EvaluatedSelection): EvaluatedSelection | undefined {
   if (s.odds || !EST_FAMILIES.test(s.family)) return undefined;

@@ -3,7 +3,7 @@ import { footPropQuotes } from './footProps';
 import { leaguePlayers, updateLeagueLogs } from './leagueLogs';
 import type { Fixture, Player, Team } from '../src/types';
 import { bsdAbsence, bsdOuts, bsdStatRow, type BsdLineups } from './providers/bsd';
-import { opShouldRefresh, opToSelections, type OpFixture, type OpMarket } from './providers/oddsPapi';
+import { opScorers, opShouldRefresh, opToSelections, type OpFixture, type OpMarket } from './providers/oddsPapi';
 
 let fails = 0;
 const ok = (c: boolean, m: string) => { if (!c) { fails++; console.error('✗', m); } else console.log('✓', m); };
@@ -76,15 +76,20 @@ ok(footPropQuotes(store, [{ ...fx, status: 'finalizado' } as Fixture], teams, pl
     [104, { marketId: 104, marketName: 'Both Teams To Score', marketType: 'totals', period: 'fulltime', handicap: 0, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 104, outcomeName: 'Yes' }, { outcomeId: 105, outcomeName: 'No' }] }],
     [106, { marketId: 106, marketName: 'Over Under Full Time', marketType: 'totals', period: 'fulltime', handicap: 0.5, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 106, outcomeName: 'Over' }, { outcomeId: 107, outcomeName: 'Under' }] }],
     [999, { marketId: 999, marketName: 'Over Under 1st Half', marketType: 'totals', period: 'p1', handicap: 0.5, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 998, outcomeName: 'Over' }] }],
+    [1060, { marketId: 1060, marketName: 'Asian Handicap', marketType: 'spreads', period: 'fulltime', handicap: -1.5, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 1060, outcomeName: '1' }, { outcomeId: 1061, outcomeName: '2' }] }],
+    [10304, { marketId: 10304, marketName: 'Team 1 To Win Either Halves', marketType: 'wineitherh-team1', period: 'fulltime', handicap: 0, playerProp: false, sportId: 10, outcomes: [{ outcomeId: 1, outcomeName: 'Yes' }, { outcomeId: 2, outcomeName: 'No' }] }],
+    [10730, { marketId: 10730, marketName: 'Anytime Goal Scorer', marketType: 'players-anytimegoalscorer', period: 'fulltime', handicap: 0, playerProp: true, sportId: 10, outcomes: [{ outcomeId: 10730, outcomeName: 'Yes' }] }],
   ]);
   const pr = (price: number, active = true) => ({ players: { '0': { price, active } } });
   const fx: OpFixture = { fixtureId: 'x', tournamentId: 35, startTime: '2026-12-11T19:30:00Z', participant1Name: 'Hamburger SV', participant2Name: 'Schalke 04', bookmakerOdds: { 'winamax.fr': { markets: {
     101: { outcomes: { 101: pr(2.2), 102: pr(3.4), 103: pr(2.8) } }, 104: { outcomes: { 104: pr(1.5), 105: pr(2) } },
     106: { outcomes: { 106: pr(1.01), 107: pr(10, false) } }, 999: { outcomes: { 998: pr(1.3) } }, 12345: { outcomes: { 1: pr(1.9) } },
+    1060: { outcomes: { 1060: pr(4.7), 1061: pr(1.09) } }, 10304: { outcomes: { 1: pr(1.7), 2: pr(1.76) } },
+    10730: { outcomes: { 10730: { players: { '9': { price: 2.5, active: true, playerName: 'Suarez, Denis' } as { price: number; active: boolean } } } } },
   } } } };
   const got = Object.fromEntries(opToSelections(fx, cat).map((s) => [s.selectionId, s.price]));
-  ok(JSON.stringify(got) === JSON.stringify({ '1X2:H': 2.2, '1X2:D': 3.4, '1X2:A': 2.8, 'BTTS:Y': 1.5, 'BTTS:N': 2, 'OU:0.5:O': 1.01 }),
-    `OddsPapi: 1X2, ambos marcan y goles; fuera opciones inactivas, primera parte y códigos sin catálogo (${JSON.stringify(got)})`);
+  ok(JSON.stringify(got) === JSON.stringify({ '1X2:H': 2.2, '1X2:D': 3.4, '1X2:A': 2.8, 'BTTS:Y': 1.5, 'BTTS:N': 2, 'OU:0.5:O': 1.01, '1H:0.5:O': 1.3, 'AH:-1.5:H': 4.7, 'AH:-1.5:A': 1.09, 'WEH:H:Y': 1.7, 'WEH:H:N': 1.76 }) && JSON.stringify(opScorers(fx, cat).map((x) => [x.name, x.price])) === '[["Denis Suarez",2.5]]',
+    `OddsPapi: 1X2, ambos marcan, goles, 1.ª parte, hándicap y goleadores; fuera opciones inactivas y códigos sin catálogo (${JSON.stringify(got)})`);
   // Presupuesto: 250/mes, 2 consultas por descarga
   const st = (n: number) => ({ requestCount: n, requestLimit: 250 });
   const d1 = opShouldRefresh(new Date('2026-12-11T14:00:00Z'), st(10), '2026-12-11T09:00:00Z');

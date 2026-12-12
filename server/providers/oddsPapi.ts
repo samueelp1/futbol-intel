@@ -1,5 +1,5 @@
 // OddsPapi (plan gratuito: 250 consultas al mes, se reinicia el día 1 a las 00:00 UTC). Cuotas de Winamax (web
-// francesa) de ambos marcan, goles, goles por equipo, doble oportunidad, empate no válido y córneres, que The Odds API
+// española, la del usuario; si no trae un grupo de torneos, la francesa, con más margen) de resultado, hándicap, partes, tiros, ambos marcan, goles, goles por equipo, doble oportunidad, empate no válido y córneres, que The Odds API
 // no da gratis para el fútbol.
 //  · Cada descarga de cuotas cuesta 1 consulta por grupo de torneos (máx. 5 torneos y 1 casa por consulta).
 //  · El catálogo oficial de mercados (/v4/markets, 1 consulta) se guarda 30 días: traduce los códigos numéricos a tipo
@@ -9,7 +9,12 @@ import type { CompetitionId } from '../../src/types';
 import { cachedJson, isCached, readJsonFile, sleep, writeJsonFile } from '../util';
 
 const BASE = 'https://api.oddspapi.io/v4';
-export const OP_BOOKMAKER = 'winamax.fr';
+/** Por orden de preferencia. Hasta el 12/12/2026 se usó la francesa, cuyas cuotas son más bajas (margen del 12-16 %). */
+export const OP_BOOKMAKERS = ['winamax.es', 'winamax.fr'] as const;
+type OpBook = (typeof OP_BOOKMAKERS)[number];
+/** Web de Winamax de la que vienen las cuotas de un partido. */
+export const opBook = (fx: OpFixture): OpBook | undefined => OP_BOOKMAKERS.find((b) => Object.keys(fx.bookmakerOdds?.[b]?.markets ?? {}).length);
+const opMk = (fx: OpFixture) => fx.bookmakerOdds?.[opBook(fx) ?? OP_BOOKMAKERS[0]]?.markets ?? {};
 /** Grupos de torneos por consulta (ids de Sportradar que usa OddsPapi) y su competición en nuestra app. */
 export const OP_GROUPS: { name: string; tournaments: Partial<Record<number, CompetitionId>> }[] = [
   { name: '5 grandes ligas', tournaments: { 17: 'PL', 8: 'PD', 23: 'SA', 35: 'BL1', 34: 'FL1' } },
@@ -27,7 +32,9 @@ export interface OpFixture {
   participant1Name: string; participant2Name: string;
   bookmakerOdds?: Record<string, { markets?: Record<string, { marketActive?: boolean; outcomes?: Record<string, OpOutcome> }> }>;
 }
-export interface OpState { requestCount?: number; requestLimit?: number; checkedAt?: string; lastOddsAt?: string; lastError?: string }
+export interface OpState { requestCount?: number; requestLimit?: number; checkedAt?: string; lastOddsAt?: string; lastError?: string;
+  /** Web de Winamax usada en la última descarga de cada grupo y, si la española no traía nada, cuándo se comprobó */
+  book?: Record<string, OpBook>; noEs?: Record<string, string> }
 
 export const opState = (): OpState => readJsonFile<OpState>('quota-oddspapi.json', {});
 const saveState = (s: OpState) => writeJsonFile('quota-oddspapi.json', s);
@@ -63,7 +70,21 @@ export function opShouldRefresh(now: Date, s: OpState, lastAt: string | undefine
 /** Catálogo oficial de mercados de fútbol (1 consulta; se guarda 30 días). */
 export async function opMarkets(key: string): Promise<Map<number, OpMarket>> {
   const r = await cachedJson<OpMarket[]>('OddsPapi', `${BASE}/markets?apiKey=${encodeURIComponent(key)}`, { Accept: 'application/json' }, 30 * 1440);
-  return new Map(r.data.filter((m) => m.sportId === 10 && !m.playerProp).map((m) => [m.marketId, m]));
+  return new Map(r.data.filter((m) => m.sportId === 10).map((m) => [m.marketId, m]));
+}
+
+/** Cuotas de Winamax de «marca en cualquier momento» de un partido (nombre del jugador sin cambiar: «Apellido, Nombre»). */
+export function opScorers(fx: OpFixture, markets: Map<number, OpMarket>): { name: string; price: number; at?: string }[] {
+  const out: { name: string; price: number; at?: string }[] = [];
+  for (const [mid, m] of Object.entries(opMk(fx))) {
+    const d = markets.get(Number(mid));
+    if (d?.marketType !== 'players-anytimegoalscorer' || d.period !== 'fulltime' || m.marketActive === false) continue;
+    for (const o of Object.values(m.outcomes ?? {})) for (const p of Object.values(o.players ?? {})) {
+      const name = (p as { playerName?: string | null }).playerName?.split(',').map((x) => x.trim()).reverse().join(' ');
+      if (name && p.price && p.price > 1 && p.active !== false) out.push({ name, price: p.price, at: p.changedAt });
+    }
+  }
+  return out;
 }
 
 /**
@@ -75,7 +96,7 @@ export async function opMarketReport(key: string, fixtures: OpFixture[]) {
   if (!isCached(url) || !fixtures.length) return;
   const cat = new Map((await cachedJson<OpMarket[]>('OddsPapi', url, { Accept: 'application/json' }, 60 * 24 * 365)).data.filter((m) => m.sportId === 10).map((m) => [m.marketId, m]));
   const rows = new Map<number, { n: number; sample: unknown }>();
-  for (const f of fixtures) for (const [id, m] of Object.entries(f.bookmakerOdds?.[OP_BOOKMAKER]?.markets ?? {})) {
+  for (const f of fixtures) for (const [id, m] of Object.entries(opMk(f))) {
     const r = rows.get(Number(id));
     if (r) { r.n++; continue; }
     const d = cat.get(Number(id));
@@ -88,9 +109,9 @@ export async function opMarketReport(key: string, fixtures: OpFixture[]) {
 }
 
 /** Cuotas de Winamax de un grupo de torneos. Con refresh = false solo lee la última descarga guardada. */
-export async function opOdds(key: string, group: (typeof OP_GROUPS)[number], refresh: boolean) {
+export async function opOdds(key: string, group: (typeof OP_GROUPS)[number], refresh: boolean, book: OpBook) {
   const ids = Object.keys(group.tournaments).join(',');
-  const url = `${BASE}/odds-by-tournaments?tournamentIds=${ids}&bookmaker=${OP_BOOKMAKER}&verbosity=3&apiKey=${encodeURIComponent(key)}`;
+  const url = `${BASE}/odds-by-tournaments?tournamentIds=${ids}&bookmaker=${book}&verbosity=3&apiKey=${encodeURIComponent(key)}`;
   // Sin permiso para descargar: solo la última respuesta guardada (nunca una consulta fuera de presupuesto)
   if (!refresh) return isCached(url) ? cachedJson<OpFixture[]>('OddsPapi', url, { Accept: 'application/json' }, 60 * 24 * 365) : undefined;
   return cachedJson<OpFixture[]>('OddsPapi', url, { Accept: 'application/json' }, 0, true);
@@ -106,7 +127,8 @@ export async function opFetchAll(key: string, now: Date, info: (m: string) => vo
     try {
       const a = await account(key);
       Object.assign(s, { requestCount: a.count, requestLimit: a.limit, checkedAt: now.toISOString() });
-      const d = opShouldRefresh(now, s, s.lastOddsAt);
+      // Primera vez con la web española: se descarga ya, sin esperar al siguiente turno
+      const d = opShouldRefresh(now, s, s.book ? s.lastOddsAt : undefined);
       refresh = d.refresh;
       if (!refresh) info(`Cuotas sin descargar: ${d.why}.`);
     } catch (e) {
@@ -126,9 +148,22 @@ export async function opFetchAll(key: string, now: Date, info: (m: string) => vo
   for (const g of OP_GROUPS) {
     try {
       await sleep(600); // la API pide ≥ 0,5 s entre consultas
-      const r = await opOdds(key, g, refresh);
+      // La española primero; si hace menos de 7 días no traía nada de este grupo, directamente la francesa
+      const noEs = s.noEs?.[g.name];
+      let book: OpBook = !refresh ? s.book?.[g.name] ?? 'winamax.fr' : noEs && now.getTime() - new Date(noEs).getTime() < 7 * 86400e3 ? 'winamax.fr' : 'winamax.es';
+      let r = await opOdds(key, g, refresh, book);
       if (!r) continue;
       if (!Array.isArray(r.data)) throw new Error('respuesta inesperada');
+      if (refresh && book === 'winamax.es' && !r.data.some((f) => opBook(f) === 'winamax.es')) {
+        s.requestCount = (s.requestCount ?? 0) + 1;
+        (s.noEs ??= {})[g.name] = now.toISOString();
+        info(`${g.name}: la web española de Winamax no trae cuotas; se usa la francesa.`);
+        book = 'winamax.fr';
+        await sleep(600);
+        r = await opOdds(key, g, true, book);
+        if (!r || !Array.isArray(r.data)) throw new Error('respuesta inesperada');
+      }
+      if (refresh) (s.book ??= {})[g.name] = book;
       fixtures.push(...r.data);
       fetchedAt = !fetchedAt || r.fetchedAt < fetchedAt ? r.fetchedAt : fetchedAt;
       if (!r.cached) { s.lastOddsAt = r.fetchedAt; s.requestCount = (s.requestCount ?? 0) + 1; delete s.lastError; }
@@ -143,16 +178,17 @@ export async function opFetchAll(key: string, now: Date, info: (m: string) => vo
 
 /**
  * Traduce las cuotas de Winamax de un partido a nuestros identificadores de selección. Solo partido completo (90 min),
- * mercados activos y opciones con nombre conocido. Hándicap asiático no: el catálogo no aclara el signo de la línea.
+ * mercados activos y opciones con nombre conocido, más goles y resultado de la 1.ª parte. Hándicap solo con líneas de medio
+ * gol: la línea es la del local (comprobado el 12/12/2026: «1» con −2,5 pagaba 11 y con +2,5, 1,01).
  */
-export function opToSelections(fx: OpFixture, markets: Map<number, OpMarket>, book = OP_BOOKMAKER): { selectionId: string; price: number; at?: string }[] {
+export function opToSelections(fx: OpFixture, markets: Map<number, OpMarket>): { selectionId: string; price: number; at?: string }[] {
   const out: { selectionId: string; price: number; at?: string }[] = [];
-  const bm = fx.bookmakerOdds?.[book]?.markets ?? {};
+  const bm = opMk(fx);
   const half = (h: number) => Math.abs(h % 1) === 0.5;
   for (const [mid, m] of Object.entries(bm)) {
     const def = markets.get(Number(mid));
-    if (!def || def.period !== 'fulltime' || m.marketActive === false) continue;
-    const t = def.marketType, L = def.handicap;
+    if (!def || def.playerProp || !['fulltime', 'p1'].includes(def.period) || m.marketActive === false) continue;
+    const t = def.marketType, L = def.handicap, p1 = def.period === 'p1';
     for (const [oid, o] of Object.entries(m.outcomes ?? {})) {
       const p = o.players?.['0'];
       if (!p?.price || p.price <= 1 || p.active === false) continue;
@@ -160,7 +196,15 @@ export function opToSelections(fx: OpFixture, markets: Map<number, OpMarket>, bo
       if (!name) continue;
       const ou = name === 'Over' ? 'O' : name === 'Under' ? 'U' : undefined;
       let id: string | undefined;
-      if (t === '1x2') id = { '1': '1X2:H', X: '1X2:D', '2': '1X2:A' }[name];
+      if (p1) {
+        if (t === '1x2') id = { '1': 'H1:H', X: 'H1:D', '2': 'H1:A' }[name];
+        else if (t === 'doublechance') id = { '1X': 'H1DC:1X', '12': 'H1DC:12', '2X': 'H1DC:X2', X2: 'H1DC:X2' }[name];
+        else if (t === 'totals' && ou && half(L)) id = `1H:${L}:${ou}`;
+        else if ((t === 'teamtotals-team1' || t === 'teamtotals-team2') && ou && L === 0.5) id = `T1H:${t.endsWith('1') ? 'H' : 'A'}:0.5:${ou}`;
+      } else if (t === 'spreads' && half(L)) id = name === '1' ? `AH:${L}:H` : name === '2' ? `AH:${L}:A` : undefined;
+      else if (t === 'wineitherh-team1' || t === 'wineitherh-team2') id = name === 'Yes' || name === 'No' ? `WEH:${t.endsWith('1') ? 'H' : 'A'}:${name[0]}` : undefined;
+      else if (t === 'totals-shots' && ou && half(L)) id = `SHT:${L}:${ou}`;
+      else if (t === '1x2') id = { '1': '1X2:H', X: '1X2:D', '2': '1X2:A' }[name];
       else if (t === 'bothteamsscore' || /both teams to score/i.test(def.marketName)) id = name === 'Yes' ? 'BTTS:Y' : name === 'No' ? 'BTTS:N' : undefined;
       else if (t === 'doublechance') id = { '1X': 'DC:1X', '12': 'DC:12', '2X': 'DC:X2', X2: 'DC:X2' }[name];
       else if (t === 'drawnobet') id = name === '1' ? 'DNB:H' : name === '2' ? 'DNB:A' : undefined;

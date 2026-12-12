@@ -39,7 +39,7 @@ export function legResult(l: HistoryLeg, fixtures: Fixture[], players: Player[] 
   if (fx?.status !== 'finalizado' || !fx.score) return undefined;
   const pm = /^(PG|PA|PC|PSOT2?|PSH[123]):(.+)$/.exec(l.selectionId);
   if (pm) return settlePlayer(pm[1], pm[2], fx, players);
-  return settleSelection(l.selectionId, fx.score.home, fx.score.away, fx.corners);
+  return settleSelection(l.selectionId, fx.score.home, fx.score.away, fx.corners, fx);
 }
 
 /** Cuota que se cobra: en una combinada ganada con patas nulas, estas cuentan como cuota 1 (como en las casas). */

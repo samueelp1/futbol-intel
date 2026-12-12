@@ -17,6 +17,7 @@ export interface BsdEvent {
   home_team_id: number; home_team: string; away_team_id: number; away_team: string;
   /** Goles a los 90 minutos (la prórroga va aparte): lo que liquida las apuestas */
   home_score: number | null; away_score: number | null;
+  home_score_ht?: number | null; away_score_ht?: number | null;
   referee_id?: number | null; replaced_by?: number | null;
 }
 interface BsdPlayer { id: number; name: string; short_name?: string; position?: string; jersey_number?: number }

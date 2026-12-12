@@ -192,7 +192,7 @@ function BookTable({ s, myOdds, setMyOdds }: { s: EvaluatedSelection; myOdds: st
         {mineOk && <span>P. implícita <b className="mono">{fmtPct(1 / mine)}</b> · VE <b className={`mono ${s.estimated * mine - 1 > 0.02 ? 'pos' : 'neg'}`}>{fmtSignedPct(s.estimated * mine - 1)}</b>{s.estimated * mine - 1 > 0.02 ? ' · tiene valor' : ' · sin valor'}</span>}
         {minOdds && <span className="muted">Cuota mínima con valor (VE ≥ +2 %): <b className="mono">{minOdds.toFixed(2)}</b></span>}
       </div>
-      <div className="tiny muted">La cuota de Winamax viene de The Odds API (web francesa; en España puede variar un poco). Si en tu Winamax ves otra, escríbela arriba para ver su valor.</div>
+      <div className="tiny muted">La cuota de Winamax es la de su web española cuando está disponible; si no, la de la francesa, que suele ser algo más baja. Si en tu Winamax ves otra, escríbela arriba para ver su valor.</div>
     </div>
   );
 }

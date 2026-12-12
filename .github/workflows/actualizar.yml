@@ -36,7 +36,11 @@ jobs:
     outputs:
       changed: ${{ steps.run.outputs.changed }}
     steps:
+      # La última versión de la rama, no la del momento en que se pidió la ejecución: si hubo otra en cola, esta partiría
+      # de datos antiguos y chocaría al guardarlos
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:

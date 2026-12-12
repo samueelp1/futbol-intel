@@ -217,6 +217,9 @@ export interface Fixture {
   score?: { home: number; away: number };
   /** Córneres del partido terminado (football-data.co.uk; llegan 1-4 días después y solo en las 5 grandes ligas) */
   corners?: { home: number; away: number };
+  /** Marcador al descanso y tiros totales del partido terminado: liquidan los mercados de 1.ª parte, «gana alguna parte» y tiros */
+  ht?: { home: number; away: number };
+  shots?: { home: number; away: number };
   restDaysHome?: number;
   restDaysAway?: number;
   matchesLast21Home?: number;
