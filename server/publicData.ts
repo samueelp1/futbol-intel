@@ -48,6 +48,9 @@ function books(ds: Dataset, fx: Fixture): PubMatch['books'] {
   return [...by.entries()].map(([name, v]) => ({ name, H: v.H, D: v.D, A: v.A })).filter((b) => b.H && b.A);
 }
 
+/** Goles esperados con un decimal, redondeados una sola vez: «Nuestra lectura» y «Goles» enseñan el mismo número. */
+const xg1 = (x: number) => Number(x.toFixed(1));
+
 /** Lectura del partido y motivos en lenguaje sencillo (sin jerga). */
 function readMatch(ds: Dataset, an: Analysis, fx: Fixture, probs: Record<Outcome, number> | undefined, home: PubTeam, away: PubTeam,
   abs: { home: PubAbsence[]; away: PubAbsence[] }): PubMatch['read'] {
@@ -75,7 +78,7 @@ function readMatch(ds: Dataset, an: Analysis, fx: Fixture, probs: Record<Outcome
   if (othAbs.length >= 2 && othAbs.length > favAbs.length) reasons.push(`${othT.short} tiene ${othAbs.length} bajas (${othAbs.slice(0, 3).map((a) => a.name).join(', ')}${othAbs.length > 3 ? '…' : ''}).`);
   if (favAbs.length >= 3) reasons.push(`Ojo: ${favT.short} tiene ${favAbs.length} bajas.`);
   const m = an.models[fx.id];
-  if (m) reasons.push(`Goles esperados: ${home.short} ${m.lambdaH.toFixed(1).replace('.', ',')} · ${away.short} ${m.lambdaA.toFixed(1).replace('.', ',')}.`);
+  if (m) reasons.push(`Goles esperados: ${home.short} ${xg1(m.lambdaH).toFixed(1).replace('.', ',')} · ${away.short} ${xg1(m.lambdaA).toFixed(1).replace('.', ',')}.`);
   const s = an.byFixture[fx.id]?.find((x) => x.id === `1X2:${fav}`);
   if (s?.fair !== undefined && Math.abs(s.fair - s.prob) <= 0.06) reasons.push(`Las casas de apuestas y nuestro modelo coinciden en el favorito.`);
   else if (s?.fair !== undefined && Math.abs(s.fair - s.prob) > 0.12) reasons.push(`Las casas y nuestro modelo no coinciden del todo: más incertidumbre de lo normal.`);
@@ -102,7 +105,7 @@ function pubMatch(ds: Dataset, an: Analysis, fx: Fixture): PubMatch {
     id: fx.id, comp: fx.competition, compName: COMPETITIONS[fx.competition].name, compColor: COMPETITIONS[fx.competition].color,
     kickoff: fx.kickoff, status: fx.status, score: fx.score, home, away, probs,
     books: books(ds, fx),
-    goals: m ? { xgHome: r2(m.lambdaH), xgAway: r2(m.lambdaA), over25: sel('OU:2.5:O') ? r3(sel('OU:2.5:O')!.estimated) : undefined, btts: sel('BTTS:Y') ? r3(sel('BTTS:Y')!.estimated) : undefined } : undefined,
+    goals: m ? { xgHome: xg1(m.lambdaH), xgAway: xg1(m.lambdaA), over25: sel('OU:2.5:O') ? r3(sel('OU:2.5:O')!.estimated) : undefined, btts: sel('BTTS:Y') ? r3(sel('BTTS:Y')!.estimated) : undefined } : undefined,
     read: readMatch(ds, an, fx, probs, home, away, abs),
     value: val ? { label: val.label, market: val.market, odds: val.odds, prob: r3(val.estimated) } : undefined,
     absences: abs,
