@@ -48333,5 +48333,41 @@
   "last": 100,
   "lastAt": "2026-12-13T15:31:18.427Z",
   "es": true
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:A|Winamax": {
+  "first": 1.54,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 1.54,
+  "lastAt": "2026-12-13T09:15:53.787Z"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:H|Winamax": {
+  "first": 3.7,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 3.7,
+  "lastAt": "2026-12-13T09:15:53.787Z"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:D|Winamax": {
+  "first": 4,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 4,
+  "lastAt": "2026-12-13T09:15:53.787Z"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:A": {
+  "first": 1.63,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 1.63,
+  "lastAt": "2026-12-13T09:15:53.787Z"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:H": {
+  "first": 5,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 5,
+  "lastAt": "2026-12-13T09:15:53.787Z"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d|1X2:D": {
+  "first": 4.8,
+  "firstAt": "2026-12-13T09:15:53.787Z",
+  "last": 4.8,
+  "lastAt": "2026-12-13T09:15:53.787Z"
  }
 }

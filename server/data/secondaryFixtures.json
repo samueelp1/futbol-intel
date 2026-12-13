@@ -172,5 +172,11 @@
   "kickoff": "2026-12-20T13:30:00Z",
   "home": "Feyenoord",
   "away": "Twente"
+ },
+ "OA-bfcd460f28a448ec83a6fc205ec7164d": {
+  "comp": "DED",
+  "kickoff": "2026-12-20T15:45:00Z",
+  "home": "Go Ahead Eagles",
+  "away": "Ajax"
  }
 }
