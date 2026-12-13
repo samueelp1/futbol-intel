@@ -184,5 +184,11 @@
   "kickoff": "2026-12-20T16:00:00Z",
   "home": "Besiktas",
   "away": "Rizespor"
+ },
+ "OA-64ebd69afb820c20cacf734c23e4325e": {
+  "comp": "DED",
+  "kickoff": "2026-12-20T19:00:00Z",
+  "home": "PSV Eindhoven",
+  "away": "Zwolle"
  }
 }
