@@ -5,12 +5,6 @@
   "home": "Aalesund",
   "away": "Bodo/Glimt"
  },
- "OA-56a02a03982a905c03953d377b5c6fca": {
-  "comp": "PPL",
-  "kickoff": "2026-12-04T20:17:00Z",
-  "home": "Sp Lisbon",
-  "away": "Maritimo"
- },
  "OA-db356900ca7369849202796ddb2f4de3": {
   "comp": "PPL",
   "kickoff": "2026-12-05T15:30:00Z",
@@ -190,5 +184,11 @@
   "kickoff": "2026-12-21T18:45:00Z",
   "home": "Rio Ave",
   "away": "Benfica"
+ },
+ "OA-31348cffd76312794d62f735906f8617": {
+  "comp": "PPL",
+  "kickoff": "2026-12-21T20:45:00Z",
+  "home": "Famalicao",
+  "away": "Porto"
  }
 }
