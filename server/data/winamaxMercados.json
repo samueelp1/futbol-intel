@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T18:47:31.327Z",
+ "at": "2026-12-15T19:32:45.634Z",
  "partidos": 132,
  "mercados": [
   [
@@ -1505,7 +1505,7 @@
    [
     [
      "1",
-     "@2.3"
+     "@2.25"
     ],
     [
      "2",
@@ -1618,30 +1618,30 @@
      "2+",
      "186719 Grillitsch, Florian@2.5",
      "187423 Akpoguma, Kevin@5.2",
-     "236298 Gudmundsson, Albert@1.29"
+     "236298 Gudmundsson, Albert@1.3"
     ],
     [
      "3+",
      "186719 Grillitsch, Florian@5.9",
      "187423 Akpoguma, Kevin@15",
-     "236298 Gudmundsson, Albert@1.9"
+     "236298 Gudmundsson, Albert@1.92"
     ],
     [
      "4+",
      "186719 Grillitsch, Florian@15",
      "187423 Akpoguma, Kevin@42",
-     "236298 Gudmundsson, Albert@3.1"
+     "236298 Gudmundsson, Albert@3.2"
     ],
     [
      "5+",
-     "236298 Gudmundsson, Albert@6",
-     "293581 Zaccagni, Mattia@4.9",
+     "236298 Gudmundsson, Albert@6.25",
+     "293581 Zaccagni, Mattia@5",
      "595900 Gelli, Francesco@9"
     ],
     [
      "6+",
-     "236298 Gudmundsson, Albert@12.5",
-     "293581 Zaccagni, Mattia@9.5",
+     "236298 Gudmundsson, Albert@13",
+     "293581 Zaccagni, Mattia@10",
      "936728 Pinamonti, Andrea@8.5"
     ]
    ]
@@ -1670,7 +1670,7 @@
     [
      "3+",
      "186719 Grillitsch, Florian@24",
-     "236298 Gudmundsson, Albert@7.5",
+     "236298 Gudmundsson, Albert@7.75",
      "267619 Marusic, Adam@38"
     ],
     [
@@ -1681,7 +1681,7 @@
     ],
     [
      "5+",
-     "293581 Zaccagni, Mattia@40",
+     "293581 Zaccagni, Mattia@44",
      "936728 Pinamonti, Andrea@38",
      "1381937 Bobcek, Tomas@22"
     ],
@@ -1723,11 +1723,11 @@
      "4+",
      "186719 Grillitsch, Florian@10.5",
      "187423 Akpoguma, Kevin@6.5",
-     "236298 Gudmundsson, Albert@16"
+     "236298 Gudmundsson, Albert@17"
     ],
     [
      "5+",
-     "1138101 Zerbin, Alessio@21",
+     "1138101 Zerbin, Alessio@20",
      "1374501 Kone, Ben Lhassine@6.25",
      "1381937 Bobcek, Tomas@19"
     ]
@@ -1779,7 +1779,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@1.33",
-     "1363554 Mandas, Christos@1.24",
+     "1363554 Mandas, Christos@1.25",
      "1742919 Furlanetto, Alessio@1.22"
     ]
    ]
@@ -1796,7 +1796,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@1.84",
-     "1363554 Mandas, Christos@1.66",
+     "1363554 Mandas, Christos@1.68",
      "1742919 Furlanetto, Alessio@1.62"
     ]
    ]
@@ -1820,7 +1820,7 @@
   ],
   [
    10730,
-   37,
+   38,
    "Anytime Goal Scorer",
    "players-anytimegoalscorer",
    "fulltime",
@@ -1837,7 +1837,7 @@
   ],
   [
    10731,
-   37,
+   38,
    "First Goal Scorer",
    "players-firstgoalscorer",
    "fulltime",
@@ -1854,7 +1854,7 @@
   ],
   [
    10732,
-   37,
+   38,
    "Last Goal Scorer",
    "players-lastgoalscorer",
    "fulltime",
@@ -1866,6 +1866,57 @@
      "186719 Grillitsch, Florian@24",
      "187423 Akpoguma, Kevin@42",
      "236298 Gudmundsson, Albert@8"
+    ]
+   ]
+  ],
+  [
+   108688,
+   38,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "186719 Grillitsch, Florian@65",
+     "187423 Akpoguma, Kevin@190",
+     "236298 Gudmundsson, Albert@14.5"
+    ]
+   ]
+  ],
+  [
+   108692,
+   38,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   2.5,
+   true,
+   [
+    [
+     "Over",
+     "186719 Grillitsch, Florian@500",
+     "187423 Akpoguma, Kevin@500",
+     "236298 Gudmundsson, Albert@65"
+    ]
+   ]
+  ],
+  [
+   108696,
+   38,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   3.5,
+   true,
+   [
+    [
+     "Over",
+     "186719 Grillitsch, Florian@1500",
+     "187423 Akpoguma, Kevin@1500",
+     "236298 Gudmundsson, Albert@350"
     ]
    ]
   ],
@@ -1900,57 +1951,6 @@
      "186719 Grillitsch, Florian@13",
      "187423 Akpoguma, Kevin@25",
      "236298 Gudmundsson, Albert@4.7"
-    ]
-   ]
-  ],
-  [
-   108688,
-   37,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   1.5,
-   true,
-   [
-    [
-     "Over",
-     "186719 Grillitsch, Florian@65",
-     "187423 Akpoguma, Kevin@190",
-     "236298 Gudmundsson, Albert@14.5"
-    ]
-   ]
-  ],
-  [
-   108692,
-   37,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   2.5,
-   true,
-   [
-    [
-     "Over",
-     "186719 Grillitsch, Florian@500",
-     "187423 Akpoguma, Kevin@500",
-     "236298 Gudmundsson, Albert@65"
-    ]
-   ]
-  ],
-  [
-   108696,
-   37,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   3.5,
-   true,
-   [
-    [
-     "Over",
-     "186719 Grillitsch, Florian@1500",
-     "187423 Akpoguma, Kevin@1500",
-     "236298 Gudmundsson, Albert@350"
     ]
    ]
   ],
@@ -2003,13 +2003,13 @@
     ],
     [
      "2",
-     "@2.4"
+     "@2.35"
     ]
    ]
   ],
   [
    102751,
-   34,
+   35,
    "Over Under Player Goalkeeper Saves (incl. overtime)",
    "playertotals-saves",
    "result",
@@ -2019,7 +2019,7 @@
     [
      "Over",
      "8959 Neuer, Manuel@1.03",
-     "26768 Ulreich, Sven@1.02",
+     "26768 Ulreich, Sven@1.03",
      "94411 Kolke, Markus@1"
     ]
    ]
@@ -2112,7 +2112,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@4.9",
-     "1363554 Mandas, Christos@3.9",
+     "1363554 Mandas, Christos@3.95",
      "1742919 Furlanetto, Alessio@3.7"
     ]
    ]
@@ -2190,6 +2190,377 @@
     [
      "Under",
      "@1.09"
+    ]
+   ]
+  ],
+  [
+   10764,
+   1,
+   "Corners - 1X2",
+   "1x2-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.68"
+    ],
+    [
+     "X",
+     "@7"
+    ],
+    [
+     "2",
+     "@2.4"
+    ]
+   ]
+  ],
+  [
+   10799,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   8.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.25"
+    ],
+    [
+     "Under",
+     "@3.05"
+    ]
+   ]
+  ],
+  [
+   10803,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   9.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.46"
+    ],
+    [
+     "Under",
+     "@2.25"
+    ]
+   ]
+  ],
+  [
+   10807,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   10.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.76"
+    ],
+    [
+     "Under",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   10811,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   11.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.2"
+    ],
+    [
+     "Under",
+     "@1.49"
+    ]
+   ]
+  ],
+  [
+   10815,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   12.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.85"
+    ],
+    [
+     "Under",
+     "@1.29"
+    ]
+   ]
+  ],
+  [
+   10871,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   -1.5,
+   false,
+   [
+    [
+     "1",
+     "@2.05"
+    ],
+    [
+     "2",
+     "@1.56"
+    ]
+   ]
+  ],
+  [
+   10875,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   -0.5,
+   false,
+   [
+    [
+     "1",
+     "@1.68"
+    ],
+    [
+     "2",
+     "@1.88"
+    ]
+   ]
+  ],
+  [
+   10879,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   0.5,
+   false,
+   [
+    [
+     "1",
+     "@1.41"
+    ],
+    [
+     "2",
+     "@2.4"
+    ]
+   ]
+  ],
+  [
+   101394,
+   1,
+   "Corners - Odd Even",
+   "oddeven-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.76"
+    ]
+   ]
+  ],
+  [
+   101396,
+   1,
+   "Corners - Odd Even First Half",
+   "oddeven-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   101432,
+   1,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.76"
+    ],
+    [
+     "Under",
+     "@1.8"
+    ]
+   ]
+  ],
+  [
+   101488,
+   1,
+   "Corners - Over Under Team 2",
+   "teamtotals-corners-team2",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.68"
+    ],
+    [
+     "Under",
+     "@1.88"
+    ]
+   ]
+  ],
+  [
+   101532,
+   1,
+   "Corners - 1X2 First Half",
+   "1x2-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.8"
+    ],
+    [
+     "X",
+     "@4.8"
+    ],
+    [
+     "2",
+     "@2.35"
+    ]
+   ]
+  ],
+  [
+   101547,
+   1,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.25"
+    ],
+    [
+     "Under",
+     "@3.05"
+    ]
+   ]
+  ],
+  [
+   101551,
+   1,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.6"
+    ],
+    [
+     "Under",
+     "@2"
+    ]
+   ]
+  ],
+  [
+   101555,
+   1,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.15"
+    ],
+    [
+     "Under",
+     "@1.5"
+    ]
+   ]
+  ],
+  [
+   106980,
+   1,
+   "First Corner Full Time",
+   "firstcorner",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.66"
+    ],
+    [
+     "No Corner",
+     "@100"
+    ],
+    [
+     "2",
+     "@1.92"
+    ]
+   ]
+  ],
+  [
+   106994,
+   1,
+   "First Player To Be Carded",
+   "players-firstcard",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "236298 Gudmundsson, Albert@16",
+     "267619 Marusic, Adam@20",
+     "293581 Zaccagni, Mattia@16"
     ]
    ]
   ],
