@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T23:15:59.750Z",
+ "at": "2026-12-15T23:46:22.449Z",
  "partidos": 132,
  "mercados": [
   [
@@ -1870,6 +1870,40 @@
    ]
   ],
   [
+   108266,
+   38,
+   "Anytime Goal Scorer First Half",
+   "players-anytimegoalscorer",
+   "p1",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "186719 Grillitsch, Florian@16",
+     "187423 Akpoguma, Kevin@30",
+     "236298 Gudmundsson, Albert@5.7"
+    ]
+   ]
+  ],
+  [
+   108267,
+   38,
+   "Anytime Goal Scorer Second Half",
+   "players-anytimegoalscorer",
+   "p2",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "186719 Grillitsch, Florian@13",
+     "187423 Akpoguma, Kevin@25",
+     "236298 Gudmundsson, Albert@4.7"
+    ]
+   ]
+  ],
+  [
    108688,
    38,
    "Over Under Player Goals Full Time",
@@ -1921,42 +1955,8 @@
    ]
   ],
   [
-   108266,
-   37,
-   "Anytime Goal Scorer First Half",
-   "players-anytimegoalscorer",
-   "p1",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "186719 Grillitsch, Florian@16",
-     "187423 Akpoguma, Kevin@30",
-     "236298 Gudmundsson, Albert@5.7"
-    ]
-   ]
-  ],
-  [
-   108267,
-   37,
-   "Anytime Goal Scorer Second Half",
-   "players-anytimegoalscorer",
-   "p2",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "186719 Grillitsch, Florian@13",
-     "187423 Akpoguma, Kevin@25",
-     "236298 Gudmundsson, Albert@4.7"
-    ]
-   ]
-  ],
-  [
    108702,
-   37,
+   38,
    "Over Under Player Goals First Half",
    "playertotals-goals",
    "p1",
@@ -1973,7 +1973,7 @@
   ],
   [
    108708,
-   37,
+   38,
    "Over Under Player Goals Second Half",
    "playertotals-goals",
    "p2",
@@ -2026,7 +2026,7 @@
   ],
   [
    1044,
-   32,
+   33,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -2118,6 +2118,244 @@
    ]
   ],
   [
+   10764,
+   3,
+   "Corners - 1X2",
+   "1x2-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.68"
+    ],
+    [
+     "X",
+     "@7"
+    ],
+    [
+     "2",
+     "@2.4"
+    ]
+   ]
+  ],
+  [
+   10799,
+   3,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   8.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.25"
+    ],
+    [
+     "Under",
+     "@3.05"
+    ]
+   ]
+  ],
+  [
+   10803,
+   3,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   9.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.46"
+    ],
+    [
+     "Under",
+     "@2.25"
+    ]
+   ]
+  ],
+  [
+   10807,
+   3,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   10.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.76"
+    ],
+    [
+     "Under",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   10811,
+   3,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   11.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.2"
+    ],
+    [
+     "Under",
+     "@1.49"
+    ]
+   ]
+  ],
+  [
+   101394,
+   3,
+   "Corners - Odd Even",
+   "oddeven-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.76"
+    ]
+   ]
+  ],
+  [
+   101396,
+   3,
+   "Corners - Odd Even First Half",
+   "oddeven-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   101532,
+   3,
+   "Corners - 1X2 First Half",
+   "1x2-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.8"
+    ],
+    [
+     "X",
+     "@4.8"
+    ],
+    [
+     "2",
+     "@2.35"
+    ]
+   ]
+  ],
+  [
+   101551,
+   3,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.6"
+    ],
+    [
+     "Under",
+     "@2"
+    ]
+   ]
+  ],
+  [
+   101555,
+   3,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.15"
+    ],
+    [
+     "Under",
+     "@1.5"
+    ]
+   ]
+  ],
+  [
+   106980,
+   3,
+   "First Corner Full Time",
+   "firstcorner",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.66"
+    ],
+    [
+     "No Corner",
+     "@100"
+    ],
+    [
+     "2",
+     "@1.92"
+    ]
+   ]
+  ],
+  [
+   106994,
+   3,
+   "First Player To Be Carded",
+   "players-firstcard",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "236298 Gudmundsson, Albert@16",
+     "267619 Marusic, Adam@20",
+     "293581 Zaccagni, Mattia@16"
+    ]
+   ]
+  ],
+  [
    10250,
    3,
    "Over Under Team 2",
@@ -2128,11 +2366,11 @@
    [
     [
      "Over",
-     "@11"
+     "@10"
     ],
     [
      "Under",
-     "@1.03"
+     "@1.04"
     ]
    ]
   ],
@@ -2152,6 +2390,44 @@
     [
      "2",
      "@3.1"
+    ]
+   ]
+  ],
+  [
+   10815,
+   2,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   12.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.85"
+    ],
+    [
+     "Under",
+     "@1.29"
+    ]
+   ]
+  ],
+  [
+   101547,
+   2,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.25"
+    ],
+    [
+     "Under",
+     "@3.05"
     ]
    ]
   ],
@@ -2190,124 +2466,6 @@
     [
      "Under",
      "@1.09"
-    ]
-   ]
-  ],
-  [
-   10764,
-   1,
-   "Corners - 1X2",
-   "1x2-corners",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@1.68"
-    ],
-    [
-     "X",
-     "@7"
-    ],
-    [
-     "2",
-     "@2.4"
-    ]
-   ]
-  ],
-  [
-   10799,
-   1,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   8.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.25"
-    ],
-    [
-     "Under",
-     "@3.05"
-    ]
-   ]
-  ],
-  [
-   10803,
-   1,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   9.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.46"
-    ],
-    [
-     "Under",
-     "@2.25"
-    ]
-   ]
-  ],
-  [
-   10807,
-   1,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   10.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.76"
-    ],
-    [
-     "Under",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   10811,
-   1,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   11.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.2"
-    ],
-    [
-     "Under",
-     "@1.49"
-    ]
-   ]
-  ],
-  [
-   10815,
-   1,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   12.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.85"
-    ],
-    [
-     "Under",
-     "@1.29"
     ]
    ]
   ],
@@ -2369,44 +2527,6 @@
    ]
   ],
   [
-   101394,
-   1,
-   "Corners - Odd Even",
-   "oddeven-corners",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.78"
-    ],
-    [
-     "Even",
-     "@1.76"
-    ]
-   ]
-  ],
-  [
-   101396,
-   1,
-   "Corners - Odd Even First Half",
-   "oddeven-corners",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.78"
-    ],
-    [
-     "Even",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
    101432,
    1,
    "Corners - Over Under Team 1",
@@ -2445,122 +2565,230 @@
    ]
   ],
   [
-   101532,
+   10855,
    1,
-   "Corners - 1X2 First Half",
-   "1x2-corners",
-   "p1",
-   0,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   -5.5,
    false,
    [
     [
      "1",
-     "@1.8"
-    ],
-    [
-     "X",
-     "@4.8"
+     "@1.96"
     ],
     [
      "2",
-     "@2.35"
+     "@1.62"
     ]
    ]
   ],
   [
-   101547,
+   10859,
    1,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.25"
-    ],
-    [
-     "Under",
-     "@3.05"
-    ]
-   ]
-  ],
-  [
-   101551,
-   1,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.6"
-    ],
-    [
-     "Under",
-     "@2"
-    ]
-   ]
-  ],
-  [
-   101555,
-   1,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.15"
-    ],
-    [
-     "Under",
-     "@1.5"
-    ]
-   ]
-  ],
-  [
-   106980,
-   1,
-   "First Corner Full Time",
-   "firstcorner",
+   "Corners - Handicap",
+   "spreads-corners",
    "fulltime",
-   0,
+   -4.5,
    false,
    [
     [
      "1",
+     "@1.62"
+    ],
+    [
+     "2",
+     "@1.96"
+    ]
+   ]
+  ],
+  [
+   10863,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   -3.5,
+   false,
+   [
+    [
+     "1",
+     "@1.38"
+    ],
+    [
+     "2",
+     "@2.45"
+    ]
+   ]
+  ],
+  [
+   101440,
+   1,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   7.5,
+   false,
+   [
+    [
+     "Over",
      "@1.66"
     ],
     [
-     "No Corner",
-     "@100"
+     "Under",
+     "@1.9"
+    ]
+   ]
+  ],
+  [
+   101480,
+   1,
+   "Corners - Over Under Team 2",
+   "teamtotals-corners-team2",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.66"
     ],
     [
-     "2",
+     "Under",
      "@1.92"
     ]
    ]
   ],
   [
-   106994,
+   101559,
    1,
-   "First Player To Be Carded",
-   "players-firstcard",
-   "fulltime",
-   0,
-   true,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   6.5,
+   false,
    [
     [
-     "Yes",
-     "236298 Gudmundsson, Albert@16",
-     "267619 Marusic, Adam@20",
-     "293581 Zaccagni, Mattia@16"
+     "Over",
+     "@3"
+    ],
+    [
+     "Under",
+     "@1.26"
+    ]
+   ]
+  ],
+  [
+   10795,
+   1,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   7.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.24"
+    ],
+    [
+     "Under",
+     "@3.1"
+    ]
+   ]
+  ],
+  [
+   10883,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   1.5,
+   false,
+   [
+    [
+     "1",
+     "@2.3"
+    ],
+    [
+     "2",
+     "@1.44"
+    ]
+   ]
+  ],
+  [
+   10887,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "1",
+     "@1.82"
+    ],
+    [
+     "2",
+     "@1.72"
+    ]
+   ]
+  ],
+  [
+   10891,
+   1,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "1",
+     "@1.5"
+    ],
+    [
+     "2",
+     "@2.15"
+    ]
+   ]
+  ],
+  [
+   101424,
+   1,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.96"
+    ],
+    [
+     "Under",
+     "@1.62"
+    ]
+   ]
+  ],
+  [
+   101492,
+   1,
+   "Corners - Over Under Team 2",
+   "teamtotals-corners-team2",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.58"
+    ],
+    [
+     "Under",
+     "@2"
     ]
    ]
   ],
