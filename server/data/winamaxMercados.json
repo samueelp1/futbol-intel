@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T04:46:00.097Z",
+ "at": "2026-12-15T05:32:32.422Z",
  "partidos": 132,
  "mercados": [
   [
@@ -1363,7 +1363,7 @@
   ],
   [
    1084,
-   106,
+   107,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1571,6 +1571,254 @@
    ]
   ],
   [
+   10738,
+   39,
+   "Player Assists (incl. overtime)",
+   "players-assists",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "186719 Grillitsch, Florian@8.5",
+     "187423 Akpoguma, Kevin@26",
+     "236298 Gudmundsson, Albert@5.4"
+    ],
+    [
+     "2+",
+     "186719 Grillitsch, Florian@70",
+     "187423 Akpoguma, Kevin@275",
+     "236298 Gudmundsson, Albert@42"
+    ],
+    [
+     "3+",
+     "186719 Grillitsch, Florian@500",
+     "187423 Akpoguma, Kevin@500",
+     "236298 Gudmundsson, Albert@180"
+    ]
+   ]
+  ],
+  [
+   10743,
+   39,
+   "Player Shots (incl. overtime)",
+   "players-shots",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "186719 Grillitsch, Florian@1.37",
+     "187423 Akpoguma, Kevin@2",
+     "236298 Gudmundsson, Albert@1.04"
+    ],
+    [
+     "2+",
+     "186719 Grillitsch, Florian@2.5",
+     "187423 Akpoguma, Kevin@5.2",
+     "236298 Gudmundsson, Albert@1.32"
+    ],
+    [
+     "3+",
+     "186719 Grillitsch, Florian@5.9",
+     "187423 Akpoguma, Kevin@15",
+     "236298 Gudmundsson, Albert@1.98"
+    ],
+    [
+     "4+",
+     "186719 Grillitsch, Florian@15",
+     "187423 Akpoguma, Kevin@42",
+     "236298 Gudmundsson, Albert@3.25"
+    ],
+    [
+     "5+",
+     "236298 Gudmundsson, Albert@6.5",
+     "293581 Zaccagni, Mattia@5.5",
+     "595900 Gelli, Francesco@9"
+    ],
+    [
+     "6+",
+     "236298 Gudmundsson, Albert@14",
+     "293581 Zaccagni, Mattia@11.5",
+     "936728 Pinamonti, Andrea@8.5"
+    ]
+   ]
+  ],
+  [
+   10753,
+   39,
+   "Player Shots On Goal (incl. overtime)",
+   "players-shotsongoal",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "186719 Grillitsch, Florian@2.5",
+     "187423 Akpoguma, Kevin@9",
+     "236298 Gudmundsson, Albert@1.6"
+    ],
+    [
+     "2+",
+     "186719 Grillitsch, Florian@7.75",
+     "187423 Akpoguma, Kevin@27",
+     "236298 Gudmundsson, Albert@3.4"
+    ],
+    [
+     "3+",
+     "186719 Grillitsch, Florian@24",
+     "236298 Gudmundsson, Albert@8.5",
+     "267619 Marusic, Adam@38"
+    ],
+    [
+     "4+",
+     "236298 Gudmundsson, Albert@25",
+     "293581 Zaccagni, Mattia@19",
+     "595900 Gelli, Francesco@27"
+    ],
+    [
+     "5+",
+     "293581 Zaccagni, Mattia@40",
+     "936728 Pinamonti, Andrea@38",
+     "1381937 Bobcek, Tomas@19"
+    ],
+    [
+     "6+",
+     "1381937 Bobcek, Tomas@42",
+     "1864682 Birligea, Daniel@38"
+    ]
+   ]
+  ],
+  [
+   102700,
+   39,
+   "Player Fouls Committed (incl. overtime)",
+   "players-foulscommitted",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "170885 Pisseri, Matteo@32",
+     "186719 Grillitsch, Florian@1.24",
+     "187423 Akpoguma, Kevin@1.12"
+    ],
+    [
+     "2+",
+     "186719 Grillitsch, Florian@2",
+     "187423 Akpoguma, Kevin@1.7",
+     "236298 Gudmundsson, Albert@2.5"
+    ],
+    [
+     "3+",
+     "186719 Grillitsch, Florian@4.2",
+     "187423 Akpoguma, Kevin@3",
+     "236298 Gudmundsson, Albert@5.7"
+    ],
+    [
+     "4+",
+     "186719 Grillitsch, Florian@10.5",
+     "187423 Akpoguma, Kevin@6.5",
+     "236298 Gudmundsson, Albert@15"
+    ],
+    [
+     "5+",
+     "1138101 Zerbin, Alessio@29",
+     "1374501 Kone, Ben Lhassine@6.25",
+     "1381937 Bobcek, Tomas@25"
+    ]
+   ]
+  ],
+  [
+   102732,
+   39,
+   "Player To Be Carded (incl. overtime)",
+   "players-cards",
+   "result",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "170885 Pisseri, Matteo@11",
+     "186719 Grillitsch, Florian@3.6",
+     "187423 Akpoguma, Kevin@3"
+    ]
+   ]
+  ],
+  [
+   102753,
+   39,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "170885 Pisseri, Matteo@1.07",
+     "1363554 Mandas, Christos@1.04",
+     "1742919 Furlanetto, Alessio@1.04"
+    ]
+   ]
+  ],
+  [
+   102755,
+   39,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   2.5,
+   true,
+   [
+    [
+     "Over",
+     "170885 Pisseri, Matteo@1.33",
+     "1363554 Mandas, Christos@1.23",
+     "1742919 Furlanetto, Alessio@1.22"
+    ]
+   ]
+  ],
+  [
+   102757,
+   39,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   3.5,
+   true,
+   [
+    [
+     "Over",
+     "170885 Pisseri, Matteo@1.84",
+     "1363554 Mandas, Christos@1.64",
+     "1742919 Furlanetto, Alessio@1.62"
+    ]
+   ]
+  ],
+  [
+   102759,
+   39,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   4.5,
+   true,
+   [
+    [
+     "Over",
+     "170885 Pisseri, Matteo@2.75",
+     "1363554 Mandas, Christos@2.35",
+     "1742919 Furlanetto, Alessio@2.25"
+    ]
+   ]
+  ],
+  [
    10612,
    37,
    "Asian Handicap First Half",
@@ -1760,6 +2008,23 @@
    ]
   ],
   [
+   102751,
+   34,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   0.5,
+   true,
+   [
+    [
+     "Over",
+     "8959 Neuer, Manuel@1.03",
+     "26768 Ulreich, Sven@1.02",
+     "94411 Kolke, Markus@1"
+    ]
+   ]
+  ],
+  [
    1044,
    32,
    "Asian Handicap",
@@ -1836,250 +2101,19 @@
    ]
   ],
   [
-   10738,
-   3,
-   "Player Assists (incl. overtime)",
-   "players-assists",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "186719 Grillitsch, Florian@8.5",
-     "187423 Akpoguma, Kevin@26",
-     "236298 Gudmundsson, Albert@5.5"
-    ],
-    [
-     "2+",
-     "186719 Grillitsch, Florian@70",
-     "187423 Akpoguma, Kevin@275",
-     "236298 Gudmundsson, Albert@44"
-    ],
-    [
-     "3+",
-     "186719 Grillitsch, Florian@500",
-     "187423 Akpoguma, Kevin@500",
-     "236298 Gudmundsson, Albert@190"
-    ]
-   ]
-  ],
-  [
-   10743,
-   3,
-   "Player Shots (incl. overtime)",
-   "players-shots",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "186719 Grillitsch, Florian@1.37",
-     "187423 Akpoguma, Kevin@2",
-     "236298 Gudmundsson, Albert@1.04"
-    ],
-    [
-     "2+",
-     "186719 Grillitsch, Florian@2.5",
-     "187423 Akpoguma, Kevin@5.2",
-     "236298 Gudmundsson, Albert@1.33"
-    ],
-    [
-     "3+",
-     "186719 Grillitsch, Florian@5.9",
-     "187423 Akpoguma, Kevin@15",
-     "236298 Gudmundsson, Albert@1.98"
-    ],
-    [
-     "4+",
-     "186719 Grillitsch, Florian@15",
-     "187423 Akpoguma, Kevin@42",
-     "236298 Gudmundsson, Albert@3.35"
-    ],
-    [
-     "5+",
-     "236298 Gudmundsson, Albert@6.75",
-     "293581 Zaccagni, Mattia@5.2",
-     "595900 Gelli, Francesco@9"
-    ],
-    [
-     "6+",
-     "236298 Gudmundsson, Albert@14",
-     "293581 Zaccagni, Mattia@10.5",
-     "936728 Pinamonti, Andrea@10"
-    ]
-   ]
-  ],
-  [
-   10753,
-   3,
-   "Player Shots On Goal (incl. overtime)",
-   "players-shotsongoal",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "186719 Grillitsch, Florian@2.5",
-     "187423 Akpoguma, Kevin@9",
-     "236298 Gudmundsson, Albert@1.6"
-    ],
-    [
-     "2+",
-     "186719 Grillitsch, Florian@7.75",
-     "187423 Akpoguma, Kevin@27",
-     "236298 Gudmundsson, Albert@3.4"
-    ],
-    [
-     "3+",
-     "186719 Grillitsch, Florian@24",
-     "236298 Gudmundsson, Albert@8.5",
-     "267619 Marusic, Adam@38"
-    ],
-    [
-     "4+",
-     "236298 Gudmundsson, Albert@25",
-     "293581 Zaccagni, Mattia@18",
-     "595900 Gelli, Francesco@27"
-    ],
-    [
-     "5+",
-     "293581 Zaccagni, Mattia@40",
-     "936728 Pinamonti, Andrea@42",
-     "1381937 Bobcek, Tomas@17"
-    ],
-    [
-     "6+",
-     "1381937 Bobcek, Tomas@40",
-     "1864682 Birligea, Daniel@38"
-    ]
-   ]
-  ],
-  [
-   102700,
-   3,
-   "Player Fouls Committed (incl. overtime)",
-   "players-foulscommitted",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "170885 Pisseri, Matteo@32",
-     "186719 Grillitsch, Florian@1.24",
-     "187423 Akpoguma, Kevin@1.12"
-    ],
-    [
-     "2+",
-     "186719 Grillitsch, Florian@2",
-     "187423 Akpoguma, Kevin@1.7",
-     "236298 Gudmundsson, Albert@2.5"
-    ],
-    [
-     "3+",
-     "186719 Grillitsch, Florian@4.2",
-     "187423 Akpoguma, Kevin@3",
-     "236298 Gudmundsson, Albert@5.7"
-    ],
-    [
-     "4+",
-     "186719 Grillitsch, Florian@10.5",
-     "187423 Akpoguma, Kevin@6.5",
-     "236298 Gudmundsson, Albert@15"
-    ],
-    [
-     "5+",
-     "1138101 Zerbin, Alessio@24",
-     "1374501 Kone, Ben Lhassine@6.25",
-     "1381937 Bobcek, Tomas@21"
-    ]
-   ]
-  ],
-  [
-   102732,
-   3,
-   "Player To Be Carded (incl. overtime)",
-   "players-cards",
-   "result",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "170885 Pisseri, Matteo@11",
-     "186719 Grillitsch, Florian@3.6",
-     "187423 Akpoguma, Kevin@3"
-    ]
-   ]
-  ],
-  [
-   102753,
-   3,
+   102761,
+   5,
    "Over Under Player Goalkeeper Saves (incl. overtime)",
    "playertotals-saves",
    "result",
-   1.5,
+   5.5,
    true,
    [
     [
      "Over",
-     "170885 Pisseri, Matteo@1.07",
-     "1363554 Mandas, Christos@1.03",
-     "1742919 Furlanetto, Alessio@1.04"
-    ]
-   ]
-  ],
-  [
-   102755,
-   3,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   2.5,
-   true,
-   [
-    [
-     "Over",
-     "170885 Pisseri, Matteo@1.33",
-     "1363554 Mandas, Christos@1.2",
-     "1742919 Furlanetto, Alessio@1.22"
-    ]
-   ]
-  ],
-  [
-   102757,
-   3,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   3.5,
-   true,
-   [
-    [
-     "Over",
-     "170885 Pisseri, Matteo@1.84",
-     "1363554 Mandas, Christos@1.56",
-     "1742919 Furlanetto, Alessio@1.62"
-    ]
-   ]
-  ],
-  [
-   102759,
-   3,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   4.5,
-   true,
-   [
-    [
-     "Over",
-     "170885 Pisseri, Matteo@2.75",
-     "1363554 Mandas, Christos@2.2",
-     "1742919 Furlanetto, Alessio@2.25"
+     "170885 Pisseri, Matteo@4.9",
+     "1363554 Mandas, Christos@3.75",
+     "1742919 Furlanetto, Alessio@3.7"
     ]
    ]
   ],
@@ -2122,23 +2156,6 @@
    ]
   ],
   [
-   102751,
-   2,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   0.5,
-   true,
-   [
-    [
-     "Over",
-     "8959 Neuer, Manuel@1.03",
-     "26768 Ulreich, Sven@1.02",
-     "94411 Kolke, Markus@1"
-    ]
-   ]
-  ],
-  [
    1018,
    2,
    "Over Under Full Time",
@@ -2173,23 +2190,6 @@
     [
      "Under",
      "@1.09"
-    ]
-   ]
-  ],
-  [
-   102761,
-   1,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   5.5,
-   true,
-   [
-    [
-     "Over",
-     "170885 Pisseri, Matteo@4.9",
-     "1363554 Mandas, Christos@3.5",
-     "1742919 Furlanetto, Alessio@3.7"
     ]
    ]
   ],
