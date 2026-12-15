@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T14:01:34.379Z",
+ "at": "2026-12-15T14:46:31.876Z",
  "partidos": 132,
  "mercados": [
   [
@@ -1344,7 +1344,7 @@
   ],
   [
    10232,
-   111,
+   112,
    "Over Under Team 1",
    "teamtotals-team1",
    "fulltime",
@@ -1414,13 +1414,13 @@
     ],
     [
      "Under",
-     "@14.5"
+     "@15"
     ]
    ]
   ],
   [
    10248,
-   99,
+   100,
    "Over Under Team 2",
    "teamtotals-team2",
    "fulltime",
@@ -1458,7 +1458,7 @@
   ],
   [
    1052,
-   85,
+   86,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1467,11 +1467,11 @@
    [
     [
      "1",
-     "@2.75"
+     "@2.7"
     ],
     [
      "2",
-     "@1.44"
+     "@1.46"
     ]
    ]
   ],
@@ -1505,11 +1505,11 @@
    [
     [
      "1",
-     "@2.35"
+     "@2.3"
     ],
     [
      "2",
-     "@1.54"
+     "@1.56"
     ]
    ]
   ],
@@ -1553,7 +1553,7 @@
   ],
   [
    10192,
-   39,
+   40,
    "Over Under Full Time",
    "totals",
    "fulltime",
@@ -1583,19 +1583,19 @@
      "1+",
      "186719 Grillitsch, Florian@8.5",
      "187423 Akpoguma, Kevin@26",
-     "236298 Gudmundsson, Albert@5.2"
+     "236298 Gudmundsson, Albert@5"
     ],
     [
      "2+",
      "186719 Grillitsch, Florian@70",
      "187423 Akpoguma, Kevin@275",
-     "236298 Gudmundsson, Albert@42"
+     "236298 Gudmundsson, Albert@34"
     ],
     [
      "3+",
      "186719 Grillitsch, Florian@500",
      "187423 Akpoguma, Kevin@500",
-     "236298 Gudmundsson, Albert@180"
+     "236298 Gudmundsson, Albert@150"
     ]
    ]
   ],
@@ -1618,30 +1618,30 @@
      "2+",
      "186719 Grillitsch, Florian@2.5",
      "187423 Akpoguma, Kevin@5.2",
-     "236298 Gudmundsson, Albert@1.32"
+     "236298 Gudmundsson, Albert@1.29"
     ],
     [
      "3+",
      "186719 Grillitsch, Florian@5.9",
      "187423 Akpoguma, Kevin@15",
-     "236298 Gudmundsson, Albert@1.98"
+     "236298 Gudmundsson, Albert@1.9"
     ],
     [
      "4+",
      "186719 Grillitsch, Florian@15",
      "187423 Akpoguma, Kevin@42",
-     "236298 Gudmundsson, Albert@3.25"
+     "236298 Gudmundsson, Albert@3.1"
     ],
     [
      "5+",
-     "236298 Gudmundsson, Albert@6.5",
-     "293581 Zaccagni, Mattia@5.5",
+     "236298 Gudmundsson, Albert@6",
+     "293581 Zaccagni, Mattia@4.9",
      "595900 Gelli, Francesco@9"
     ],
     [
      "6+",
-     "236298 Gudmundsson, Albert@14",
-     "293581 Zaccagni, Mattia@11.5",
+     "236298 Gudmundsson, Albert@12.5",
+     "293581 Zaccagni, Mattia@9.5",
      "936728 Pinamonti, Andrea@8.5"
     ]
    ]
@@ -1659,31 +1659,31 @@
      "1+",
      "186719 Grillitsch, Florian@2.5",
      "187423 Akpoguma, Kevin@9",
-     "236298 Gudmundsson, Albert@1.6"
+     "236298 Gudmundsson, Albert@1.5"
     ],
     [
      "2+",
      "186719 Grillitsch, Florian@7.75",
      "187423 Akpoguma, Kevin@27",
-     "236298 Gudmundsson, Albert@3.4"
+     "236298 Gudmundsson, Albert@3"
     ],
     [
      "3+",
      "186719 Grillitsch, Florian@24",
-     "236298 Gudmundsson, Albert@9",
-     "267619 Marusic, Adam@40"
+     "236298 Gudmundsson, Albert@7.5",
+     "267619 Marusic, Adam@38"
     ],
     [
      "4+",
-     "236298 Gudmundsson, Albert@25",
+     "236298 Gudmundsson, Albert@20",
      "293581 Zaccagni, Mattia@19",
      "595900 Gelli, Francesco@27"
     ],
     [
      "5+",
      "293581 Zaccagni, Mattia@40",
-     "936728 Pinamonti, Andrea@36",
-     "1381937 Bobcek, Tomas@19"
+     "936728 Pinamonti, Andrea@38",
+     "1381937 Bobcek, Tomas@22"
     ],
     [
      "6+",
@@ -1711,25 +1711,25 @@
      "2+",
      "186719 Grillitsch, Florian@2",
      "187423 Akpoguma, Kevin@1.7",
-     "236298 Gudmundsson, Albert@2.5"
+     "236298 Gudmundsson, Albert@2.6"
     ],
     [
      "3+",
      "186719 Grillitsch, Florian@4.2",
      "187423 Akpoguma, Kevin@3",
-     "236298 Gudmundsson, Albert@5.9"
+     "236298 Gudmundsson, Albert@6.25"
     ],
     [
      "4+",
      "186719 Grillitsch, Florian@10.5",
      "187423 Akpoguma, Kevin@6.5",
-     "236298 Gudmundsson, Albert@15"
+     "236298 Gudmundsson, Albert@16"
     ],
     [
      "5+",
-     "1138101 Zerbin, Alessio@30",
+     "1138101 Zerbin, Alessio@21",
      "1374501 Kone, Ben Lhassine@6.25",
-     "1381937 Bobcek, Tomas@25"
+     "1381937 Bobcek, Tomas@19"
     ]
    ]
   ],
@@ -1762,7 +1762,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@1.07",
-     "1363554 Mandas, Christos@1.04",
+     "1363554 Mandas, Christos@1.05",
      "1742919 Furlanetto, Alessio@1.04"
     ]
    ]
@@ -1829,9 +1829,9 @@
    [
     [
      "Yes",
-     "186719 Grillitsch, Florian@7.5",
-     "187423 Akpoguma, Kevin@16",
-     "236298 Gudmundsson, Albert@2.55"
+     "186719 Grillitsch, Florian@8",
+     "187423 Akpoguma, Kevin@15",
+     "236298 Gudmundsson, Albert@3"
     ]
    ]
   ],
@@ -1847,8 +1847,8 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@24",
-     "187423 Akpoguma, Kevin@60",
-     "236298 Gudmundsson, Albert@7"
+     "187423 Akpoguma, Kevin@42",
+     "236298 Gudmundsson, Albert@8"
     ]
    ]
   ],
@@ -1864,8 +1864,8 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@24",
-     "187423 Akpoguma, Kevin@60",
-     "236298 Gudmundsson, Albert@7"
+     "187423 Akpoguma, Kevin@42",
+     "236298 Gudmundsson, Albert@8"
     ]
    ]
   ],
@@ -1881,8 +1881,8 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@16",
-     "187423 Akpoguma, Kevin@46",
-     "236298 Gudmundsson, Albert@4.9"
+     "187423 Akpoguma, Kevin@30",
+     "236298 Gudmundsson, Albert@5.7"
     ]
    ]
   ],
@@ -1898,8 +1898,8 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@13",
-     "187423 Akpoguma, Kevin@38",
-     "236298 Gudmundsson, Albert@4"
+     "187423 Akpoguma, Kevin@25",
+     "236298 Gudmundsson, Albert@4.7"
     ]
    ]
   ],
@@ -1915,8 +1915,8 @@
     [
      "Over",
      "186719 Grillitsch, Florian@65",
-     "187423 Akpoguma, Kevin@200",
-     "236298 Gudmundsson, Albert@10.5"
+     "187423 Akpoguma, Kevin@190",
+     "236298 Gudmundsson, Albert@14.5"
     ]
    ]
   ],
@@ -1933,7 +1933,7 @@
      "Over",
      "186719 Grillitsch, Florian@500",
      "187423 Akpoguma, Kevin@500",
-     "236298 Gudmundsson, Albert@50"
+     "236298 Gudmundsson, Albert@65"
     ]
    ]
   ],
@@ -1950,7 +1950,7 @@
      "Over",
      "186719 Grillitsch, Florian@1500",
      "187423 Akpoguma, Kevin@1500",
-     "236298 Gudmundsson, Albert@200"
+     "236298 Gudmundsson, Albert@350"
     ]
    ]
   ],
@@ -1966,8 +1966,8 @@
     [
      "Over",
      "186719 Grillitsch, Florian@200",
-     "187423 Akpoguma, Kevin@1400",
-     "236298 Gudmundsson, Albert@36"
+     "187423 Akpoguma, Kevin@450",
+     "236298 Gudmundsson, Albert@46"
     ]
    ]
   ],
@@ -1983,8 +1983,8 @@
     [
      "Over",
      "186719 Grillitsch, Florian@140",
-     "187423 Akpoguma, Kevin@900",
-     "236298 Gudmundsson, Albert@26"
+     "187423 Akpoguma, Kevin@450",
+     "236298 Gudmundsson, Albert@34"
     ]
    ]
   ],
@@ -2035,11 +2035,11 @@
    [
     [
      "1",
-     "@4.8"
+     "@4.6"
     ],
     [
      "2",
-     "@1.18"
+     "@1.19"
     ]
    ]
   ],
@@ -2058,7 +2058,7 @@
     ],
     [
      "2",
-     "@5.1"
+     "@5"
     ]
    ]
   ],
@@ -2112,7 +2112,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@4.9",
-     "1363554 Mandas, Christos@3.85",
+     "1363554 Mandas, Christos@3.9",
      "1742919 Furlanetto, Alessio@3.7"
     ]
    ]
@@ -2128,11 +2128,11 @@
    [
     [
      "Over",
-     "@10"
+     "@11"
     ],
     [
      "Under",
-     "@1.04"
+     "@1.03"
     ]
    ]
   ],
