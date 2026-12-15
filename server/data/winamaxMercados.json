@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:31:17.113Z",
+ "at": "2026-12-15T10:01:36.334Z",
  "partidos": 132,
  "mercados": [
   [
@@ -1452,7 +1452,7 @@
     ],
     [
      "Under",
-     "@12.5"
+     "@13"
     ]
    ]
   ],
@@ -1583,7 +1583,7 @@
      "1+",
      "186719 Grillitsch, Florian@8.5",
      "187423 Akpoguma, Kevin@26",
-     "236298 Gudmundsson, Albert@5.4"
+     "236298 Gudmundsson, Albert@5.2"
     ],
     [
      "2+",
@@ -1670,8 +1670,8 @@
     [
      "3+",
      "186719 Grillitsch, Florian@24",
-     "236298 Gudmundsson, Albert@8.5",
-     "267619 Marusic, Adam@38"
+     "236298 Gudmundsson, Albert@9",
+     "267619 Marusic, Adam@40"
     ],
     [
      "4+",
@@ -1682,12 +1682,12 @@
     [
      "5+",
      "293581 Zaccagni, Mattia@40",
-     "936728 Pinamonti, Andrea@38",
+     "936728 Pinamonti, Andrea@36",
      "1381937 Bobcek, Tomas@19"
     ],
     [
      "6+",
-     "1381937 Bobcek, Tomas@42",
+     "1381937 Bobcek, Tomas@44",
      "1864682 Birligea, Daniel@38"
     ]
    ]
@@ -1717,7 +1717,7 @@
      "3+",
      "186719 Grillitsch, Florian@4.2",
      "187423 Akpoguma, Kevin@3",
-     "236298 Gudmundsson, Albert@5.7"
+     "236298 Gudmundsson, Albert@5.9"
     ],
     [
      "4+",
@@ -1727,7 +1727,7 @@
     ],
     [
      "5+",
-     "1138101 Zerbin, Alessio@29",
+     "1138101 Zerbin, Alessio@30",
      "1374501 Kone, Ben Lhassine@6.25",
      "1381937 Bobcek, Tomas@25"
     ]
@@ -1779,7 +1779,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@1.33",
-     "1363554 Mandas, Christos@1.23",
+     "1363554 Mandas, Christos@1.24",
      "1742919 Furlanetto, Alessio@1.22"
     ]
    ]
@@ -1796,7 +1796,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@1.84",
-     "1363554 Mandas, Christos@1.64",
+     "1363554 Mandas, Christos@1.66",
      "1742919 Furlanetto, Alessio@1.62"
     ]
    ]
@@ -1819,27 +1819,8 @@
    ]
   ],
   [
-   10612,
-   37,
-   "Asian Handicap First Half",
-   "spreads",
-   "p1",
-   1,
-   false,
-   [
-    [
-     "1",
-     "@1.52"
-    ],
-    [
-     "2",
-     "@2.4"
-    ]
-   ]
-  ],
-  [
    10730,
-   35,
+   37,
    "Anytime Goal Scorer",
    "players-anytimegoalscorer",
    "fulltime",
@@ -1849,14 +1830,14 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@7.5",
-     "187423 Akpoguma, Kevin@15",
+     "187423 Akpoguma, Kevin@16",
      "236298 Gudmundsson, Albert@2.55"
     ]
    ]
   ],
   [
    10731,
-   35,
+   37,
    "First Goal Scorer",
    "players-firstgoalscorer",
    "fulltime",
@@ -1866,14 +1847,14 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@24",
-     "187423 Akpoguma, Kevin@55",
-     "236298 Gudmundsson, Albert@6.75"
+     "187423 Akpoguma, Kevin@60",
+     "236298 Gudmundsson, Albert@7"
     ]
    ]
   ],
   [
    10732,
-   35,
+   37,
    "Last Goal Scorer",
    "players-lastgoalscorer",
    "fulltime",
@@ -1883,14 +1864,14 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@24",
-     "187423 Akpoguma, Kevin@55",
-     "236298 Gudmundsson, Albert@6.75"
+     "187423 Akpoguma, Kevin@60",
+     "236298 Gudmundsson, Albert@7"
     ]
    ]
   ],
   [
    108266,
-   35,
+   37,
    "Anytime Goal Scorer First Half",
    "players-anytimegoalscorer",
    "p1",
@@ -1900,14 +1881,14 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@16",
-     "187423 Akpoguma, Kevin@44",
-     "236298 Gudmundsson, Albert@4.8"
+     "187423 Akpoguma, Kevin@46",
+     "236298 Gudmundsson, Albert@4.9"
     ]
    ]
   ],
   [
    108267,
-   35,
+   37,
    "Anytime Goal Scorer Second Half",
    "players-anytimegoalscorer",
    "p2",
@@ -1917,14 +1898,14 @@
     [
      "Yes",
      "186719 Grillitsch, Florian@13",
-     "187423 Akpoguma, Kevin@36",
+     "187423 Akpoguma, Kevin@38",
      "236298 Gudmundsson, Albert@4"
     ]
    ]
   ],
   [
    108688,
-   35,
+   37,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1941,7 +1922,7 @@
   ],
   [
    108692,
-   35,
+   37,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1958,7 +1939,7 @@
   ],
   [
    108696,
-   35,
+   37,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1969,13 +1950,13 @@
      "Over",
      "186719 Grillitsch, Florian@1500",
      "187423 Akpoguma, Kevin@1500",
-     "236298 Gudmundsson, Albert@190"
+     "236298 Gudmundsson, Albert@200"
     ]
    ]
   ],
   [
    108702,
-   35,
+   37,
    "Over Under Player Goals First Half",
    "playertotals-goals",
    "p1",
@@ -1985,14 +1966,14 @@
     [
      "Over",
      "186719 Grillitsch, Florian@200",
-     "187423 Akpoguma, Kevin@1200",
+     "187423 Akpoguma, Kevin@1400",
      "236298 Gudmundsson, Albert@36"
     ]
    ]
   ],
   [
    108708,
-   35,
+   37,
    "Over Under Player Goals Second Half",
    "playertotals-goals",
    "p2",
@@ -2002,8 +1983,27 @@
     [
      "Over",
      "186719 Grillitsch, Florian@140",
-     "187423 Akpoguma, Kevin@700",
-     "236298 Gudmundsson, Albert@25"
+     "187423 Akpoguma, Kevin@900",
+     "236298 Gudmundsson, Albert@26"
+    ]
+   ]
+  ],
+  [
+   10612,
+   37,
+   "Asian Handicap First Half",
+   "spreads",
+   "p1",
+   1,
+   false,
+   [
+    [
+     "1",
+     "@1.52"
+    ],
+    [
+     "2",
+     "@2.4"
     ]
    ]
   ],
@@ -2112,7 +2112,7 @@
     [
      "Over",
      "170885 Pisseri, Matteo@4.9",
-     "1363554 Mandas, Christos@3.75",
+     "1363554 Mandas, Christos@3.85",
      "1742919 Furlanetto, Alessio@3.7"
     ]
    ]
@@ -2128,11 +2128,11 @@
    [
     [
      "Over",
-     "@11.5"
+     "@10"
     ],
     [
      "Under",
-     "@1.03"
+     "@1.04"
     ]
    ]
   ],
@@ -2147,11 +2147,11 @@
    [
     [
      "1",
-     "@1.36"
+     "@1.33"
     ],
     [
      "2",
-     "@2.95"
+     "@3.1"
     ]
    ]
   ],
