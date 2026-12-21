@@ -127,7 +127,7 @@
  },
  "OA-31348cffd76312794d62f735906f8617": {
   "comp": "PPL",
-  "kickoff": "2026-12-21T20:45:00Z",
+  "kickoff": "2026-12-21T20:48:00Z",
   "home": "Famalicao",
   "away": "Porto"
  },
@@ -148,5 +148,11 @@
   "kickoff": "2026-12-28T18:00:00Z",
   "home": "Maritimo",
   "away": "Sp Braga"
+ },
+ "OA-fdb2a62776da25e9c6cfea171b08cec0": {
+  "comp": "PPL",
+  "kickoff": "2026-12-28T20:45:00Z",
+  "home": "Porto",
+  "away": "Nacional"
  }
 }
