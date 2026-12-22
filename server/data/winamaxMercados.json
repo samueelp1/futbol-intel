@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T14:31:43.750Z",
+ "at": "2026-12-22T15:01:58.725Z",
  "partidos": 135,
  "mercados": [
   [
@@ -1363,7 +1363,7 @@
   ],
   [
    10232,
-   114,
+   115,
    "Over Under Team 1",
    "teamtotals-team1",
    "fulltime",
@@ -1543,7 +1543,7 @@
    [
     [
      "1",
-     "@5.3"
+     "@5.2"
     ],
     [
      "2",
@@ -1638,9 +1638,9 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@6",
-     "143334 Lindelof, Victor@13.5",
-     "184661 Goretzka, Leon@7"
+     "98435 Barkley, Ross@5",
+     "143334 Lindelof, Victor@12.5",
+     "184661 Goretzka, Leon@6.75"
     ]
    ]
   ],
@@ -1655,7 +1655,7 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@14.5",
+     "98435 Barkley, Ross@11.5",
      "143334 Lindelof, Victor@38",
      "184661 Goretzka, Leon@17"
     ]
@@ -1672,7 +1672,7 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@15",
+     "98435 Barkley, Ross@11.5",
      "143334 Lindelof, Victor@38",
      "184661 Goretzka, Leon@17"
     ]
@@ -1689,19 +1689,19 @@
    [
     [
      "1+",
-     "98435 Barkley, Ross@7.5",
+     "98435 Barkley, Ross@6",
      "143334 Lindelof, Victor@22",
      "184661 Goretzka, Leon@11.5"
     ],
     [
      "2+",
-     "98435 Barkley, Ross@55",
+     "98435 Barkley, Ross@44",
      "143334 Lindelof, Victor@225",
      "184661 Goretzka, Leon@110"
     ],
     [
      "3+",
-     "98435 Barkley, Ross@350",
+     "98435 Barkley, Ross@200",
      "143334 Lindelof, Victor@500",
      "184661 Goretzka, Leon@500"
     ]
@@ -1718,39 +1718,39 @@
    [
     [
      "1+",
-     "98435 Barkley, Ross@1.09",
+     "98435 Barkley, Ross@1.11",
      "143334 Lindelof, Victor@2.45",
      "184661 Goretzka, Leon@1.17"
     ],
     [
      "2+",
-     "98435 Barkley, Ross@1.54",
+     "98435 Barkley, Ross@1.62",
      "143334 Lindelof, Victor@7.5",
      "184661 Goretzka, Leon@1.86"
     ],
     [
      "3+",
-     "98435 Barkley, Ross@2.5",
+     "98435 Barkley, Ross@2.75",
      "143334 Lindelof, Victor@24",
      "184661 Goretzka, Leon@3.6"
     ],
     [
      "4+",
-     "98435 Barkley, Ross@5",
+     "98435 Barkley, Ross@5.7",
      "184661 Goretzka, Leon@8",
-     "250223 McGinn, John@8.5"
+     "250223 McGinn, John@7.75"
     ],
     [
      "5+",
-     "98435 Barkley, Ross@11",
-     "250223 McGinn, John@22",
-     "355520 James, Daniel@9.5"
+     "98435 Barkley, Ross@13.5",
+     "250223 McGinn, John@19",
+     "355520 James, Daniel@7.25"
     ],
     [
      "6+",
-     "98435 Barkley, Ross@30",
+     "98435 Barkley, Ross@34",
      "250223 McGinn, John@44",
-     "355520 James, Daniel@23"
+     "355520 James, Daniel@15"
     ]
    ]
   ],
@@ -1765,32 +1765,32 @@
    [
     [
      "1+",
-     "98435 Barkley, Ross@1.78",
+     "98435 Barkley, Ross@1.82",
      "143334 Lindelof, Victor@5.5",
      "184661 Goretzka, Leon@2.25"
     ],
     [
      "2+",
-     "98435 Barkley, Ross@4.2",
+     "98435 Barkley, Ross@4.4",
      "143334 Lindelof, Victor@18",
      "184661 Goretzka, Leon@6.5"
     ],
     [
      "3+",
-     "98435 Barkley, Ross@11.5",
+     "98435 Barkley, Ross@12.5",
      "184661 Goretzka, Leon@20",
-     "250223 McGinn, John@14.5"
+     "250223 McGinn, John@14"
     ],
     [
      "4+",
-     "98435 Barkley, Ross@34",
+     "98435 Barkley, Ross@36",
      "250223 McGinn, John@40",
-     "355520 James, Daniel@40"
+     "355520 James, Daniel@34"
     ],
     [
      "5+",
-     "372344 Calvert-Lewin, Dominic@40",
-     "2084331 Jackson, Nicolas@30",
+     "372344 Calvert-Lewin, Dominic@42",
+     "2084331 Jackson, Nicolas@32",
      "2956811 Madjo, Brian@32"
     ]
    ]
@@ -1806,7 +1806,7 @@
    [
     [
      "1+",
-     "98435 Barkley, Ross@1.38",
+     "98435 Barkley, Ross@1.35",
      "100390 Bizot, Marco@40",
      "143334 Lindelof, Victor@1.56"
     ],
@@ -1818,21 +1818,21 @@
     ],
     [
      "3+",
-     "98435 Barkley, Ross@6",
+     "98435 Barkley, Ross@5.7",
      "143334 Lindelof, Victor@8",
      "184661 Goretzka, Leon@5.5"
     ],
     [
      "4+",
-     "98435 Barkley, Ross@16",
+     "98435 Barkley, Ross@15",
      "143334 Lindelof, Victor@23",
      "184661 Goretzka, Leon@14.5"
     ],
     [
      "5+",
-     "372344 Calvert-Lewin, Dominic@18",
-     "772795 Tanaka, Ao@22",
-     "783126 Buendia, Emiliano@30"
+     "372344 Calvert-Lewin, Dominic@22",
+     "772795 Tanaka, Ao@23",
+     "783126 Buendia, Emiliano@27"
     ]
    ]
   ],
@@ -1847,7 +1847,7 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@4",
+     "98435 Barkley, Ross@4.2",
      "100390 Bizot, Marco@11.5",
      "143334 Lindelof, Victor@5.2"
     ]
@@ -1949,7 +1949,7 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@12.5",
+     "98435 Barkley, Ross@9.5",
      "143334 Lindelof, Victor@32",
      "184661 Goretzka, Leon@14.5"
     ]
@@ -1966,7 +1966,7 @@
    [
     [
      "Yes",
-     "98435 Barkley, Ross@10",
+     "98435 Barkley, Ross@7.75",
      "143334 Lindelof, Victor@26",
      "184661 Goretzka, Leon@11.5"
     ]
@@ -1983,7 +1983,7 @@
    [
     [
      "Over",
-     "98435 Barkley, Ross@50",
+     "98435 Barkley, Ross@38",
      "143334 Lindelof, Victor@200",
      "184661 Goretzka, Leon@60"
     ]
@@ -2000,7 +2000,7 @@
    [
     [
      "Over",
-     "98435 Barkley, Ross@400",
+     "98435 Barkley, Ross@200",
      "143334 Lindelof, Victor@500",
      "184661 Goretzka, Leon@450"
     ]
@@ -2034,7 +2034,7 @@
    [
     [
      "Over",
-     "98435 Barkley, Ross@130",
+     "98435 Barkley, Ross@95",
      "143334 Lindelof, Victor@500",
      "184661 Goretzka, Leon@170"
     ]
@@ -2051,7 +2051,7 @@
    [
     [
      "Over",
-     "98435 Barkley, Ross@95",
+     "98435 Barkley, Ross@65",
      "143334 Lindelof, Victor@450",
      "184661 Goretzka, Leon@120"
     ]
