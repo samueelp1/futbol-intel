@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T01:16:15.885Z",
+ "at": "2026-12-22T01:46:24.740Z",
  "partidos": 135,
  "mercados": [
   [
@@ -13,11 +13,11 @@
    [
     [
      "1",
-     "@2.25"
+     "@2.2"
     ],
     [
      "X",
-     "@3.4"
+     "@3.5"
     ],
     [
      "2",
@@ -59,7 +59,7 @@
     ],
     [
      "Under",
-     "@3.65"
+     "@3.6"
     ]
    ]
   ],
@@ -97,7 +97,7 @@
     ],
     [
      "Under",
-     "@1.36"
+     "@1.35"
     ]
    ]
   ],
@@ -116,7 +116,7 @@
     ],
     [
      "Under",
-     "@1.13"
+     "@1.12"
     ]
    ]
   ],
@@ -169,7 +169,7 @@
    [
     [
      "Over",
-     "@5.2"
+     "@5.3"
     ],
     [
      "Under",
@@ -245,7 +245,7 @@
    [
     [
      "1",
-     "@1.86"
+     "@1.84"
     ],
     [
      "No Goal",
@@ -268,7 +268,7 @@
    [
     [
      "1",
-     "@1.86"
+     "@1.84"
     ],
     [
      "No Goal",
@@ -405,7 +405,7 @@
    [
     [
      "Over",
-     "@2.65"
+     "@2.7"
     ],
     [
      "Under",
@@ -500,7 +500,7 @@
    [
     [
      "Yes",
-     "@1.66"
+     "@1.64"
     ],
     [
      "No",
@@ -519,7 +519,7 @@
    [
     [
      "Yes",
-     "@1.96"
+     "@1.98"
     ],
     [
      "No",
@@ -538,7 +538,7 @@
    [
     [
      "Yes",
-     "@3.1"
+     "@3.05"
     ],
     [
      "No",
@@ -614,11 +614,11 @@
    [
     [
      "1",
-     "@1.68"
+     "@1.66"
     ],
     [
      "2",
-     "@2.05"
+     "@2.1"
     ]
    ]
   ],
@@ -702,7 +702,7 @@
     ],
     [
      "3:0",
-     "@20"
+     "@19"
     ],
     [
      "4:0",
@@ -725,7 +725,7 @@
    [
     [
      "Over",
-     "@1.78"
+     "@1.8"
     ],
     [
      "Under",
@@ -748,7 +748,7 @@
     ],
     [
      "Under",
-     "@1.13"
+     "@1.12"
     ]
    ]
   ],
@@ -786,11 +786,11 @@
     ],
     [
      "12",
-     "@1.34"
+     "@1.33"
     ],
     [
      "2X",
-     "@1.62"
+     "@1.64"
     ]
    ]
   ],
@@ -809,7 +809,7 @@
     ],
     [
      "12",
-     "@1.62"
+     "@1.64"
     ],
     [
      "2X",
@@ -828,7 +828,7 @@
    [
     [
      "1/1",
-     "@3.7"
+     "@3.65"
     ],
     [
      "1/X",
@@ -840,7 +840,7 @@
     ],
     [
      "X/1",
-     "@5.7"
+     "@5.6"
     ],
     [
      "X/X",
@@ -901,7 +901,7 @@
    [
     [
      "Draw",
-     "@3.15"
+     "@3.2"
     ],
     [
      "1 By 1",
@@ -913,7 +913,7 @@
     ],
     [
      "2 By 1",
-     "@4.8"
+     "@4.7"
     ],
     [
      "2 By 2",
@@ -940,7 +940,7 @@
     ],
     [
      "1",
-     "@4.9"
+     "@4.8"
     ],
     [
      "2",
@@ -952,7 +952,7 @@
     ],
     [
      "4",
-     "@5.4"
+     "@5.5"
     ],
     [
      "5",
@@ -998,7 +998,7 @@
    [
     [
      "0",
-     "@3.1"
+     "@3.05"
     ],
     [
      "1",
@@ -1006,7 +1006,7 @@
     ],
     [
      "2",
-     "@3.9"
+     "@3.95"
     ],
     [
      "3+",
@@ -1113,7 +1113,7 @@
     ],
     [
      "Under",
-     "@1.07"
+     "@1.06"
     ]
    ]
   ],
@@ -1224,7 +1224,7 @@
     ],
     [
      "Under",
-     "@3.1"
+     "@3.05"
     ]
    ]
   ],
@@ -1296,11 +1296,11 @@
    [
     [
      "1",
-     "@1.68"
+     "@1.66"
     ],
     [
      "2",
-     "@2.05"
+     "@2.1"
     ]
    ]
   ],
@@ -1334,7 +1334,7 @@
    [
     [
      "1",
-     "@4.4"
+     "@4.3"
     ],
     [
      "2",
@@ -1382,7 +1382,7 @@
   ],
   [
    106,
-   106,
+   107,
    "Over Under Full Time",
    "totals",
    "fulltime",
@@ -1395,7 +1395,7 @@
     ],
     [
      "Under",
-     "@10"
+     "@10.5"
     ]
    ]
   ],
@@ -1477,7 +1477,7 @@
   ],
   [
    1052,
-   82,
+   83,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1486,7 +1486,7 @@
    [
     [
      "1",
-     "@10"
+     "@9.5"
     ],
     [
      "2",
@@ -1496,7 +1496,7 @@
   ],
   [
    1092,
-   60,
+   61,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1566,7 +1566,7 @@
     ],
     [
      "2",
-     "@5.1"
+     "@5"
     ]
    ]
   ],
@@ -1591,7 +1591,7 @@
   ],
   [
    1044,
-   31,
+   32,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1624,6 +1624,57 @@
     [
      "2",
      "@8.5"
+    ]
+   ]
+  ],
+  [
+   10730,
+   10,
+   "Anytime Goal Scorer",
+   "players-anytimegoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "98435 Barkley, Ross@6",
+     "143334 Lindelof, Victor@13.5",
+     "184661 Goretzka, Leon@7"
+    ]
+   ]
+  ],
+  [
+   10731,
+   10,
+   "First Goal Scorer",
+   "players-firstgoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "98435 Barkley, Ross@15",
+     "143334 Lindelof, Victor@38",
+     "184661 Goretzka, Leon@17"
+    ]
+   ]
+  ],
+  [
+   10732,
+   10,
+   "Last Goal Scorer",
+   "players-lastgoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "98435 Barkley, Ross@15",
+     "143334 Lindelof, Victor@38",
+     "184661 Goretzka, Leon@17"
     ]
    ]
   ],
@@ -1849,7 +1900,7 @@
      "Over",
      "100390 Bizot, Marco@1.78",
      "162417 Cairns, Alex@1.5",
-     "190161 Zetterer, Michael@1.48"
+     "190161 Zetterer, Michael@1.47"
     ]
    ]
   ],
@@ -1888,59 +1939,8 @@
    ]
   ],
   [
-   10730,
-   8,
-   "Anytime Goal Scorer",
-   "players-anytimegoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "110846 Keane, Michael@9",
-     "117777 Xhaka, Granit@12.5",
-     "128587 Meunier, Thomas@11.5"
-    ]
-   ]
-  ],
-  [
-   10731,
-   8,
-   "First Goal Scorer",
-   "players-firstgoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "110846 Keane, Michael@22",
-     "117777 Xhaka, Granit@32",
-     "128587 Meunier, Thomas@29"
-    ]
-   ]
-  ],
-  [
-   10732,
-   8,
-   "Last Goal Scorer",
-   "players-lastgoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "110846 Keane, Michael@22",
-     "117777 Xhaka, Granit@32",
-     "128587 Meunier, Thomas@29"
-    ]
-   ]
-  ],
-  [
    108266,
-   8,
+   10,
    "Anytime Goal Scorer First Half",
    "players-anytimegoalscorer",
    "p1",
@@ -1949,15 +1949,15 @@
    [
     [
      "Yes",
-     "110846 Keane, Michael@20",
-     "117777 Xhaka, Granit@28",
-     "128587 Meunier, Thomas@25"
+     "98435 Barkley, Ross@12.5",
+     "143334 Lindelof, Victor@32",
+     "184661 Goretzka, Leon@15"
     ]
    ]
   ],
   [
    108267,
-   8,
+   10,
    "Anytime Goal Scorer Second Half",
    "players-anytimegoalscorer",
    "p2",
@@ -1966,15 +1966,15 @@
    [
     [
      "Yes",
-     "110846 Keane, Michael@16",
-     "117777 Xhaka, Granit@23",
-     "128587 Meunier, Thomas@21"
+     "98435 Barkley, Ross@10",
+     "143334 Lindelof, Victor@26",
+     "184661 Goretzka, Leon@11.5"
     ]
    ]
   ],
   [
    108688,
-   8,
+   10,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1983,15 +1983,15 @@
    [
     [
      "Over",
-     "110846 Keane, Michael@95",
-     "117777 Xhaka, Granit@170",
-     "128587 Meunier, Thomas@140"
+     "98435 Barkley, Ross@50",
+     "143334 Lindelof, Victor@200",
+     "184661 Goretzka, Leon@60"
     ]
    ]
   ],
   [
    108692,
-   8,
+   10,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -2000,15 +2000,15 @@
    [
     [
      "Over",
-     "110846 Keane, Michael@500",
-     "117777 Xhaka, Granit@500",
-     "128587 Meunier, Thomas@500"
+     "98435 Barkley, Ross@400",
+     "143334 Lindelof, Victor@500",
+     "184661 Goretzka, Leon@450"
     ]
    ]
   ],
   [
    108696,
-   8,
+   10,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -2017,15 +2017,15 @@
    [
     [
      "Over",
-     "110846 Keane, Michael@1500",
-     "117777 Xhaka, Granit@1500",
-     "128587 Meunier, Thomas@1500"
+     "98435 Barkley, Ross@1500",
+     "143334 Lindelof, Victor@1500",
+     "184661 Goretzka, Leon@1500"
     ]
    ]
   ],
   [
    108702,
-   8,
+   10,
    "Over Under Player Goals First Half",
    "playertotals-goals",
    "p1",
@@ -2034,15 +2034,15 @@
    [
     [
      "Over",
-     "110846 Keane, Michael@300",
-     "117777 Xhaka, Granit@450",
-     "128587 Meunier, Thomas@450"
+     "98435 Barkley, Ross@130",
+     "143334 Lindelof, Victor@500",
+     "184661 Goretzka, Leon@170"
     ]
    ]
   ],
   [
    108708,
-   8,
+   10,
    "Over Under Player Goals Second Half",
    "playertotals-goals",
    "p2",
@@ -2051,9 +2051,9 @@
    [
     [
      "Over",
-     "110846 Keane, Michael@200",
-     "117777 Xhaka, Granit@400",
-     "128587 Meunier, Thomas@350"
+     "98435 Barkley, Ross@95",
+     "143334 Lindelof, Victor@450",
+     "184661 Goretzka, Leon@120"
     ]
    ]
   ],
@@ -2201,7 +2201,7 @@
    [
     [
      "1",
-     "@3.7"
+     "@3.75"
     ],
     [
      "2",
