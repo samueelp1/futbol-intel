@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T03:46:33.448Z",
+ "at": "2026-12-23T04:31:49.875Z",
  "partidos": 135,
  "mercados": [
   [
@@ -1738,7 +1738,7 @@
      "4+",
      "98435 Barkley, Ross@5.7",
      "184661 Goretzka, Leon@8",
-     "250223 McGinn, John@7.5"
+     "250223 McGinn, John@7.75"
     ],
     [
      "5+",
@@ -1748,7 +1748,7 @@
     ],
     [
      "6+",
-     "98435 Barkley, Ross@32",
+     "98435 Barkley, Ross@34",
      "250223 McGinn, John@44",
      "355520 James, Daniel@16"
     ]
@@ -1831,7 +1831,7 @@
     [
      "5+",
      "372344 Calvert-Lewin, Dominic@21",
-     "772795 Tanaka, Ao@23",
+     "772795 Tanaka, Ao@22",
      "783126 Buendia, Emiliano@29"
     ]
    ]
