@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T22:46:17.161Z",
+ "at": "2026-12-24T23:16:16.653Z",
  "partidos": 135,
  "mercados": [
   [
@@ -1784,14 +1784,429 @@
     [
      "4+",
      "98435 Barkley, Ross@36",
-     "250223 McGinn, John@40",
+     "250223 McGinn, John@38",
      "355520 James, Daniel@34"
     ],
     [
      "5+",
-     "372344 Calvert-Lewin, Dominic@40",
+     "372344 Calvert-Lewin, Dominic@42",
      "2084331 Jackson, Nicolas@32",
      "2956811 Madjo, Brian@32"
+    ]
+   ]
+  ],
+  [
+   10764,
+   10,
+   "Corners - 1X2",
+   "1x2-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.7"
+    ],
+    [
+     "X",
+     "@7"
+    ],
+    [
+     "2",
+     "@2.35"
+    ]
+   ]
+  ],
+  [
+   10799,
+   10,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   8.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.48"
+    ],
+    [
+     "Under",
+     "@2.2"
+    ]
+   ]
+  ],
+  [
+   10803,
+   10,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   9.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.82"
+    ],
+    [
+     "Under",
+     "@1.74"
+    ]
+   ]
+  ],
+  [
+   10807,
+   10,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   10.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.3"
+    ],
+    [
+     "Under",
+     "@1.44"
+    ]
+   ]
+  ],
+  [
+   10811,
+   10,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   11.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.05"
+    ],
+    [
+     "Under",
+     "@1.25"
+    ]
+   ]
+  ],
+  [
+   10911,
+   10,
+   "Bookings - 1X2",
+   "1x2-bookings",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@3.05"
+    ],
+    [
+     "X",
+     "@3.85"
+    ],
+    [
+     "2",
+     "@1.76"
+    ]
+   ]
+  ],
+  [
+   10922,
+   10,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.14"
+    ],
+    [
+     "Under",
+     "@4"
+    ]
+   ]
+  ],
+  [
+   10926,
+   10,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.47"
+    ],
+    [
+     "Under",
+     "@2.25"
+    ]
+   ]
+  ],
+  [
+   10930,
+   10,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.1"
+    ],
+    [
+     "Under",
+     "@1.52"
+    ]
+   ]
+  ],
+  [
+   10934,
+   10,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.3"
+    ],
+    [
+     "Under",
+     "@1.21"
+    ]
+   ]
+  ],
+  [
+   101120,
+   10,
+   "Bookings - 1X2 First Half",
+   "1x2-bookings",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@3.4"
+    ],
+    [
+     "X",
+     "@2.25"
+    ],
+    [
+     "2",
+     "@2.4"
+    ]
+   ]
+  ],
+  [
+   101123,
+   10,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.16"
+    ],
+    [
+     "Under",
+     "@3.8"
+    ]
+   ]
+  ],
+  [
+   101127,
+   10,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.88"
+    ],
+    [
+     "Under",
+     "@1.68"
+    ]
+   ]
+  ],
+  [
+   101131,
+   10,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.9"
+    ],
+    [
+     "Under",
+     "@1.15"
+    ]
+   ]
+  ],
+  [
+   101135,
+   10,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@8.5"
+    ],
+    [
+     "Under",
+     "@1"
+    ]
+   ]
+  ],
+  [
+   101394,
+   10,
+   "Corners - Odd Even",
+   "oddeven-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   101396,
+   10,
+   "Corners - Odd Even First Half",
+   "oddeven-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.78"
+    ],
+    [
+     "Even",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   101532,
+   10,
+   "Corners - 1X2 First Half",
+   "1x2-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.82"
+    ],
+    [
+     "X",
+     "@4.5"
+    ],
+    [
+     "2",
+     "@2.35"
+    ]
+   ]
+  ],
+  [
+   101547,
+   10,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.39"
+    ],
+    [
+     "Under",
+     "@2.45"
+    ]
+   ]
+  ],
+  [
+   101551,
+   10,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.86"
+    ],
+    [
+     "Under",
+     "@1.68"
+    ]
+   ]
+  ],
+  [
+   101555,
+   10,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.7"
+    ],
+    [
+     "Under",
+     "@1.32"
     ]
    ]
   ],
@@ -1939,6 +2354,46 @@
    ]
   ],
   [
+   106980,
+   10,
+   "First Corner Full Time",
+   "firstcorner",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.66"
+    ],
+    [
+     "No Corner",
+     "@100"
+    ],
+    [
+     "2",
+     "@1.92"
+    ]
+   ]
+  ],
+  [
+   106994,
+   10,
+   "First Player To Be Carded",
+   "players-firstcard",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "98435 Barkley, Ross@12.5",
+     "190161 Zetterer, Michael@30",
+     "250223 McGinn, John@12"
+    ]
+   ]
+  ],
+  [
    108266,
    10,
    "Anytime Goal Scorer First Half",
@@ -2058,463 +2513,8 @@
    ]
   ],
   [
-   10764,
-   9,
-   "Corners - 1X2",
-   "1x2-corners",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@1.66"
-    ],
-    [
-     "X",
-     "@7"
-    ],
-    [
-     "2",
-     "@2.4"
-    ]
-   ]
-  ],
-  [
-   10799,
-   9,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   8.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.48"
-    ],
-    [
-     "Under",
-     "@2.2"
-    ]
-   ]
-  ],
-  [
-   10803,
-   9,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   9.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.82"
-    ],
-    [
-     "Under",
-     "@1.74"
-    ]
-   ]
-  ],
-  [
-   10807,
-   9,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   10.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.3"
-    ],
-    [
-     "Under",
-     "@1.44"
-    ]
-   ]
-  ],
-  [
-   10811,
-   9,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   11.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.05"
-    ],
-    [
-     "Under",
-     "@1.25"
-    ]
-   ]
-  ],
-  [
-   10911,
-   9,
-   "Bookings - 1X2",
-   "1x2-bookings",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@3.1"
-    ],
-    [
-     "X",
-     "@3.85"
-    ],
-    [
-     "2",
-     "@1.74"
-    ]
-   ]
-  ],
-  [
-   10922,
-   9,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.13"
-    ],
-    [
-     "Under",
-     "@4.1"
-    ]
-   ]
-  ],
-  [
-   10926,
-   9,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.44"
-    ],
-    [
-     "Under",
-     "@2.3"
-    ]
-   ]
-  ],
-  [
-   10930,
-   9,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.05"
-    ],
-    [
-     "Under",
-     "@1.56"
-    ]
-   ]
-  ],
-  [
-   10934,
-   9,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.15"
-    ],
-    [
-     "Under",
-     "@1.23"
-    ]
-   ]
-  ],
-  [
-   101120,
-   9,
-   "Bookings - 1X2 First Half",
-   "1x2-bookings",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@3.4"
-    ],
-    [
-     "X",
-     "@2.25"
-    ],
-    [
-     "2",
-     "@2.35"
-    ]
-   ]
-  ],
-  [
-   101123,
-   9,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.16"
-    ],
-    [
-     "Under",
-     "@3.8"
-    ]
-   ]
-  ],
-  [
-   101127,
-   9,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.88"
-    ],
-    [
-     "Under",
-     "@1.68"
-    ]
-   ]
-  ],
-  [
-   101131,
-   9,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.9"
-    ],
-    [
-     "Under",
-     "@1.15"
-    ]
-   ]
-  ],
-  [
-   101135,
-   9,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@8.5"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
-   101394,
-   9,
-   "Corners - Odd Even",
-   "oddeven-corners",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.78"
-    ],
-    [
-     "Even",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   101396,
-   9,
-   "Corners - Odd Even First Half",
-   "oddeven-corners",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.78"
-    ],
-    [
-     "Even",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   101532,
-   9,
-   "Corners - 1X2 First Half",
-   "1x2-corners",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@1.8"
-    ],
-    [
-     "X",
-     "@4.5"
-    ],
-    [
-     "2",
-     "@2.4"
-    ]
-   ]
-  ],
-  [
-   101547,
-   9,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.39"
-    ],
-    [
-     "Under",
-     "@2.45"
-    ]
-   ]
-  ],
-  [
-   101551,
-   9,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.86"
-    ],
-    [
-     "Under",
-     "@1.68"
-    ]
-   ]
-  ],
-  [
-   101555,
-   9,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.7"
-    ],
-    [
-     "Under",
-     "@1.32"
-    ]
-   ]
-  ],
-  [
-   106980,
-   9,
-   "First Corner Full Time",
-   "firstcorner",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@1.64"
-    ],
-    [
-     "No Corner",
-     "@100"
-    ],
-    [
-     "2",
-     "@1.92"
-    ]
-   ]
-  ],
-  [
-   106994,
-   9,
-   "First Player To Be Carded",
-   "players-firstcard",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "98435 Barkley, Ross@12.5",
-     "190161 Zetterer, Michael@30",
-     "250223 McGinn, John@12"
-    ]
-   ]
-  ],
-  [
    10938,
-   8,
+   9,
    "Bookings - Over Under Full Time",
    "totals-bookings",
    "fulltime",
@@ -2523,17 +2523,17 @@
    [
     [
      "Over",
-     "@5.5"
+     "@5.7"
     ],
     [
      "Under",
-     "@1.06"
+     "@1.05"
     ]
    ]
   ],
   [
    107017,
-   8,
+   9,
    "Red Cards - Over Under",
    "totals-red-cards",
    "fulltime",
@@ -2546,13 +2546,13 @@
     ],
     [
      "Under",
-     "@1.04"
+     "@1.03"
     ]
    ]
   ],
   [
    107039,
-   8,
+   9,
    "Red Cards - Over Under First Half",
    "totals-red-cards",
    "p1",
@@ -2561,7 +2561,7 @@
    [
     [
      "Over",
-     "@20"
+     "@21"
     ],
     [
      "Under",
@@ -2571,7 +2571,7 @@
   ],
   [
    107371,
-   8,
+   9,
    "Red Cards - Over Under Team 1",
    "teamtotals-red-cards-team1",
    "fulltime",
@@ -2590,7 +2590,7 @@
   ],
   [
    107389,
-   8,
+   9,
    "Red Cards - Over Under Team 2",
    "teamtotals-red-cards-team2",
    "fulltime",
@@ -2646,27 +2646,8 @@
    ]
   ],
   [
-   10875,
-   7,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   -0.5,
-   false,
-   [
-    [
-     "1",
-     "@1.66"
-    ],
-    [
-     "2",
-     "@1.9"
-    ]
-   ]
-  ],
-  [
    10795,
-   6,
+   7,
    "Corners - Over Under Full Time",
    "totals-corners",
    "fulltime",
@@ -2684,6 +2665,25 @@
    ]
   ],
   [
+   10875,
+   7,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   -0.5,
+   false,
+   [
+    [
+     "1",
+     "@1.7"
+    ],
+    [
+     "2",
+     "@1.86"
+    ]
+   ]
+  ],
+  [
    10879,
    6,
    "Corners - Handicap",
@@ -2694,36 +2694,17 @@
    [
     [
      "1",
-     "@1.41"
+     "@1.42"
     ],
     [
      "2",
-     "@2.4"
-    ]
-   ]
-  ],
-  [
-   101428,
-   5,
-   "Corners - Over Under Team 1",
-   "teamtotals-corners-team1",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.56"
-    ],
-    [
-     "Under",
-     "@2.05"
+     "@2.35"
     ]
    ]
   ],
   [
    10883,
-   5,
+   6,
    "Corners - Handicap",
    "spreads-corners",
    "fulltime",
@@ -2742,7 +2723,7 @@
   ],
   [
    10918,
-   5,
+   6,
    "Bookings - Over Under Full Time",
    "totals-bookings",
    "fulltime",
@@ -2756,6 +2737,25 @@
     [
      "Under",
      "@8.5"
+    ]
+   ]
+  ],
+  [
+   101428,
+   5,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.58"
+    ],
+    [
+     "Under",
+     "@2"
     ]
    ]
   ],
@@ -2789,11 +2789,11 @@
    [
     [
      "1",
-     "@2.05"
+     "@2.1"
     ],
     [
      "2",
-     "@1.56"
+     "@1.54"
     ]
    ]
   ],
@@ -2808,11 +2808,49 @@
    [
     [
      "Over",
-     "@2"
+     "@1.98"
     ],
     [
      "Under",
-     "@1.6"
+     "@1.62"
+    ]
+   ]
+  ],
+  [
+   10887,
+   4,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "1",
+     "@1.37"
+    ],
+    [
+     "2",
+     "@2.5"
+    ]
+   ]
+  ],
+  [
+   101492,
+   4,
+   "Corners - Over Under Team 2",
+   "teamtotals-corners-team2",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.94"
+    ],
+    [
+     "Under",
+     "@1.64"
     ]
    ]
   ],
@@ -2851,44 +2889,6 @@
     [
      "Under",
      "@1.72"
-    ]
-   ]
-  ],
-  [
-   10887,
-   3,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "1",
-     "@1.37"
-    ],
-    [
-     "2",
-     "@2.5"
-    ]
-   ]
-  ],
-  [
-   101492,
-   3,
-   "Corners - Over Under Team 2",
-   "teamtotals-corners-team2",
-   "fulltime",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.94"
-    ],
-    [
-     "Under",
-     "@1.64"
     ]
    ]
   ],
@@ -2946,6 +2946,44 @@
     [
      "Under",
      "@1.06"
+    ]
+   ]
+  ],
+  [
+   10891,
+   2,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "1",
+     "@1.45"
+    ],
+    [
+     "2",
+     "@2.3"
+    ]
+   ]
+  ],
+  [
+   101424,
+   2,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.54"
+    ],
+    [
+     "Under",
+     "@2.05"
     ]
    ]
   ],
@@ -3022,44 +3060,6 @@
     [
      "Under",
      "@2"
-    ]
-   ]
-  ],
-  [
-   10891,
-   1,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "1",
-     "@1.45"
-    ],
-    [
-     "2",
-     "@2.25"
-    ]
-   ]
-  ],
-  [
-   101424,
-   1,
-   "Corners - Over Under Team 1",
-   "teamtotals-corners-team1",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.56"
-    ],
-    [
-     "Under",
-     "@2.05"
     ]
    ]
   ],
