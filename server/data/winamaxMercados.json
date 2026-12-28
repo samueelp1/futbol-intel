@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T15:16:30.473Z",
+ "at": "2026-12-28T15:31:20.197Z",
  "partidos": 132,
  "mercados": [
   [
@@ -36,11 +36,11 @@
    [
     [
      "Yes",
-     "@1.96"
+     "@1.94"
     ],
     [
      "No",
-     "@1.82"
+     "@1.86"
     ]
    ]
   ],
@@ -215,7 +215,7 @@
     ],
     [
      "2",
-     "@2.35"
+     "@2.4"
     ]
    ]
   ],
@@ -230,7 +230,7 @@
    [
     [
      "1",
-     "@3.2"
+     "@3.15"
     ]
    ]
   ],
@@ -310,11 +310,11 @@
    [
     [
      "Over",
-     "@3.8"
+     "@3.75"
     ],
     [
      "Under",
-     "@1.23"
+     "@1.24"
     ]
    ]
   ],
@@ -329,7 +329,7 @@
    [
     [
      "Over",
-     "@11.5"
+     "@11"
     ],
     [
      "Under",
@@ -352,7 +352,7 @@
     ],
     [
      "Under",
-     "@1.76"
+     "@1.74"
     ]
    ]
   ],
@@ -371,7 +371,7 @@
     ],
     [
      "Under",
-     "@1.21"
+     "@1.2"
     ]
    ]
   ],
@@ -405,7 +405,7 @@
    [
     [
      "Over",
-     "@2.9"
+     "@2.95"
     ],
     [
      "Under",
@@ -462,7 +462,7 @@
    [
     [
      "Yes",
-     "@3.05"
+     "@3.1"
     ],
     [
      "No",
@@ -595,7 +595,7 @@
    [
     [
      "Yes",
-     "@2.85"
+     "@2.9"
     ],
     [
      "No",
@@ -614,11 +614,11 @@
    [
     [
      "1",
-     "@2.8"
+     "@2.75"
     ],
     [
      "2",
-     "@1.39"
+     "@1.4"
     ]
    ]
   ],
@@ -694,7 +694,7 @@
     ],
     [
      "1:0",
-     "@10.5"
+     "@10"
     ],
     [
      "2:0",
@@ -782,7 +782,7 @@
    [
     [
      "1X",
-     "@1.98"
+     "@1.96"
     ],
     [
      "12",
@@ -848,7 +848,7 @@
     ],
     [
      "X/2",
-     "@4.7"
+     "@4.8"
     ]
    ]
   ],
@@ -882,7 +882,7 @@
    [
     [
      "Yes",
-     "@1.4"
+     "@1.41"
     ],
     [
      "No",
@@ -901,11 +901,11 @@
    [
     [
      "Draw",
-     "@3.35"
+     "@3.3"
     ],
     [
      "1 By 1",
-     "@5.9"
+     "@5.8"
     ],
     [
      "1 By 2",
@@ -983,7 +983,7 @@
     ],
     [
      "3+",
-     "@11.5"
+     "@11"
     ]
    ]
   ],
@@ -1056,7 +1056,7 @@
     ],
     [
      "Under",
-     "@1.4"
+     "@1.41"
     ]
    ]
   ],
@@ -1071,7 +1071,7 @@
    [
     [
      "Over",
-     "@12"
+     "@11.5"
     ],
     [
      "Under",
@@ -1148,7 +1148,7 @@
     ],
     [
      "2:1",
-     "@32"
+     "@30"
     ]
    ]
   ],
@@ -1163,7 +1163,7 @@
    [
     [
      "Over",
-     "@40"
+     "@38"
     ],
     [
      "Under",
@@ -1182,11 +1182,30 @@
    [
     [
      "Over",
-     "@9.5"
+     "@10"
     ],
     [
      "Under",
      "@1.04"
+    ]
+   ]
+  ],
+  [
+   102210,
+   131,
+   "Over Under Team 1 First Half",
+   "teamtotals-team1",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@55"
+    ],
+    [
+     "Under",
+     "@1"
     ]
    ]
   ],
@@ -1229,25 +1248,6 @@
    ]
   ],
   [
-   102210,
-   129,
-   "Over Under Team 1 First Half",
-   "teamtotals-team1",
-   "p1",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@55"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
    10224,
    127,
    "Over Under Team 1",
@@ -1286,6 +1286,25 @@
    ]
   ],
   [
+   10232,
+   126,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@100"
+    ],
+    [
+     "Under",
+     "@1"
+    ]
+   ]
+  ],
+  [
    10310,
    125,
    "Team 2 To Win Both Halves",
@@ -1315,11 +1334,11 @@
    [
     [
      "1",
-     "@2.8"
+     "@2.75"
     ],
     [
      "2",
-     "@1.39"
+     "@1.4"
     ]
    ]
   ],
@@ -1343,25 +1362,6 @@
    ]
   ],
   [
-   10232,
-   119,
-   "Over Under Team 1",
-   "teamtotals-team1",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@100"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
    1084,
    112,
    "Asian Handicap",
@@ -1372,11 +1372,30 @@
    [
     [
      "1",
-     "@1.34"
+     "@1.33"
     ],
     [
      "2",
-     "@3.25"
+     "@3.3"
+    ]
+   ]
+  ],
+  [
+   10248,
+   106,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@27"
+    ],
+    [
+     "Under",
+     "@1.01"
     ]
    ]
   ],
@@ -1415,25 +1434,6 @@
     [
      "Under",
      "@9"
-    ]
-   ]
-  ],
-  [
-   10248,
-   101,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@27"
-    ],
-    [
-     "Under",
-     "@1.01"
     ]
    ]
   ],
@@ -1490,7 +1490,7 @@
     ],
     [
      "2",
-     "@2.35"
+     "@2.4"
     ]
    ]
   ],
@@ -1585,7 +1585,24 @@
     ],
     [
      "2",
-     "@5.2"
+     "@5.3"
+    ]
+   ]
+  ],
+  [
+   10730,
+   37,
+   "Anytime Goal Scorer",
+   "players-anytimegoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "100578 Egan, John@15",
+     "140479 Crooks, Matt@7",
+     "191386 McNair, Paddy@15"
     ]
    ]
   ],
@@ -1609,25 +1626,8 @@
    ]
   ],
   [
-   10730,
-   34,
-   "Anytime Goal Scorer",
-   "players-anytimegoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "100578 Egan, John@17",
-     "140479 Crooks, Matt@6",
-     "191386 McNair, Paddy@14"
-    ]
-   ]
-  ],
-  [
    10731,
-   33,
+   36,
    "First Goal Scorer",
    "players-firstgoalscorer",
    "fulltime",
@@ -1636,15 +1636,15 @@
    [
     [
      "Yes",
-     "100578 Egan, John@55",
-     "140479 Crooks, Matt@13.5",
-     "191386 McNair, Paddy@42"
+     "100578 Egan, John@34",
+     "140479 Crooks, Matt@16",
+     "191386 McNair, Paddy@34"
     ]
    ]
   ],
   [
    10732,
-   33,
+   36,
    "Last Goal Scorer",
    "players-lastgoalscorer",
    "fulltime",
@@ -1653,15 +1653,15 @@
    [
     [
      "Yes",
-     "100578 Egan, John@55",
-     "140479 Crooks, Matt@13.5",
-     "191386 McNair, Paddy@42"
+     "100578 Egan, John@34",
+     "140479 Crooks, Matt@16",
+     "191386 McNair, Paddy@34"
     ]
    ]
   ],
   [
    108688,
-   33,
+   36,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1670,15 +1670,15 @@
    [
     [
      "Over",
-     "100578 Egan, John@200",
-     "140479 Crooks, Matt@50",
-     "191386 McNair, Paddy@200"
+     "100578 Egan, John@190",
+     "140479 Crooks, Matt@60",
+     "191386 McNair, Paddy@190"
     ]
    ]
   ],
   [
    108692,
-   33,
+   36,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1688,14 +1688,14 @@
     [
      "Over",
      "100578 Egan, John@500",
-     "140479 Crooks, Matt@400",
+     "140479 Crooks, Matt@450",
      "191386 McNair, Paddy@500"
     ]
    ]
   ],
   [
    108696,
-   33,
+   36,
    "Over Under Player Goals Full Time",
    "playertotals-goals",
    "fulltime",
@@ -1712,7 +1712,7 @@
   ],
   [
    108266,
-   19,
+   25,
    "Anytime Goal Scorer First Half",
    "players-anytimegoalscorer",
    "p1",
@@ -1721,15 +1721,15 @@
    [
     [
      "Yes",
-     "100578 Egan, John@50",
-     "140479 Crooks, Matt@12",
-     "191386 McNair, Paddy@38"
+     "100578 Egan, John@30",
+     "140479 Crooks, Matt@14",
+     "191386 McNair, Paddy@30"
     ]
    ]
   ],
   [
    108267,
-   19,
+   25,
    "Anytime Goal Scorer Second Half",
    "players-anytimegoalscorer",
    "p2",
@@ -1738,15 +1738,15 @@
    [
     [
      "Yes",
-     "100578 Egan, John@44",
-     "140479 Crooks, Matt@9.5",
-     "191386 McNair, Paddy@30"
+     "100578 Egan, John@24",
+     "140479 Crooks, Matt@11",
+     "191386 McNair, Paddy@24"
     ]
    ]
   ],
   [
    108702,
-   19,
+   25,
    "Over Under Player Goals First Half",
    "playertotals-goals",
    "p1",
@@ -1755,15 +1755,15 @@
    [
     [
      "Over",
-     "100578 Egan, John@1900",
-     "140479 Crooks, Matt@120",
-     "191386 McNair, Paddy@800"
+     "100578 Egan, John@450",
+     "140479 Crooks, Matt@160",
+     "191386 McNair, Paddy@450"
     ]
    ]
   ],
   [
    108708,
-   19,
+   25,
    "Over Under Player Goals Second Half",
    "playertotals-goals",
    "p2",
@@ -1772,9 +1772,9 @@
    [
     [
      "Over",
-     "100578 Egan, John@1200",
-     "140479 Crooks, Matt@90",
-     "191386 McNair, Paddy@500"
+     "100578 Egan, John@450",
+     "140479 Crooks, Matt@110",
+     "191386 McNair, Paddy@450"
     ]
    ]
   ],
@@ -2029,7 +2029,7 @@
    [
     [
      "1",
-     "@2.05"
+     "@2"
     ],
     [
      "No Corner",
@@ -2166,15 +2166,15 @@
    [
     [
      "1+",
-     "100578 Egan, John@32",
-     "140479 Crooks, Matt@12.5",
-     "191386 McNair, Paddy@14.5"
+     "100578 Egan, John@25",
+     "140479 Crooks, Matt@10",
+     "191386 McNair, Paddy@15"
     ],
     [
      "2+",
-     "100578 Egan, John@450",
-     "140479 Crooks, Matt@120",
-     "191386 McNair, Paddy@150"
+     "100578 Egan, John@250",
+     "140479 Crooks, Matt@75",
+     "191386 McNair, Paddy@140"
     ],
     [
      "3+",
@@ -2215,7 +2215,7 @@
      "4+",
      "100578 Egan, John@34",
      "140479 Crooks, Matt@20",
-     "191386 McNair, Paddy@40"
+     "191386 McNair, Paddy@42"
     ],
     [
      "5+",
@@ -2225,7 +2225,7 @@
     ],
     [
      "6+",
-     "355520 James, Daniel@10.5",
+     "355520 James, Daniel@10",
      "355528 Wilson, Harry@14",
      "372344 Calvert-Lewin, Dominic@8.5"
     ]
@@ -2260,14 +2260,14 @@
     ],
     [
      "4+",
-     "355520 James, Daniel@26",
+     "355520 James, Daniel@27",
      "355528 Wilson, Harry@30",
      "367228 McBurnie, Oli@16"
     ],
     [
      "5+",
      "372344 Calvert-Lewin, Dominic@32",
-     "769115 Nmecha, Lukas@42"
+     "769115 Nmecha, Lukas@44"
     ]
    ]
   ],
@@ -2385,7 +2385,7 @@
     ],
     [
      "2",
-     "@1.66"
+     "@1.68"
     ]
    ]
   ],
@@ -2463,9 +2463,9 @@
     ],
     [
      "2+",
+     "98448 Butland, Jack@29",
      "100578 Egan, John@3.5",
-     "140479 Crooks, Matt@1.52",
-     "190161 Zetterer, Michael@23"
+     "140479 Crooks, Matt@1.52"
     ],
     [
      "3+",
@@ -2500,7 +2500,7 @@
      "Yes",
      "98448 Butland, Jack@8",
      "100578 Egan, John@5",
-     "140479 Crooks, Matt@2.85"
+     "140479 Crooks, Matt@2.7"
     ]
    ]
   ],
@@ -2566,7 +2566,7 @@
    [
     [
      "Over",
-     "98448 Butland, Jack@3.65",
+     "98448 Butland, Jack@3.6",
      "162417 Cairns, Alex@7.5",
      "190161 Zetterer, Michael@6.75"
     ]
@@ -2754,7 +2754,7 @@
     ],
     [
      "Under",
-     "@1.54"
+     "@1.56"
     ]
    ]
   ],
@@ -2769,11 +2769,11 @@
    [
     [
      "1",
-     "@1.39"
+     "@1.42"
     ],
     [
      "2",
-     "@2.8"
+     "@2.7"
     ]
    ]
   ],
@@ -2807,7 +2807,7 @@
    [
     [
      "Over",
-     "@9"
+     "@8"
     ],
     [
      "Under",
@@ -3055,7 +3055,7 @@
     [
      "Over",
      "100390 Bizot, Marco@4.7",
-     "243609 Alisson@5.2",
+     "243609 Alisson@5.7",
      "284417 Woodman, Freddie@5"
     ]
    ]
