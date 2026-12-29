@@ -1,687 +1,10 @@
 {
- "at": "2026-12-29T19:46:26.504Z",
- "partidos": 132,
+ "at": "2026-12-29T20:01:50.336Z",
+ "partidos": 130,
  "mercados": [
   [
-   101,
-   132,
-   "Full Time Result",
-   "1x2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@4.4"
-    ],
-    [
-     "X",
-     "@3.55"
-    ],
-    [
-     "2",
-     "@1.8"
-    ]
-   ]
-  ],
-  [
-   104,
-   132,
-   "Both Teams To Score",
-   "bothteamsscore",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@1.92"
-    ],
-    [
-     "No",
-     "@1.88"
-    ]
-   ]
-  ],
-  [
-   108,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.33"
-    ],
-    [
-     "Under",
-     "@3.3"
-    ]
-   ]
-  ],
-  [
-   1010,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@2"
-    ],
-    [
-     "Under",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   1012,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.5"
-    ],
-    [
-     "Under",
-     "@1.3"
-    ]
-   ]
-  ],
-  [
-   1014,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@6.75"
-    ],
-    [
-     "Under",
-     "@1.1"
-    ]
-   ]
-  ],
-  [
-   10168,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   2,
-   false,
-   [
-    [
-     "Over",
-     "@1.52"
-    ],
-    [
-     "Under",
-     "@2.5"
-    ]
-   ]
-  ],
-  [
-   10174,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   3,
-   false,
-   [
-    [
-     "Over",
-     "@2.8"
-    ],
-    [
-     "Under",
-     "@1.43"
-    ]
-   ]
-  ],
-  [
-   10180,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   4,
-   false,
-   [
-    [
-     "Over",
-     "@6"
-    ],
-    [
-     "Under",
-     "@1.12"
-    ]
-   ]
-  ],
-  [
-   10186,
-   132,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   5,
-   false,
-   [
-    [
-     "Over",
-     "@14.5"
-    ],
-    [
-     "Under",
-     "@1.04"
-    ]
-   ]
-  ],
-  [
-   10208,
-   132,
-   "First Half Result",
-   "1x2",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@4.7"
-    ],
-    [
-     "X",
-     "@2.15"
-    ],
-    [
-     "2",
-     "@2.3"
-    ]
-   ]
-  ],
-  [
-   10214,
-   132,
-   "Draw No Bet",
-   "drawnobet",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@3.35"
-    ]
-   ]
-  ],
-  [
-   10216,
-   132,
-   "First Goal Full Time",
-   "firstgoal",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.75"
-    ],
-    [
-     "No Goal",
-     "@9"
-    ],
-    [
-     "2",
-     "@1.6"
-    ]
-   ]
-  ],
-  [
-   10219,
-   132,
-   "Last Goal Full Time",
-   "lastgoal",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.75"
-    ],
-    [
-     "No Goal",
-     "@9"
-    ],
-    [
-     "2",
-     "@1.6"
-    ]
-   ]
-  ],
-  [
-   10222,
-   132,
-   "Odd Even Full Time",
-   "oddeven",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.94"
-    ],
-    [
-     "Even",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   10226,
-   132,
-   "Over Under Team 1",
-   "teamtotals-team1",
-   "fulltime",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.75"
-    ],
-    [
-     "Under",
-     "@1.24"
-    ]
-   ]
-  ],
-  [
-   10228,
-   132,
-   "Over Under Team 1",
-   "teamtotals-team1",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@11.5"
-    ],
-    [
-     "Under",
-     "@1.03"
-    ]
-   ]
-  ],
-  [
-   10242,
-   132,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.92"
-    ],
-    [
-     "Under",
-     "@1.8"
-    ]
-   ]
-  ],
-  [
-   10244,
-   132,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.85"
-    ],
-    [
-     "Under",
-     "@1.23"
-    ]
-   ]
-  ],
-  [
-   10256,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.39"
-    ],
-    [
-     "Under",
-     "@2.8"
-    ]
-   ]
-  ],
-  [
-   10258,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.8"
-    ],
-    [
-     "Under",
-     "@1.39"
-    ]
-   ]
-  ],
-  [
-   10260,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@7"
-    ],
-    [
-     "Under",
-     "@1.07"
-    ]
-   ]
-  ],
-  [
-   10296,
-   132,
-   "Team 1 To Score in Both Halves",
-   "toscoreinbh-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@6.25"
-    ],
-    [
-     "No",
-     "@1.09"
-    ]
-   ]
-  ],
-  [
-   10298,
-   132,
-   "Team 2 To Score in Both Halves",
-   "toscoreinbh-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@2.95"
-    ],
-    [
-     "No",
-     "@1.36"
-    ]
-   ]
-  ],
-  [
-   10300,
-   132,
-   "Both Teams To Score First Half",
-   "bothteamsscore",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@4.8"
-    ],
-    [
-     "No",
-     "@1.15"
-    ]
-   ]
-  ],
-  [
-   10304,
-   132,
-   "Team 1 To Win Either Halves",
-   "wineitherh-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@2.55"
-    ],
-    [
-     "No",
-     "@1.46"
-    ]
-   ]
-  ],
-  [
-   10306,
-   132,
-   "Team 2 To Win Either Halves",
-   "wineitherh-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@1.43"
-    ],
-    [
-     "No",
-     "@2.65"
-    ]
-   ]
-  ],
-  [
-   10312,
-   132,
-   "Team 1 Clean Sheet",
-   "cleansheet-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@4.4"
-    ],
-    [
-     "No",
-     "@1.18"
-    ]
-   ]
-  ],
-  [
-   10314,
-   132,
-   "Team 2 Clean Sheet",
-   "cleansheet-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@2.3"
-    ],
-    [
-     "No",
-     "@1.56"
-    ]
-   ]
-  ],
-  [
-   10316,
-   132,
-   "Team 1 Win To Nil",
-   "wintonil-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@7.25"
-    ],
-    [
-     "No",
-     "@1.07"
-    ]
-   ]
-  ],
-  [
-   10318,
-   132,
-   "Team 2 Win To Nil",
-   "wintonil-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@2.9"
-    ],
-    [
-     "No",
-     "@1.37"
-    ]
-   ]
-  ],
-  [
-   10320,
-   132,
-   "Draw No Bet First Half",
-   "drawnobet",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.85"
-    ],
-    [
-     "2",
-     "@1.37"
-    ]
-   ]
-  ],
-  [
-   10328,
-   132,
-   "Odd Even First Half",
-   "oddeven",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@2.05"
-    ],
-    [
-     "Even",
-     "@1.68"
-    ]
-   ]
-  ],
-  [
-   10332,
-   132,
-   "Team 1 Odd Even",
-   "oddeven-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@2.15"
-    ],
-    [
-     "Even",
-     "@1.62"
-    ]
-   ]
-  ],
-  [
-   10334,
-   132,
-   "Team 2 Odd Even",
-   "oddeven-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Odd",
-     "@1.92"
-    ],
-    [
-     "Even",
-     "@1.8"
-    ]
-   ]
-  ],
-  [
    10336,
-   132,
+   67,
    "Correct Score Full Time",
    "correctscore",
    "fulltime",
@@ -690,23 +13,23 @@
    [
     [
      "0:0",
-     "@9"
+     "@14.5"
     ],
     [
      "1:0",
-     "@11"
+     "@16"
     ],
     [
      "2:0",
-     "@21"
+     "@28"
     ],
     [
      "3:0",
-     "@50"
+     "@60"
     ],
     [
      "4:0",
-     "@110"
+     "@130"
     ],
     [
      "5:0",
@@ -715,111 +38,8 @@
    ]
   ],
   [
-   10492,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   1,
-   false,
-   [
-    [
-     "Over",
-     "@1.86"
-    ],
-    [
-     "Under",
-     "@1.86"
-    ]
-   ]
-  ],
-  [
-   10498,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   2,
-   false,
-   [
-    [
-     "Over",
-     "@5.9"
-    ],
-    [
-     "Under",
-     "@1.11"
-    ]
-   ]
-  ],
-  [
-   10504,
-   132,
-   "Over Under First Half",
-   "totals",
-   "p1",
-   3,
-   false,
-   [
-    [
-     "Over",
-     "@21"
-    ],
-    [
-     "Under",
-     "@1.01"
-    ]
-   ]
-  ],
-  [
-   101902,
-   132,
-   "Double Chance Full Time",
-   "doublechance",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1X",
-     "@2"
-    ],
-    [
-     "12",
-     "@1.32"
-    ],
-    [
-     "2X",
-     "@1.21"
-    ]
-   ]
-  ],
-  [
-   101905,
-   132,
-   "Double Chance First Half",
-   "doublechance",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1X",
-     "@1.56"
-    ],
-    [
-     "12",
-     "@1.62"
-    ],
-    [
-     "2X",
-     "@1.16"
-    ]
-   ]
-  ],
-  [
    101919,
-   132,
+   54,
    "Half Time / Full Time",
    "halftime-fulltime",
    "fulltime",
@@ -828,168 +48,33 @@
    [
     [
      "1/1",
-     "@7.5"
+     "@9"
     ],
     [
      "1/X",
-     "@14.5"
-    ],
-    [
-     "1/2",
-     "@23"
+     "@16"
     ],
     [
      "X/1",
-     "@9"
+     "@11.5"
     ],
     [
      "X/X",
-     "@5"
+     "@6.5"
     ],
     [
      "X/2",
-     "@4.9"
-    ]
-   ]
-  ],
-  [
-   101928,
-   132,
-   "Team 1 Clean Sheet First Half",
-   "cleansheet-team1",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@1.94"
+     "@4.7"
     ],
     [
-     "No",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   101930,
-   132,
-   "Team 2 Clean Sheet First Half",
-   "cleansheet-team2",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@1.41"
-    ],
-    [
-     "No",
-     "@2.7"
-    ]
-   ]
-  ],
-  [
-   101936,
-   132,
-   "Winning Margin Full Time",
-   "winningmargin",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Draw",
-     "@3.25"
-    ],
-    [
-     "1 By 1",
-     "@6"
-    ],
-    [
-     "1 By 2",
-     "@14.5"
-    ],
-    [
-     "2 By 1",
-     "@3.65"
-    ],
-    [
-     "2 By 2",
-     "@5.1"
-    ],
-    [
-     "1 By 3+",
-     "@34"
-    ]
-   ]
-  ],
-  [
-   102053,
-   132,
-   "Exact Score Full Time",
-   "exactscore",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "0",
-     "@9"
-    ],
-    [
-     "1",
-     "@4.5"
-    ],
-    [
-     "2",
-     "@3.4"
-    ],
-    [
-     "3",
-     "@4.1"
-    ],
-    [
-     "4",
-     "@5.8"
-    ],
-    [
-     "5",
-     "@10.5"
-    ]
-   ]
-  ],
-  [
-   102074,
-   132,
-   "Team 1 Exact Score Full Time",
-   "exactscore-team1",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "0",
-     "@2.3"
-    ],
-    [
-     "1",
-     "@2.45"
-    ],
-    [
-     "2",
-     "@5"
-    ],
-    [
-     "3+",
-     "@11.5"
+     "2/1",
+     "@38"
     ]
    ]
   ],
   [
    102095,
-   132,
+   53,
    "Team 2 Exact Score Full Time",
    "exactscore-team2",
    "fulltime",
@@ -998,128 +83,79 @@
    [
     [
      "0",
-     "@4.4"
+     "@6.5"
     ],
     [
      "1",
-     "@2.8"
-    ],
-    [
-     "2",
-     "@3.4"
+     "@3.45"
     ],
     [
      "3+",
-     "@3.85"
+     "@2.6"
     ]
    ]
   ],
   [
-   102116,
-   132,
-   "Exact Score First Half",
-   "exactscore",
-   "p1",
+   101,
+   52,
+   "Full Time Result",
+   "1x2",
+   "fulltime",
    0,
    false,
    [
     [
-     "0",
-     "@2.8"
+     "1",
+     "@5.1"
     ],
     [
-     "1",
-     "@2.5"
+     "X",
+     "@4.4"
     ],
     [
      "2",
+     "@1.52"
+    ]
+   ]
+  ],
+  [
+   101936,
+   51,
+   "Winning Margin Full Time",
+   "winningmargin",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Draw",
      "@4.1"
     ],
     [
-     "3+",
-     "@7"
-    ]
-   ]
-  ],
-  [
-   102206,
-   132,
-   "Over Under Team 1 First Half",
-   "teamtotals-team1",
-   "p1",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.7"
+     "1 By 1",
+     "@7.25"
     ],
     [
-     "Under",
-     "@1.41"
-    ]
-   ]
-  ],
-  [
-   102208,
-   132,
-   "Over Under Team 1 First Half",
-   "teamtotals-team1",
-   "p1",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@11.5"
+     "1 By 2",
+     "@17"
     ],
     [
-     "Under",
-     "@1.03"
-    ]
-   ]
-  ],
-  [
-   102220,
-   132,
-   "Over Under Team 2 First Half",
-   "teamtotals-team2",
-   "p1",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.78"
+     "2 By 1",
+     "@3.8"
     ],
     [
-     "Under",
-     "@1.94"
-    ]
-   ]
-  ],
-  [
-   102222,
-   132,
-   "Over Under Team 2 First Half",
-   "teamtotals-team2",
-   "p1",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@4.9"
+     "2 By 2",
+     "@4.5"
     ],
     [
-     "Under",
-     "@1.15"
+     "1 By 3+",
+     "@38"
     ]
    ]
   ],
   [
    102462,
-   132,
+   51,
    "Correct Score First Half",
    "correctscore",
    "p1",
@@ -1128,223 +164,113 @@
    [
     [
      "0:0",
-     "@2.8"
+     "@3.55"
     ],
     [
      "1:0",
-     "@6.25"
+     "@7.25"
     ],
     [
      "2:0",
-     "@25"
+     "@27"
     ],
     [
      "0:1",
-     "@3.75"
+     "@3.7"
     ],
     [
      "1:1",
-     "@8"
+     "@7.5"
     ],
     [
      "2:1",
-     "@30"
+     "@28"
     ]
    ]
   ],
   [
-   10230,
-   131,
-   "Over Under Team 1",
-   "teamtotals-team1",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@38"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
-   10246,
-   131,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@9"
-    ],
-    [
-     "Under",
-     "@1.05"
-    ]
-   ]
-  ],
-  [
-   102210,
-   131,
-   "Over Under Team 1 First Half",
-   "teamtotals-team1",
-   "p1",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@55"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
-   10240,
-   130,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.18"
-    ],
-    [
-     "Under",
-     "@4.4"
-    ]
-   ]
-  ],
-  [
-   10308,
-   130,
-   "Team 1 To Win Both Halves",
-   "winbothh-team1",
+   10316,
+   48,
+   "Team 1 Win To Nil",
+   "wintonil-team1",
    "fulltime",
    0,
    false,
    [
     [
      "Yes",
-     "@20"
-    ],
-    [
-     "No",
-     "@1.01"
+     "@10"
     ]
    ]
   ],
   [
-   102224,
-   128,
-   "Over Under Team 2 First Half",
-   "teamtotals-team2",
-   "p1",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@17"
-    ],
-    [
-     "Under",
-     "@1.02"
-    ]
-   ]
-  ],
-  [
-   10224,
-   127,
-   "Over Under Team 1",
-   "teamtotals-team1",
+   10216,
+   47,
+   "First Goal Full Time",
+   "firstgoal",
    "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.56"
-    ],
-    [
-     "Under",
-     "@2.3"
-    ]
-   ]
-  ],
-  [
-   10232,
-   126,
-   "Over Under Team 1",
-   "teamtotals-team1",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@100"
-    ],
-    [
-     "Under",
-     "@1"
-    ]
-   ]
-  ],
-  [
-   10310,
-   125,
-   "Team 2 To Win Both Halves",
-   "winbothh-team2",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "Yes",
-     "@5.1"
-    ],
-    [
-     "No",
-     "@1.14"
-    ]
-   ]
-  ],
-  [
-   10604,
-   124,
-   "Asian Handicap First Half",
-   "spreads",
-   "p1",
    0,
    false,
    [
     [
      "1",
-     "@2.85"
+     "@2.95"
+    ],
+    [
+     "No Goal",
+     "@14.5"
     ],
     [
      "2",
-     "@1.37"
+     "@1.46"
+    ]
+   ]
+  ],
+  [
+   10219,
+   47,
+   "Last Goal Full Time",
+   "lastgoal",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@2.95"
+    ],
+    [
+     "No Goal",
+     "@14.5"
+    ],
+    [
+     "2",
+     "@1.46"
+    ]
+   ]
+  ],
+  [
+   10304,
+   46,
+   "Team 1 To Win Either Halves",
+   "wineitherh-team1",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@2.8"
+    ],
+    [
+     "No",
+     "@1.39"
     ]
    ]
   ],
   [
    1060,
-   120,
+   45,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1362,50 +288,164 @@
    ]
   ],
   [
-   1084,
-   112,
-   "Asian Handicap",
-   "spreads",
+   10242,
+   45,
+   "Over Under Team 2",
+   "teamtotals-team2",
    "fulltime",
    1.5,
    false,
    [
     [
-     "1",
-     "@1.35"
+     "Over",
+     "@1.52"
     ],
     [
-     "2",
-     "@3.15"
+     "Under",
+     "@2.4"
     ]
    ]
   ],
   [
-   10248,
-   109,
-   "Over Under Team 2",
-   "teamtotals-team2",
+   10296,
+   45,
+   "Team 1 To Score in Both Halves",
+   "toscoreinbh-team1",
    "fulltime",
-   4.5,
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@5.6"
+    ],
+    [
+     "No",
+     "@1.12"
+    ]
+   ]
+  ],
+  [
+   10298,
+   45,
+   "Team 2 To Score in Both Halves",
+   "toscoreinbh-team2",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@2.2"
+    ],
+    [
+     "No",
+     "@1.6"
+    ]
+   ]
+  ],
+  [
+   10312,
+   45,
+   "Team 1 Clean Sheet",
+   "cleansheet-team1",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@6.5"
+    ],
+    [
+     "No",
+     "@1.09"
+    ]
+   ]
+  ],
+  [
+   10228,
+   44,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   2.5,
    false,
    [
     [
      "Over",
-     "@24"
+     "@9.5"
     ],
     [
      "Under",
-     "@1.01"
+     "@1.04"
     ]
    ]
   ],
   [
-   10600,
-   105,
-   "Asian Handicap First Half",
-   "spreads",
+   10230,
+   44,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@32"
+    ]
+   ]
+  ],
+  [
+   10208,
+   43,
+   "First Half Result",
+   "1x2",
    "p1",
-   -0.5,
+   0,
+   false,
+   [
+    [
+     "1",
+     "@5.1"
+    ],
+    [
+     "X",
+     "@2.5"
+    ],
+    [
+     "2",
+     "@1.96"
+    ]
+   ]
+  ],
+  [
+   10240,
+   43,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.09"
+    ],
+    [
+     "Under",
+     "@6.5"
+    ]
+   ]
+  ],
+  [
+   10320,
+   43,
+   "Draw No Bet First Half",
+   "drawnobet",
+   "p1",
+   0,
    false,
    [
     [
@@ -1419,8 +459,96 @@
    ]
   ],
   [
+   101902,
+   43,
+   "Double Chance Full Time",
+   "doublechance",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1X",
+     "@2.45"
+    ],
+    [
+     "12",
+     "@1.23"
+    ],
+    [
+     "2X",
+     "@1.16"
+    ]
+   ]
+  ],
+  [
+   101905,
+   43,
+   "Double Chance First Half",
+   "doublechance",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1X",
+     "@1.76"
+    ],
+    [
+     "12",
+     "@1.48"
+    ],
+    [
+     "2X",
+     "@1.14"
+    ]
+   ]
+  ],
+  [
+   102074,
+   43,
+   "Team 1 Exact Score Full Time",
+   "exactscore-team1",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "0",
+     "@2.45"
+    ],
+    [
+     "2",
+     "@4.7"
+    ],
+    [
+     "3+",
+     "@9.5"
+    ]
+   ]
+  ],
+  [
+   102220,
+   42,
+   "Over Under Team 2 First Half",
+   "teamtotals-team2",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.52"
+    ],
+    [
+     "Under",
+     "@2.35"
+    ]
+   ]
+  ],
+  [
    106,
-   104,
+   41,
    "Over Under Full Time",
    "totals",
    "fulltime",
@@ -1429,59 +557,800 @@
    [
     [
      "Over",
-     "@1.06"
+     "@1.03"
     ],
     [
      "Under",
-     "@9"
+     "@14.5"
     ]
    ]
   ],
   [
-   10162,
-   91,
-   "Over Under Full Time",
-   "totals",
-   "fulltime",
-   1,
-   false,
-   [
-    [
-     "Over",
-     "@1.09"
-    ],
-    [
-     "Under",
-     "@7.5"
-    ]
-   ]
-  ],
-  [
-   1052,
-   86,
-   "Asian Handicap",
+   10604,
+   41,
+   "Asian Handicap First Half",
    "spreads",
-   "fulltime",
-   -2.5,
+   "p1",
+   0,
    false,
    [
     [
      "1",
-     "@11.5"
+     "@3.45"
     ],
     [
      "2",
-     "@1.05"
+     "@1.28"
     ]
    ]
   ],
   [
-   10608,
-   81,
+   101928,
+   41,
+   "Team 1 Clean Sheet First Half",
+   "cleansheet-team1",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@2.35"
+    ],
+    [
+     "No",
+     "@1.52"
+    ]
+   ]
+  ],
+  [
+   108,
+   40,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.19"
+    ],
+    [
+     "Under",
+     "@4.6"
+    ]
+   ]
+  ],
+  [
+   10226,
+   40,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.4"
+    ],
+    [
+     "Under",
+     "@1.28"
+    ]
+   ]
+  ],
+  [
+   10306,
+   40,
+   "Team 2 To Win Either Halves",
+   "wineitherh-team2",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@1.28"
+    ],
+    [
+     "No",
+     "@3.4"
+    ]
+   ]
+  ],
+  [
+   10214,
+   39,
+   "Draw No Bet",
+   "drawnobet",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@4.2"
+    ]
+   ]
+  ],
+  [
+   10314,
+   39,
+   "Team 2 Clean Sheet",
+   "cleansheet-team2",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@2.45"
+    ],
+    [
+     "No",
+     "@1.5"
+    ]
+   ]
+  ],
+  [
+   10318,
+   37,
+   "Team 2 Win To Nil",
+   "wintonil-team2",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@2.8"
+    ],
+    [
+     "No",
+     "@1.39"
+    ]
+   ]
+  ],
+  [
+   10743,
+   37,
+   "Player Shots (incl. overtime)",
+   "players-shots",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "110846 Keane, Michael@1.86",
+     "318941 Dias, Ruben@1.92",
+     "352768 Maitland-Niles, Ainsley@1.86"
+    ],
+    [
+     "2+",
+     "110846 Keane, Michael@4.5",
+     "145188 Tarkowski, James@6",
+     "352768 Maitland-Niles, Ainsley@4.7"
+    ],
+    [
+     "3+",
+     "110846 Keane, Michael@13.5",
+     "145188 Tarkowski, James@18",
+     "318941 Dias, Ruben@14.5"
+    ],
+    [
+     "4+",
+     "110846 Keane, Michael@38",
+     "318941 Dias, Ruben@40",
+     "352768 Maitland-Niles, Ainsley@40"
+    ],
+    [
+     "5+",
+     "991181 Haaland, Erling@2.6",
+     "1047129 Foden, Phil@5.4",
+     "1055173 Dewsbury-Hall, Kiernan@12.5"
+    ],
+    [
+     "6+",
+     "991181 Haaland, Erling@4.4",
+     "1047129 Foden, Phil@11",
+     "1055173 Dewsbury-Hall, Kiernan@32"
+    ]
+   ]
+  ],
+  [
+   10753,
+   37,
+   "Player Shots On Goal (incl. overtime)",
+   "players-shotsongoal",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "110846 Keane, Michael@5",
+     "145188 Tarkowski, James@5.2",
+     "352768 Maitland-Niles, Ainsley@4.5"
+    ],
+    [
+     "2+",
+     "110846 Keane, Michael@16",
+     "145188 Tarkowski, James@17",
+     "352768 Maitland-Niles, Ainsley@15"
+    ],
+    [
+     "3+",
+     "110846 Keane, Michael@42",
+     "352768 Maitland-Niles, Ainsley@40",
+     "936120 Guehi, Marc@40"
+    ],
+    [
+     "4+",
+     "1047129 Foden, Phil@22",
+     "1055173 Dewsbury-Hall, Kiernan@42",
+     "1480070 Semenyo, Antoine@20"
+    ],
+    [
+     "5+",
+     "991181 Haaland, Erling@16",
+     "1601352 Cherki, Rayan@38"
+    ],
+    [
+     "6+",
+     "991181 Haaland, Erling@38"
+    ]
+   ]
+  ],
+  [
+   101930,
+   37,
+   "Team 2 Clean Sheet First Half",
+   "cleansheet-team2",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@1.46"
+    ],
+    [
+     "No",
+     "@2.55"
+    ]
+   ]
+  ],
+  [
+   102206,
+   37,
+   "Over Under Team 1 First Half",
+   "teamtotals-team1",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.55"
+    ],
+    [
+     "Under",
+     "@1.46"
+    ]
+   ]
+  ],
+  [
+   102222,
+   37,
+   "Over Under Team 2 First Half",
+   "teamtotals-team2",
+   "p1",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.55"
+    ],
+    [
+     "Under",
+     "@1.26"
+    ]
+   ]
+  ],
+  [
+   104,
+   36,
+   "Both Teams To Score",
+   "bothteamsscore",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@1.72"
+    ],
+    [
+     "No",
+     "@2.1"
+    ]
+   ]
+  ],
+  [
+   10244,
+   36,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.6"
+    ],
+    [
+     "Under",
+     "@1.45"
+    ]
+   ]
+  ],
+  [
+   10732,
+   36,
+   "Last Goal Scorer",
+   "players-lastgoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@38",
+     "145188 Tarkowski, James@38",
+     "189061 Grealish, Jack@18"
+    ]
+   ]
+  ],
+  [
+   102053,
+   36,
+   "Exact Score Full Time",
+   "exactscore",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "0",
+     "@14.5"
+    ],
+    [
+     "1",
+     "@6"
+    ],
+    [
+     "2",
+     "@4"
+    ],
+    [
+     "3",
+     "@3.95"
+    ],
+    [
+     "4",
+     "@4.8"
+    ],
+    [
+     "5",
+     "@7.25"
+    ]
+   ]
+  ],
+  [
+   102732,
+   36,
+   "Player To Be Carded (incl. overtime)",
+   "players-cards",
+   "result",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@6",
+     "318941 Dias, Ruben@5.4",
+     "352768 Maitland-Niles, Ainsley@4"
+    ]
+   ]
+  ],
+  [
+   108708,
+   36,
+   "Over Under Player Goals Second Half",
+   "playertotals-goals",
+   "p2",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "110846 Keane, Michael@450",
+     "145188 Tarkowski, James@450",
+     "189061 Grealish, Jack@110"
+    ]
+   ]
+  ],
+  [
+   10224,
+   35,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.5"
+    ],
+    [
+     "Under",
+     "@2.45"
+    ]
+   ]
+  ],
+  [
+   10730,
+   35,
+   "Anytime Goal Scorer",
+   "players-anytimegoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@15",
+     "145188 Tarkowski, James@15",
+     "189061 Grealish, Jack@7"
+    ]
+   ]
+  ],
+  [
+   102208,
+   35,
+   "Over Under Team 1 First Half",
+   "teamtotals-team1",
+   "p1",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@10.5"
+    ],
+    [
+     "Under",
+     "@1.04"
+    ]
+   ]
+  ],
+  [
+   102757,
+   35,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   3.5,
+   true,
+   [
+    [
+     "Over",
+     "128383 Rulli, Geronimo@3.35",
+     "138530 Pickford, Jordan@1.92",
+     "756514 Donnarumma, Gianluigi@3.35"
+    ]
+   ]
+  ],
+  [
+   108266,
+   35,
+   "Anytime Goal Scorer First Half",
+   "players-anytimegoalscorer",
+   "p1",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@29",
+     "145188 Tarkowski, James@29",
+     "189061 Grealish, Jack@14"
+    ]
+   ]
+  ],
+  [
+   108267,
+   35,
+   "Anytime Goal Scorer Second Half",
+   "players-anytimegoalscorer",
+   "p2",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@25",
+     "145188 Tarkowski, James@25",
+     "189061 Grealish, Jack@11"
+    ]
+   ]
+  ],
+  [
+   108688,
+   35,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "110846 Keane, Michael@190",
+     "145188 Tarkowski, James@190",
+     "189061 Grealish, Jack@60"
+    ]
+   ]
+  ],
+  [
+   108702,
+   35,
+   "Over Under Player Goals First Half",
+   "playertotals-goals",
+   "p1",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "110846 Keane, Michael@450",
+     "145188 Tarkowski, James@450",
+     "189061 Grealish, Jack@160"
+    ]
+   ]
+  ],
+  [
+   10600,
+   35,
    "Asian Handicap First Half",
    "spreads",
    "p1",
-   0.5,
+   -0.5,
+   false,
+   [
+    [
+     "1",
+     "@3.8"
+    ],
+    [
+     "2",
+     "@1.23"
+    ]
+   ]
+  ],
+  [
+   10731,
+   34,
+   "First Goal Scorer",
+   "players-firstgoalscorer",
+   "fulltime",
+   0,
+   true,
+   [
+    [
+     "Yes",
+     "110846 Keane, Michael@38",
+     "145188 Tarkowski, James@38",
+     "189061 Grealish, Jack@18"
+    ]
+   ]
+  ],
+  [
+   10738,
+   34,
+   "Player Assists (incl. overtime)",
+   "players-assists",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "1646334 Johnson, Brennan@7"
+    ],
+    [
+     "2+",
+     "1646334 Johnson, Brennan@50"
+    ],
+    [
+     "3+",
+     "1646334 Johnson, Brennan@275"
+    ]
+   ]
+  ],
+  [
+   102700,
+   34,
+   "Player Fouls Committed (incl. overtime)",
+   "players-foulscommitted",
+   "result",
+   0,
+   true,
+   [
+    [
+     "1+",
+     "110846 Keane, Michael@1.82",
+     "318941 Dias, Ruben@1.52",
+     "352768 Maitland-Niles, Ainsley@1.27"
+    ],
+    [
+     "2+",
+     "110846 Keane, Michael@4.2",
+     "318941 Dias, Ruben@3.1",
+     "352768 Maitland-Niles, Ainsley@2.2"
+    ],
+    [
+     "3+",
+     "110846 Keane, Michael@11",
+     "318941 Dias, Ruben@8",
+     "352768 Maitland-Niles, Ainsley@4.7"
+    ],
+    [
+     "4+",
+     "110846 Keane, Michael@27",
+     "318941 Dias, Ruben@22",
+     "352768 Maitland-Niles, Ainsley@11.5"
+    ],
+    [
+     "5+",
+     "1635776 Anderson, Elliot@28",
+     "1978891 Hackney, Hayden@20",
+     "2203482 Barry, Thierno@26"
+    ]
+   ]
+  ],
+  [
+   102753,
+   34,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   1.5,
+   true,
+   [
+    [
+     "Over",
+     "128383 Rulli, Geronimo@1.3",
+     "138530 Pickford, Jordan@1.09",
+     "756514 Donnarumma, Gianluigi@1.3"
+    ]
+   ]
+  ],
+  [
+   102759,
+   34,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   4.5,
+   true,
+   [
+    [
+     "Over",
+     "128383 Rulli, Geronimo@6.75",
+     "138530 Pickford, Jordan@3",
+     "756514 Donnarumma, Gianluigi@6.75"
+    ]
+   ]
+  ],
+  [
+   108692,
+   34,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   2.5,
+   true,
+   [
+    [
+     "Over",
+     "110846 Keane, Michael@500",
+     "145188 Tarkowski, James@500",
+     "189061 Grealish, Jack@450"
+    ]
+   ]
+  ],
+  [
+   108696,
+   34,
+   "Over Under Player Goals Full Time",
+   "playertotals-goals",
+   "fulltime",
+   3.5,
+   true,
+   [
+    [
+     "Over",
+     "110846 Keane, Michael@1500",
+     "145188 Tarkowski, James@1500",
+     "189061 Grealish, Jack@1500"
+    ]
+   ]
+  ],
+  [
+   10308,
+   33,
+   "Team 1 To Win Both Halves",
+   "winbothh-team1",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@24"
+    ]
+   ]
+  ],
+  [
+   10310,
+   33,
+   "Team 2 To Win Both Halves",
+   "winbothh-team2",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@3.75"
+    ],
+    [
+     "No",
+     "@1.24"
+    ]
+   ]
+  ],
+  [
+   102755,
+   33,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   2.5,
+   true,
+   [
+    [
+     "Over",
+     "128383 Rulli, Geronimo@1.96",
+     "138530 Pickford, Jordan@1.36",
+     "756514 Donnarumma, Gianluigi@1.94"
+    ]
+   ]
+  ],
+  [
+   1084,
+   31,
+   "Asian Handicap",
+   "spreads",
+   "fulltime",
+   1.5,
    false,
    [
     [
@@ -1490,13 +1359,351 @@
     ],
     [
      "2",
+     "@2.4"
+    ]
+   ]
+  ],
+  [
+   10246,
+   31,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@5.2"
+    ],
+    [
+     "Under",
+     "@1.13"
+    ]
+   ]
+  ],
+  [
+   10300,
+   31,
+   "Both Teams To Score First Half",
+   "bothteamsscore",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Yes",
+     "@4"
+    ],
+    [
+     "No",
+     "@1.21"
+    ]
+   ]
+  ],
+  [
+   102116,
+   29,
+   "Exact Score First Half",
+   "exactscore",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "0",
+     "@3.55"
+    ],
+    [
+     "1",
+     "@2.6"
+    ],
+    [
+     "2",
+     "@3.65"
+    ],
+    [
+     "3+",
+     "@5.1"
+    ]
+   ]
+  ],
+  [
+   10498,
+   28,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   2,
+   false,
+   [
+    [
+     "Over",
+     "@4"
+    ],
+    [
+     "Under",
+     "@1.21"
+    ]
+   ]
+  ],
+  [
+   1052,
+   28,
+   "Asian Handicap",
+   "spreads",
+   "fulltime",
+   -2.5,
+   false,
+   [
+    [
+     "1",
+     "@4.7"
+    ],
+    [
+     "2",
+     "@1.19"
+    ]
+   ]
+  ],
+  [
+   10174,
+   27,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   3,
+   false,
+   [
+    [
+     "Over",
+     "@1.96"
+    ],
+    [
+     "Under",
+     "@1.82"
+    ]
+   ]
+  ],
+  [
+   10180,
+   26,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   4,
+   false,
+   [
+    [
+     "Over",
+     "@3.7"
+    ],
+    [
+     "Under",
+     "@1.28"
+    ]
+   ]
+  ],
+  [
+   10232,
+   26,
+   "Over Under Team 1",
+   "teamtotals-team1",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@85"
+    ]
+   ]
+  ],
+  [
+   102210,
+   26,
+   "Over Under Team 1 First Half",
+   "teamtotals-team1",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@50"
+    ]
+   ]
+  ],
+  [
+   10256,
+   25,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.26"
+    ],
+    [
+     "Under",
+     "@3.55"
+    ]
+   ]
+  ],
+  [
+   1012,
+   24,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.45"
+    ],
+    [
+     "Under",
+     "@1.52"
+    ]
+   ]
+  ],
+  [
+   10168,
+   22,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   2,
+   false,
+   [
+    [
+     "Over",
+     "@1.27"
+    ],
+    [
+     "Under",
+     "@3.75"
+    ]
+   ]
+  ],
+  [
+   1010,
+   21,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.6"
+    ],
+    [
+     "Under",
      "@2.3"
     ]
    ]
   ],
   [
+   1014,
+   21,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@4.4"
+    ],
+    [
+     "Under",
+     "@1.21"
+    ]
+   ]
+  ],
+  [
+   10608,
+   21,
+   "Asian Handicap First Half",
+   "spreads",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "1",
+     "@1.76"
+    ],
+    [
+     "2",
+     "@1.96"
+    ]
+   ]
+  ],
+  [
+   10258,
+   20,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.25"
+    ],
+    [
+     "Under",
+     "@1.58"
+    ]
+   ]
+  ],
+  [
+   10260,
+   20,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@5.1"
+    ],
+    [
+     "Under",
+     "@1.14"
+    ]
+   ]
+  ],
+  [
+   102224,
+   20,
+   "Over Under Team 2 First Half",
+   "teamtotals-team2",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@10.5"
+    ]
+   ]
+  ],
+  [
    10596,
-   60,
+   19,
    "Asian Handicap First Half",
    "spreads",
    "p1",
@@ -1514,27 +1721,27 @@
    ]
   ],
   [
-   1016,
-   60,
+   10186,
+   18,
    "Over Under Full Time",
    "totals",
    "fulltime",
-   5.5,
+   5,
    false,
    [
     [
      "Over",
-     "@6.25"
+     "@7.5"
     ],
     [
      "Under",
-     "@1.12"
+     "@1.09"
     ]
    ]
   ],
   [
    1092,
-   55,
+   16,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -1543,82 +1750,153 @@
    [
     [
      "1",
-     "@1.11"
+     "@1.21"
     ],
     [
      "2",
-     "@6.5"
+     "@4.3"
     ]
    ]
   ],
   [
-   10192,
-   43,
-   "Over Under Full Time",
-   "totals",
+   10332,
+   16,
+   "Team 1 Odd Even",
+   "oddeven-team1",
    "fulltime",
-   6,
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@2.1"
+    ],
+    [
+     "Even",
+     "@1.64"
+    ]
+   ]
+  ],
+  [
+   10492,
+   16,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   1,
    false,
    [
     [
      "Over",
-     "@12"
+     "@1.52"
     ],
     [
      "Under",
-     "@1.05"
+     "@2.4"
     ]
    ]
   ],
   [
-   10730,
-   39,
-   "Anytime Goal Scorer",
-   "players-anytimegoalscorer",
+   10504,
+   16,
+   "Over Under First Half",
+   "totals",
+   "p1",
+   3,
+   false,
+   [
+    [
+     "Over",
+     "@12.5"
+    ]
+   ]
+  ],
+  [
+   10222,
+   14,
+   "Odd Even Full Time",
+   "oddeven",
    "fulltime",
    0,
-   true,
+   false,
    [
     [
-     "Yes",
-     "100578 Egan, John@15",
-     "140479 Crooks, Matt@8",
-     "191386 McNair, Paddy@15"
+     "Odd",
+     "@1.88"
+    ],
+    [
+     "Even",
+     "@1.82"
     ]
    ]
   ],
   [
-   10738,
-   39,
-   "Player Assists (incl. overtime)",
-   "players-assists",
-   "result",
+   10248,
+   14,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@11.5"
+    ]
+   ]
+  ],
+  [
+   10334,
+   14,
+   "Team 2 Odd Even",
+   "oddeven-team2",
+   "fulltime",
    0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.88"
+    ],
+    [
+     "Even",
+     "@1.84"
+    ]
+   ]
+  ],
+  [
+   102751,
+   13,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   0.5,
    true,
    [
     [
-     "1+",
-     "100578 Egan, John@25",
-     "140479 Crooks, Matt@10",
-     "191386 McNair, Paddy@15"
-    ],
+     "Over",
+     "755360 Kelleher, Caoimhin@1.01"
+    ]
+   ]
+  ],
+  [
+   10162,
+   11,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   1,
+   false,
+   [
     [
-     "2+",
-     "100578 Egan, John@250",
-     "140479 Crooks, Matt@75",
-     "191386 McNair, Paddy@140"
-    ],
-    [
-     "3+",
-     "100578 Egan, John@500",
-     "140479 Crooks, Matt@500",
-     "191386 McNair, Paddy@500"
+     "Under",
+     "@13"
     ]
    ]
   ],
   [
    10612,
-   38,
+   9,
    "Asian Handicap First Half",
    "spreads",
    "p1",
@@ -1627,383 +1905,17 @@
    [
     [
      "1",
-     "@1.15"
+     "@1.27"
     ],
     [
      "2",
-     "@4.9"
-    ]
-   ]
-  ],
-  [
-   10731,
-   38,
-   "First Goal Scorer",
-   "players-firstgoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "100578 Egan, John@34",
-     "140479 Crooks, Matt@19",
-     "191386 McNair, Paddy@34"
-    ]
-   ]
-  ],
-  [
-   10732,
-   38,
-   "Last Goal Scorer",
-   "players-lastgoalscorer",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "100578 Egan, John@34",
-     "140479 Crooks, Matt@18",
-     "191386 McNair, Paddy@34"
-    ]
-   ]
-  ],
-  [
-   10743,
-   38,
-   "Player Shots (incl. overtime)",
-   "players-shots",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "100578 Egan, John@2",
-     "140479 Crooks, Matt@1.42",
-     "191386 McNair, Paddy@1.92"
-    ],
-    [
-     "2+",
-     "100578 Egan, John@5.5",
-     "140479 Crooks, Matt@2.75",
-     "191386 McNair, Paddy@4.9"
-    ],
-    [
-     "3+",
-     "100578 Egan, John@16",
-     "140479 Crooks, Matt@7",
-     "191386 McNair, Paddy@14.5"
-    ],
-    [
-     "4+",
-     "100578 Egan, John@34",
-     "140479 Crooks, Matt@19",
-     "191386 McNair, Paddy@40"
-    ],
-    [
-     "5+",
-     "140479 Crooks, Matt@42",
-     "355520 James, Daniel@5.2",
-     "355528 Wilson, Harry@6.25"
-    ],
-    [
-     "6+",
-     "355520 James, Daniel@10.5",
-     "355528 Wilson, Harry@13.5",
-     "372344 Calvert-Lewin, Dominic@8.5"
-    ]
-   ]
-  ],
-  [
-   10753,
-   38,
-   "Player Shots On Goal (incl. overtime)",
-   "players-shotsongoal",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "100578 Egan, John@5.5",
-     "140479 Crooks, Matt@2.85",
-     "191386 McNair, Paddy@4.2"
-    ],
-    [
-     "2+",
-     "100578 Egan, John@18",
-     "140479 Crooks, Matt@9",
-     "191386 McNair, Paddy@14"
-    ],
-    [
-     "3+",
-     "100578 Egan, John@44",
-     "140479 Crooks, Matt@30",
-     "191386 McNair, Paddy@38"
-    ],
-    [
-     "4+",
-     "355520 James, Daniel@27",
-     "355528 Wilson, Harry@30",
-     "367228 McBurnie, Oli@16"
-    ],
-    [
-     "5+",
-     "372344 Calvert-Lewin, Dominic@32",
-     "769115 Nmecha, Lukas@42"
-    ]
-   ]
-  ],
-  [
-   102700,
-   38,
-   "Player Fouls Committed (incl. overtime)",
-   "players-foulscommitted",
-   "result",
-   0,
-   true,
-   [
-    [
-     "1+",
-     "98448 Butland, Jack@7",
-     "100578 Egan, John@1.64",
-     "140479 Crooks, Matt@1.09"
-    ],
-    [
-     "2+",
-     "98448 Butland, Jack@29",
-     "100578 Egan, John@3.5",
-     "140479 Crooks, Matt@1.52"
-    ],
-    [
-     "3+",
-     "100578 Egan, John@9",
-     "140479 Crooks, Matt@2.5",
-     "191386 McNair, Paddy@8"
-    ],
-    [
-     "4+",
-     "100578 Egan, John@27",
-     "140479 Crooks, Matt@5",
-     "191386 McNair, Paddy@22"
-    ],
-    [
-     "5+",
-     "140479 Crooks, Matt@11.5",
-     "367228 McBurnie, Oli@26",
-     "974231 Ampadu, Ethan@27"
-    ]
-   ]
-  ],
-  [
-   102732,
-   38,
-   "Player To Be Carded (incl. overtime)",
-   "players-cards",
-   "result",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "98448 Butland, Jack@8",
-     "100578 Egan, John@4.7",
-     "140479 Crooks, Matt@2.75"
-    ]
-   ]
-  ],
-  [
-   102753,
-   38,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   1.5,
-   true,
-   [
-    [
-     "Over",
-     "98448 Butland, Jack@1.12",
-     "162417 Cairns, Alex@1.34",
-     "190161 Zetterer, Michael@1.31"
-    ]
-   ]
-  ],
-  [
-   102755,
-   38,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   2.5,
-   true,
-   [
-    [
-     "Over",
-     "98448 Butland, Jack@1.46",
-     "162417 Cairns, Alex@2",
-     "190161 Zetterer, Michael@1.96"
-    ]
-   ]
-  ],
-  [
-   102757,
-   38,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   3.5,
-   true,
-   [
-    [
-     "Over",
-     "98448 Butland, Jack@2.1",
-     "162417 Cairns, Alex@3.65",
-     "190161 Zetterer, Michael@3.4"
-    ]
-   ]
-  ],
-  [
-   102759,
-   38,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   4.5,
-   true,
-   [
-    [
-     "Over",
-     "98448 Butland, Jack@3.5",
-     "162417 Cairns, Alex@7.5",
-     "190161 Zetterer, Michael@6.75"
-    ]
-   ]
-  ],
-  [
-   108688,
-   38,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   1.5,
-   true,
-   [
-    [
-     "Over",
-     "100578 Egan, John@190",
-     "140479 Crooks, Matt@65",
-     "191386 McNair, Paddy@190"
-    ]
-   ]
-  ],
-  [
-   108692,
-   38,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   2.5,
-   true,
-   [
-    [
-     "Over",
-     "100578 Egan, John@500",
-     "140479 Crooks, Matt@500",
-     "191386 McNair, Paddy@500"
-    ]
-   ]
-  ],
-  [
-   108696,
-   38,
-   "Over Under Player Goals Full Time",
-   "playertotals-goals",
-   "fulltime",
-   3.5,
-   true,
-   [
-    [
-     "Over",
-     "100578 Egan, John@1500",
-     "140479 Crooks, Matt@1500",
-     "191386 McNair, Paddy@1500"
-    ]
-   ]
-  ],
-  [
-   108266,
-   37,
-   "Anytime Goal Scorer First Half",
-   "players-anytimegoalscorer",
-   "p1",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "100578 Egan, John@30",
-     "140479 Crooks, Matt@16",
-     "191386 McNair, Paddy@30"
-    ]
-   ]
-  ],
-  [
-   108267,
-   37,
-   "Anytime Goal Scorer Second Half",
-   "players-anytimegoalscorer",
-   "p2",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "100578 Egan, John@24",
-     "140479 Crooks, Matt@13",
-     "191386 McNair, Paddy@24"
-    ]
-   ]
-  ],
-  [
-   108702,
-   37,
-   "Over Under Player Goals First Half",
-   "playertotals-goals",
-   "p1",
-   1.5,
-   true,
-   [
-    [
-     "Over",
-     "100578 Egan, John@450",
-     "140479 Crooks, Matt@200",
-     "191386 McNair, Paddy@450"
-    ]
-   ]
-  ],
-  [
-   108708,
-   37,
-   "Over Under Player Goals Second Half",
-   "playertotals-goals",
-   "p2",
-   1.5,
-   true,
-   [
-    [
-     "Over",
-     "100578 Egan, John@450",
-     "140479 Crooks, Matt@140",
-     "191386 McNair, Paddy@450"
+     "@3.45"
     ]
    ]
   ],
   [
    1044,
-   37,
+   9,
    "Asian Handicap",
    "spreads",
    "fulltime",
@@ -2013,52 +1925,44 @@
     [
      "1",
      "@10"
-    ],
-    [
-     "2",
-     "@1.06"
     ]
    ]
   ],
   [
-   102751,
-   35,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   0.5,
-   true,
-   [
-    [
-     "Over",
-     "98448 Butland, Jack@1.01",
-     "162417 Cairns, Alex@1.04",
-     "190161 Zetterer, Michael@1.03"
-    ]
-   ]
-  ],
-  [
-   10100,
-   19,
-   "Asian Handicap",
-   "spreads",
+   1016,
+   9,
+   "Over Under Full Time",
+   "totals",
    "fulltime",
-   3.5,
+   5.5,
    false,
    [
     [
-     "1",
-     "@1.06"
-    ],
+     "Over",
+     "@6"
+    ]
+   ]
+  ],
+  [
+   106994,
+   8,
+   "First Player To Be Carded",
+   "players-firstcard",
+   "fulltime",
+   0,
+   true,
+   [
     [
-     "2",
-     "@9.5"
+     "Yes",
+     "110846 Keane, Michael@13.5",
+     "128383 Rulli, Geronimo@44",
+     "138530 Pickford, Jordan@28"
     ]
    ]
   ],
   [
    10764,
-   10,
+   6,
    "Corners - 1X2",
    "1x2-corners",
    "fulltime",
@@ -2067,21 +1971,21 @@
    [
     [
      "1",
-     "@2.9"
+     "@2.95"
     ],
     [
      "X",
-     "@7.5"
+     "@7.75"
     ],
     [
      "2",
-     "@1.52"
+     "@1.49"
     ]
    ]
   ],
   [
    10799,
-   10,
+   6,
    "Corners - Over Under Full Time",
    "totals-corners",
    "fulltime",
@@ -2090,17 +1994,17 @@
    [
     [
      "Over",
-     "@1.47"
+     "@1.3"
     ],
     [
      "Under",
-     "@2.35"
+     "@2.95"
     ]
    ]
   ],
   [
    10803,
-   10,
+   6,
    "Corners - Over Under Full Time",
    "totals-corners",
    "fulltime",
@@ -2109,21 +2013,321 @@
    [
     [
      "Over",
-     "@1.8"
+     "@1.52"
     ],
     [
      "Under",
-     "@1.82"
+     "@2.2"
     ]
    ]
   ],
   [
    10807,
-   10,
+   6,
    "Corners - Over Under Full Time",
    "totals-corners",
    "fulltime",
    10.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.86"
+    ],
+    [
+     "Under",
+     "@1.76"
+    ]
+   ]
+  ],
+  [
+   10811,
+   6,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   11.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.35"
+    ],
+    [
+     "Under",
+     "@1.47"
+    ]
+   ]
+  ],
+  [
+   10911,
+   6,
+   "Bookings - 1X2",
+   "1x2-bookings",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@1.94"
+    ],
+    [
+     "X",
+     "@3.8"
+    ],
+    [
+     "2",
+     "@2.8"
+    ]
+   ]
+  ],
+  [
+   10922,
+   6,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.22"
+    ],
+    [
+     "Under",
+     "@3.5"
+    ]
+   ]
+  ],
+  [
+   10926,
+   6,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.6"
+    ],
+    [
+     "Under",
+     "@2.05"
+    ]
+   ]
+  ],
+  [
+   10930,
+   6,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.35"
+    ],
+    [
+     "Under",
+     "@1.46"
+    ]
+   ]
+  ],
+  [
+   10934,
+   6,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@3.85"
+    ],
+    [
+     "Under",
+     "@1.18"
+    ]
+   ]
+  ],
+  [
+   101120,
+   6,
+   "Bookings - 1X2 First Half",
+   "1x2-bookings",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@2.6"
+    ],
+    [
+     "X",
+     "@2.2"
+    ],
+    [
+     "2",
+     "@3.3"
+    ]
+   ]
+  ],
+  [
+   101123,
+   6,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   0.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.26"
+    ],
+    [
+     "Under",
+     "@3.2"
+    ]
+   ]
+  ],
+  [
+   101127,
+   6,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@2.2"
+    ],
+    [
+     "Under",
+     "@1.52"
+    ]
+   ]
+  ],
+  [
+   101131,
+   6,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   2.5,
+   false,
+   [
+    [
+     "Over",
+     "@4.7"
+    ],
+    [
+     "Under",
+     "@1.12"
+    ]
+   ]
+  ],
+  [
+   101135,
+   6,
+   "Bookings - Over Under First Half",
+   "totals-bookings",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@11.5"
+    ]
+   ]
+  ],
+  [
+   101394,
+   6,
+   "Corners - Odd Even",
+   "oddeven-corners",
+   "fulltime",
+   0,
+   false,
+   [
+    [
+     "Even",
+     "@1.8"
+    ]
+   ]
+  ],
+  [
+   101532,
+   6,
+   "Corners - 1X2 First Half",
+   "1x2-corners",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "1",
+     "@2.8"
+    ],
+    [
+     "2",
+     "@1.64"
+    ]
+   ]
+  ],
+  [
+   101547,
+   6,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   3.5,
+   false,
+   [
+    [
+     "Under",
+     "@3"
+    ]
+   ]
+  ],
+  [
+   101551,
+   6,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.66"
+    ],
+    [
+     "Under",
+     "@1.98"
+    ]
+   ]
+  ],
+  [
+   101555,
+   6,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
+   5.5,
    false,
    [
     [
@@ -2137,210 +2341,161 @@
    ]
   ],
   [
-   10811,
-   10,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   11.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.95"
-    ],
-    [
-     "Under",
-     "@1.3"
-    ]
-   ]
-  ],
-  [
-   10911,
-   10,
-   "Bookings - 1X2",
-   "1x2-bookings",
+   106980,
+   6,
+   "First Corner Full Time",
+   "firstcorner",
    "fulltime",
    0,
    false,
    [
     [
-     "1",
-     "@1.7"
-    ],
-    [
-     "X",
-     "@4"
-    ],
-    [
      "2",
-     "@3.3"
-    ]
-   ]
-  ],
-  [
-   10922,
-   10,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.16"
-    ],
-    [
-     "Under",
-     "@4"
-    ]
-   ]
-  ],
-  [
-   10926,
-   10,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.49"
-    ],
-    [
-     "Under",
-     "@2.3"
-    ]
-   ]
-  ],
-  [
-   10930,
-   10,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.1"
-    ],
-    [
-     "Under",
      "@1.58"
     ]
    ]
   ],
   [
-   10934,
-   10,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
+   107017,
+   6,
+   "Red Cards - Over Under",
+   "totals-red-cards",
    "fulltime",
-   5.5,
+   0.5,
    false,
    [
     [
      "Over",
-     "@3.25"
+     "@5.3"
     ],
     [
      "Under",
-     "@1.25"
+     "@1.09"
     ]
    ]
   ],
   [
-   101120,
-   10,
-   "Bookings - 1X2 First Half",
-   "1x2-bookings",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.35"
-    ],
-    [
-     "X",
-     "@2.3"
-    ],
-    [
-     "2",
-     "@3.6"
-    ]
-   ]
-  ],
-  [
-   101123,
-   10,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
+   107039,
+   6,
+   "Red Cards - Over Under First Half",
+   "totals-red-cards",
    "p1",
    0.5,
    false,
    [
     [
      "Over",
-     "@1.22"
-    ],
-    [
-     "Under",
-     "@3.45"
+     "@17"
     ]
    ]
   ],
   [
-   101127,
-   10,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   1.5,
+   107371,
+   6,
+   "Red Cards - Over Under Team 1",
+   "teamtotals-red-cards-team1",
+   "fulltime",
+   0.5,
    false,
    [
     [
      "Over",
-     "@2.05"
-    ],
-    [
-     "Under",
-     "@1.6"
+     "@8.5"
     ]
    ]
   ],
   [
-   101131,
-   10,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
-   2.5,
+   10192,
+   6,
+   "Over Under Full Time",
+   "totals",
+   "fulltime",
+   6,
    false,
    [
     [
      "Over",
-     "@4.2"
-    ],
-    [
-     "Under",
-     "@1.15"
+     "@11.5"
     ]
    ]
   ],
   [
-   101135,
-   10,
-   "Bookings - Over Under First Half",
-   "totals-bookings",
-   "p1",
+   102761,
+   6,
+   "Over Under Player Goalkeeper Saves (incl. overtime)",
+   "playertotals-saves",
+   "result",
+   5.5,
+   true,
+   [
+    [
+     "Over",
+     "243609 Alisson@5.9",
+     "1298242 Jaros, Vitezslav@4.9",
+     "1322508 Suzuki, Zion@5.5"
+    ]
+   ]
+  ],
+  [
+   10100,
+   5,
+   "Asian Handicap",
+   "spreads",
+   "fulltime",
    3.5,
+   false,
+   [
+    [
+     "1",
+     "@1.07"
+    ],
+    [
+     "2",
+     "@9"
+    ]
+   ]
+  ],
+  [
+   10328,
+   5,
+   "Odd Even First Half",
+   "oddeven",
+   "p1",
+   0,
+   false,
+   [
+    [
+     "Odd",
+     "@1.98"
+    ]
+   ]
+  ],
+  [
+   101492,
+   5,
+   "Corners - Over Under Team 2",
+   "teamtotals-corners-team2",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.66"
+    ],
+    [
+     "Under",
+     "@1.98"
+    ]
+   ]
+  ],
+  [
+   107389,
+   5,
+   "Red Cards - Over Under Team 2",
+   "teamtotals-red-cards-team2",
+   "fulltime",
+   0.5,
    false,
    [
     [
@@ -2354,27 +2509,137 @@
    ]
   ],
   [
-   101394,
-   10,
-   "Corners - Odd Even",
-   "oddeven-corners",
+   10879,
+   4,
+   "Corners - Handicap",
+   "spreads-corners",
    "fulltime",
-   0,
+   0.5,
    false,
    [
     [
-     "Odd",
-     "@1.8"
+     "1",
+     "@2.3"
     ],
     [
-     "Even",
-     "@1.82"
+     "2",
+     "@1.49"
+    ]
+   ]
+  ],
+  [
+   10883,
+   4,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   1.5,
+   false,
+   [
+    [
+     "1",
+     "@1.84"
+    ],
+    [
+     "2",
+     "@1.78"
+    ]
+   ]
+  ],
+  [
+   10887,
+   4,
+   "Corners - Handicap",
+   "spreads-corners",
+   "fulltime",
+   2.5,
+   false,
+   [
+    [
+     "1",
+     "@1.54"
+    ],
+    [
+     "2",
+     "@2.2"
+    ]
+   ]
+  ],
+  [
+   10918,
+   4,
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
+   "fulltime",
+   1.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.03"
+    ],
+    [
+     "Under",
+     "@7.75"
+    ]
+   ]
+  ],
+  [
+   101428,
+   4,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   4.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.98"
+    ],
+    [
+     "Under",
+     "@1.66"
+    ]
+   ]
+  ],
+  [
+   10795,
+   4,
+   "Corners - Over Under Full Time",
+   "totals-corners",
+   "fulltime",
+   7.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.24"
+    ],
+    [
+     "Under",
+     "@3.4"
+    ]
+   ]
+  ],
+  [
+   10592,
+   4,
+   "Asian Handicap First Half",
+   "spreads",
+   "p1",
+   -1.5,
+   false,
+   [
+    [
+     "1",
+     "@3.15"
     ]
    ]
   ],
   [
    101396,
-   10,
+   3,
    "Corners - Odd Even First Half",
    "oddeven-corners",
    "p1",
@@ -2392,187 +2657,8 @@
    ]
   ],
   [
-   101532,
-   10,
-   "Corners - 1X2 First Half",
-   "1x2-corners",
-   "p1",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.75"
-    ],
-    [
-     "X",
-     "@4.7"
-    ],
-    [
-     "2",
-     "@1.68"
-    ]
-   ]
-  ],
-  [
-   101547,
-   10,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.4"
-    ],
-    [
-     "Under",
-     "@2.55"
-    ]
-   ]
-  ],
-  [
-   101551,
-   10,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.86"
-    ],
-    [
-     "Under",
-     "@1.76"
-    ]
-   ]
-  ],
-  [
-   101555,
-   10,
-   "Corners - Over Under First Half",
-   "totals-corners",
-   "p1",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.7"
-    ],
-    [
-     "Under",
-     "@1.36"
-    ]
-   ]
-  ],
-  [
-   106980,
-   10,
-   "First Corner Full Time",
-   "firstcorner",
-   "fulltime",
-   0,
-   false,
-   [
-    [
-     "1",
-     "@2.1"
-    ],
-    [
-     "No Corner",
-     "@100"
-    ],
-    [
-     "2",
-     "@1.58"
-    ]
-   ]
-  ],
-  [
-   107017,
-   10,
-   "Red Cards - Over Under",
-   "totals-red-cards",
-   "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@4.8"
-    ],
-    [
-     "Under",
-     "@1.12"
-    ]
-   ]
-  ],
-  [
-   107039,
-   10,
-   "Red Cards - Over Under First Half",
-   "totals-red-cards",
-   "p1",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@15"
-    ],
-    [
-     "Under",
-     "@1.01"
-    ]
-   ]
-  ],
-  [
-   107371,
-   10,
-   "Red Cards - Over Under Team 1",
-   "teamtotals-red-cards-team1",
-   "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@7.25"
-    ],
-    [
-     "Under",
-     "@1.03"
-    ]
-   ]
-  ],
-  [
-   107389,
-   10,
-   "Red Cards - Over Under Team 2",
-   "teamtotals-red-cards-team2",
-   "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "Over",
-     "@9.5"
-    ],
-    [
-     "Under",
-     "@1.02"
-    ]
-   ]
-  ],
-  [
    10234,
-   10,
+   3,
    "Over Under Team 1",
    "teamtotals-team1",
    "fulltime",
@@ -2581,501 +2667,11 @@
    [
     [
      "Over",
-     "@11.5"
+     "@10.5"
     ],
     [
      "Under",
-     "@1.03"
-    ]
-   ]
-  ],
-  [
-   10592,
-   10,
-   "Asian Handicap First Half",
-   "spreads",
-   "p1",
-   -1.5,
-   false,
-   [
-    [
-     "1",
-     "@2.95"
-    ],
-    [
-     "2",
-     "@1.35"
-    ]
-   ]
-  ],
-  [
-   106994,
-   9,
-   "First Player To Be Carded",
-   "players-firstcard",
-   "fulltime",
-   0,
-   true,
-   [
-    [
-     "Yes",
-     "98448 Butland, Jack@30",
-     "100578 Egan, John@13",
-     "140479 Crooks, Matt@8"
-    ]
-   ]
-  ],
-  [
-   10795,
-   8,
-   "Corners - Over Under Full Time",
-   "totals-corners",
-   "fulltime",
-   7.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.26"
-    ],
-    [
-     "Under",
-     "@3.2"
-    ]
-   ]
-  ],
-  [
-   10879,
-   8,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   0.5,
-   false,
-   [
-    [
-     "1",
-     "@2.2"
-    ],
-    [
-     "2",
-     "@1.52"
-    ]
-   ]
-  ],
-  [
-   10938,
-   8,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   6.5,
-   false,
-   [
-    [
-     "Over",
-     "@5.5"
-    ],
-    [
-     "Under",
-     "@1.08"
-    ]
-   ]
-  ],
-  [
-   10883,
-   7,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   1.5,
-   false,
-   [
-    [
-     "1",
-     "@1.78"
-    ],
-    [
-     "2",
-     "@1.84"
-    ]
-   ]
-  ],
-  [
-   101492,
-   7,
-   "Corners - Over Under Team 2",
-   "teamtotals-corners-team2",
-   "fulltime",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.88"
-    ],
-    [
-     "Under",
-     "@1.74"
-    ]
-   ]
-  ],
-  [
-   10887,
-   6,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   2.5,
-   false,
-   [
-    [
-     "1",
-     "@1.49"
-    ],
-    [
-     "2",
-     "@2.3"
-    ]
-   ]
-  ],
-  [
-   10918,
-   5,
-   "Bookings - Over Under Full Time",
-   "totals-bookings",
-   "fulltime",
-   1.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.02"
-    ],
-    [
-     "Under",
-     "@8"
-    ]
-   ]
-  ],
-  [
-   101428,
-   5,
-   "Corners - Over Under Team 1",
-   "teamtotals-corners-team1",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.1"
-    ],
-    [
-     "Under",
-     "@1.58"
-    ]
-   ]
-  ],
-  [
-   102761,
-   5,
-   "Over Under Player Goalkeeper Saves (incl. overtime)",
-   "playertotals-saves",
-   "result",
-   5.5,
-   true,
-   [
-    [
-     "Over",
-     "100390 Bizot, Marco@4.7",
-     "243609 Alisson@6",
-     "284417 Woodman, Freddie@5"
-    ]
-   ]
-  ],
-  [
-   10616,
-   5,
-   "Asian Handicap First Half",
-   "spreads",
-   "p1",
-   1.5,
-   false,
-   [
-    [
-     "1",
-     "@1.42"
-    ],
-    [
-     "2",
-     "@2.65"
-    ]
-   ]
-  ],
-  [
-   101424,
-   4,
-   "Corners - Over Under Team 1",
-   "teamtotals-corners-team1",
-   "fulltime",
-   3.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.6"
-    ],
-    [
-     "Under",
-     "@2.05"
-    ]
-   ]
-  ],
-  [
-   10875,
-   4,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   -0.5,
-   false,
-   [
-    [
-     "1",
-     "@1.84"
-    ],
-    [
-     "2",
-     "@1.78"
-    ]
-   ]
-  ],
-  [
-   101432,
-   4,
-   "Corners - Over Under Team 1",
-   "teamtotals-corners-team1",
-   "fulltime",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.1"
-    ],
-    [
-     "Under",
-     "@1.58"
-    ]
-   ]
-  ],
-  [
-   10250,
-   4,
-   "Over Under Team 2",
-   "teamtotals-team2",
-   "fulltime",
-   5.5,
-   false,
-   [
-    [
-     "Over",
-     "@8"
-    ],
-    [
-     "Under",
-     "@1.05"
-    ]
-   ]
-  ],
-  [
-   105321,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   23.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.48"
-    ],
-    [
-     "Under",
-     "@2.25"
-    ]
-   ]
-  ],
-  [
-   105325,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   24.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.68"
-    ],
-    [
-     "Under",
-     "@1.94"
-    ]
-   ]
-  ],
-  [
-   105329,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   25.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.92"
-    ],
-    [
-     "Under",
-     "@1.68"
-    ]
-   ]
-  ],
-  [
-   105333,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   26.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.2"
-    ],
-    [
-     "Under",
-     "@1.49"
-    ]
-   ]
-  ],
-  [
-   105337,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   27.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.6"
-    ],
-    [
-     "Under",
-     "@1.35"
-    ]
-   ]
-  ],
-  [
-   105341,
-   3,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   28.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.25"
-    ],
-    [
-     "Under",
-     "@1.24"
-    ]
-   ]
-  ],
-  [
-   10871,
-   3,
-   "Corners - Handicap",
-   "spreads-corners",
-   "fulltime",
-   -1.5,
-   false,
-   [
-    [
-     "1",
-     "@2.3"
-    ],
-    [
-     "2",
-     "@1.49"
-    ]
-   ]
-  ],
-  [
-   101488,
-   2,
-   "Corners - Over Under Team 2",
-   "teamtotals-corners-team2",
-   "fulltime",
-   4.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.76"
-    ],
-    [
-     "Under",
-     "@1.86"
-    ]
-   ]
-  ],
-  [
-   105345,
-   2,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   29.5,
-   false,
-   [
-    [
-     "Over",
-     "@2.6"
-    ],
-    [
-     "Under",
-     "@1.36"
-    ]
-   ]
-  ],
-  [
-   105349,
-   2,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   30.5,
-   false,
-   [
-    [
-     "Over",
-     "@3.1"
-    ],
-    [
-     "Under",
-     "@1.25"
+     "@1.04"
     ]
    ]
   ],
@@ -3090,11 +2686,30 @@
    [
     [
      "Over",
-     "@3.1"
+     "@3.05"
     ],
     [
      "Under",
      "@1.28"
+    ]
+   ]
+  ],
+  [
+   101424,
+   2,
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
+   "fulltime",
+   3.5,
+   false,
+   [
+    [
+     "Over",
+     "@1.58"
+    ],
+    [
+     "Under",
+     "@2.1"
     ]
    ]
   ],
@@ -3110,10 +2725,6 @@
     [
      "1",
      "@1.92"
-    ],
-    [
-     "2",
-     "@1.64"
     ]
    ]
   ],
@@ -3129,25 +2740,21 @@
     [
      "Over",
      "@1.74"
-    ],
-    [
-     "Under",
-     "@1.82"
     ]
    ]
   ],
   [
-   1018,
+   10938,
    2,
-   "Over Under Full Time",
-   "totals",
+   "Bookings - Over Under Full Time",
+   "totals-bookings",
    "fulltime",
    6.5,
    false,
    [
     [
      "Over",
-     "@5.4"
+     "@3.95"
     ],
     [
      "Under",
@@ -3156,78 +2763,59 @@
    ]
   ],
   [
-   10198,
+   101432,
    2,
-   "Over Under Full Time",
-   "totals",
+   "Corners - Over Under Team 1",
+   "teamtotals-corners-team1",
    "fulltime",
-   7,
+   5.5,
    false,
    [
     [
      "Over",
-     "@9"
+     "@1.88"
     ],
     [
      "Under",
-     "@1.07"
+     "@1.74"
     ]
    ]
   ],
   [
-   10588,
+   10250,
+   2,
+   "Over Under Team 2",
+   "teamtotals-team2",
+   "fulltime",
+   5.5,
+   false,
+   [
+    [
+     "Over",
+     "@11"
+    ],
+    [
+     "Under",
+     "@1.04"
+    ]
+   ]
+  ],
+  [
+   10616,
    2,
    "Asian Handicap First Half",
    "spreads",
    "p1",
-   -2,
+   1.5,
    false,
    [
     [
      "1",
-     "@3.2"
-    ],
-    [
-     "2",
-     "@1.31"
-    ]
-   ]
-  ],
-  [
-   105313,
-   1,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   21.5,
-   false,
-   [
-    [
-     "Over",
-     "@1.22"
-    ],
-    [
-     "Under",
-     "@3.4"
-    ]
-   ]
-  ],
-  [
-   105317,
-   1,
-   "Shots - Over Under Full Time",
-   "totals-shots",
-   "fulltime",
-   22.5,
-   false,
-   [
-    [
-     "Over",
      "@1.33"
     ],
     [
-     "Under",
-     "@2.7"
+     "2",
+     "@3.1"
     ]
    ]
   ],
@@ -3241,50 +2829,61 @@
    false,
    [
     [
-     "1",
-     "@2.45"
-    ],
-    [
      "2",
      "@1.4"
     ]
    ]
   ],
   [
-   1036,
+   10871,
    1,
-   "Asian Handicap",
-   "spreads",
+   "Corners - Handicap",
+   "spreads-corners",
    "fulltime",
-   -4.5,
+   -1.5,
    false,
    [
     [
      "1",
-     "@3.6"
+     "@1.86"
     ],
     [
      "2",
-     "@1.29"
+     "@1.76"
     ]
    ]
   ],
   [
-   10236,
+   10875,
    1,
-   "Over Under Team 1",
-   "teamtotals-team1",
+   "Corners - Handicap",
+   "spreads-corners",
    "fulltime",
+   -0.5,
+   false,
+   [
+    [
+     "1",
+     "@1.54"
+    ]
+   ]
+  ],
+  [
+   101559,
+   1,
+   "Corners - Over Under First Half",
+   "totals-corners",
+   "p1",
    6.5,
    false,
    [
     [
      "Over",
-     "@7.5"
+     "@3"
     ],
     [
      "Under",
-     "@1.06"
+     "@1.26"
     ]
    ]
   ]
