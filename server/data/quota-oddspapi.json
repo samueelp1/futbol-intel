@@ -1,8 +1,8 @@
 {
- "requestCount": 10,
+ "requestCount": 12,
  "requestLimit": 250,
- "checkedAt": "2027-01-02T12:15:50.918Z",
- "lastOddsAt": "2027-01-02T06:46:09.254Z",
+ "checkedAt": "2027-01-02T12:45:47.228Z",
+ "lastOddsAt": "2027-01-02T12:46:03.808Z",
  "book": {
   "5 grandes ligas": "winamax.es",
   "Champions y Europa League": "winamax.es"
